@@ -1,0 +1,258 @@
+{
+  "schema_version": "vocal-repairer.phase2a9-preload-gate/1.0",
+  "qualification_started_date": "2026-08-25",
+  "qualification_finalized_date": "2026-08-27",
+  "model_family": "RVC v2 F0",
+  "bundle_id": "tsukuyomi_official_rvc_v1_normal1_phase2a9",
+  "runtime": {
+    "closure": "closed",
+    "profile_id": "rvc_upstream_81eed5e_win_py312_cu128",
+    "source_commit": "81eed5e8f68b6bed1789f682fe78cdd324495afc",
+    "source_tree_sha1": "5b92bba40b9f1ece6c5565d3de61e59a00797129",
+    "source_archive_sha256": "C0427564FBEB584D1A4805A5E71B5897132A41B9029A0FA9F417497A6DF13E43",
+    "python": "3.12.10",
+    "torch": "2.7.1+cu128",
+    "torchaudio": "2.7.1+cu128",
+    "cuda_userspace": "12.8",
+    "requested_device": "cuda:0",
+    "fallback_policy": "fail_closed"
+  },
+  "dependency": {
+    "closure": "closed",
+    "resolver": "uv 0.11.1",
+    "exact_wheel_lock_sha256": "3054FA2FDA6616CD80E1D9D83B40950749AF086A6641CDDA1130BC22704E9F1A",
+    "package_manifest_sha256": "1F0B85236940F238EA43FAA58C92A39FB7C05901FC585F4C12336D302DA35E8E",
+    "native_manifest_sha256": "BAB83305441482B42B0ADBECD679F84A4F2D17034E2B0F45B57F64C3B07CBE46",
+    "offline_reinstall": "pass",
+    "pip_check": "pass"
+  },
+  "checkpoint": {
+    "required": true,
+    "filename": "01 つくよみちゃん公式RVCモデル 通常1.pth",
+    "size": 55237177,
+    "sha256": "CD4996435D0E9C9F93858A13D9DDF5442A011388478DAAB1F732E0AC2B2C4020",
+    "identity": "confirmed_static",
+    "load_path": "open_no_approved_regular_file",
+    "metadata": {
+      "if_f0": {"status": "unknown", "required_for_safe_execution": true},
+      "sample_rate": {"status": "unknown", "required_for_safe_execution": true},
+      "architecture_family": {"status": "derived", "value": "RVC v2 family"},
+      "exact_architecture": {"status": "unknown", "required_for_safe_execution": true},
+      "exact_class": {"status": "unknown", "required_for_safe_execution": true},
+      "version": {"status": "derived", "value": "RVC-beta-v2-0528 lineage"},
+      "feature_dimension": {"status": "derived", "value": 768}
+    }
+  },
+  "content_encoder": {
+    "required": true,
+    "closure": "open",
+    "model_identity": "lj1995/VoiceConversionWebUI hubert_base",
+    "revision": "e6d0c1a17da07c33557852f9dfa2bd44cc75737d",
+    "weights_upload_commit": "1be9d36ece685661920e1a7cb36eb0437c1e5581",
+    "source_repository": "https://huggingface.co/lj1995/VoiceConversionWebUI",
+    "local_state": "absent_unapproved",
+    "expected_contract": {
+      "input_sample_rate": 16000,
+      "input_channels": 1,
+      "hidden_size": 768,
+      "projection_size": 256,
+      "encoder_layers": 12,
+      "convolution_stride_samples": 320,
+      "convolution_receptive_field_samples": 400,
+      "rvc_v2_feature_dimension": 768,
+      "status": "derived_static"
+    },
+    "assets": [
+      {"filename": "hubert_base/config.json", "size": 1492, "sha256": "0346950779DFB7F9316FA74ED846E2B8A22A08EEDFDC5387B73F327CB1A4A7CF"},
+      {"filename": "hubert_base/preprocessor_config.json", "size": 225, "sha256": "7C1976A680FB7ACC757CD36FB08EEF878FA36C70B4C9D2D595DF9C608BBBBF0E"},
+      {"filename": "hubert_base/pytorch_model.bin", "size": 189206711, "sha256": "CC8C20F4B90A520757260197A3FF2505705A7ADBD20AD9EEAA4E1A9B38442EF5"}
+    ],
+    "blockers": [
+      "exact converted-weight lineage is not established",
+      "weight rights are not closed",
+      "approved local asset set is absent",
+      "actual pinned-loader compatibility requires a separately authorized load"
+    ]
+  },
+  "f0_path": {
+    "required": true,
+    "closure": "open",
+    "artifact_codec": "closed_synthetic_qualification",
+    "guide_and_original_source_binding": "closed_pre_model",
+    "project_grid": "exact_10_ms_at_44100_or_48000",
+    "rvc_internal_grid": "160_samples_at_16000_hz",
+    "pitch_shape": "[1,p_len]",
+    "pitch_dtype": "torch.int64",
+    "pitchf_shape": "[1,p_len]",
+    "pitchf_dtype": "torch.float32",
+    "vuv_semantics": "pitchf_zero_means_unvoiced",
+    "hidden_reestimation_after_injection": false,
+    "raw_cli_external_input": "unsupported",
+    "safe_static_injection_boundary": "derived_pipeline_pitch_pitchf_tensorization_boundary",
+    "project_side_mapping": "closed_pre_model",
+    "runtime_local_consumer": "open_not_implemented",
+    "output_duration": "open_checkpoint_config_dependent"
+  },
+  "pm": {
+    "required_for_selected_profile": true,
+    "library_api_closure": "closed_model_free",
+    "production_path_closure": "open",
+    "algorithm": "Praat raw autocorrelation pitch analysis via Sound.to_pitch_ac",
+    "distribution": "praat-parselmouth",
+    "version": "0.4.7",
+    "wheel_filename": "praat_parselmouth-0.4.7-cp312-cp312-win_amd64.whl",
+    "wheel_size": 8958177,
+    "wheel_sha256": "7CFD6941A4E8DD1D8398260F1269A831B84E9F230B03C569993E144A20704F99",
+    "native_module_size": 33086976,
+    "native_module_sha256": "9A78F932269DFF3B03467EECC46C36C2864BE287A0D2F3D14DB754EF805C9A0A",
+    "embedded_praat": "6.1.38",
+    "license": "GPL-3.0-or-later",
+    "parameters": {
+      "input_sample_rate": 16000,
+      "time_step_seconds": 0.01,
+      "pitch_floor_hz": 50,
+      "pitch_ceiling_hz": 1100,
+      "voicing_threshold": 0.6,
+      "effective_window_seconds": 0.06,
+      "unvoiced_output_hz": 0
+    },
+    "model_free_probe": {
+      "status": "pass",
+      "input": "synthetic_220_hz_1_second_16000_hz",
+      "frame_count": 94,
+      "minimum_hz": 219.9995307,
+      "maximum_hz": 219.9995919,
+      "torch_imported": false,
+      "model_loaded": false
+    },
+    "blocker": "pinned RVC get_f0 interpolates zero-valued VUV frames; production external-control route must bypass it"
+  },
+  "ffmpeg": {
+    "required": true,
+    "closure": "closed_qualified_support_pair",
+    "source_repository": "https://github.com/BtbN/FFmpeg-Builds",
+    "release": "autobuild-2026-07-31-14-10",
+    "upstream_commit": "9b6c8969e05b4f0b29f0f85cd501be6b3e582e6b",
+    "archive": {
+      "filename": "ffmpeg-n8.1.2-34-g9b6c8969e0-win64-lgpl-8.1.zip",
+      "size": 145349121,
+      "sha256": "089E4169E93B2B3F3ACBFCED3C0704D24276A225641BDDA04D796D28B07A2A38",
+      "asset_id": 496767231
+    },
+    "license_file": {
+      "filename": "LICENSE.txt",
+      "size": 7651,
+      "sha256": "DA7EABB7BAFDF7D3AE5E9F223AA5BDC1EECE45AC569DC21B3B037520B4464768"
+    },
+    "ffmpeg_executable": {
+      "version": "n8.1.2-34-g9b6c8969e0-20260731",
+      "size": 113536512,
+      "sha256": "6099366F31293CDC6C283EA44FFB32F07E3139CD0CAF6D0DB652A7D064D089CB"
+    },
+    "ffprobe_executable": {
+      "version": "n8.1.2-34-g9b6c8969e0-20260731",
+      "size": 113330688,
+      "sha256": "4C2F730969C9551AEC21C5CA07EB73F63BB0920204C9CD6C9A6E7BE6BE0458D2"
+    },
+    "placement": "side_by_side_runtime_local_no_system_path_change",
+    "application_runner_wiring": "open",
+    "smoke": {
+      "status": "pass",
+      "model_free": true,
+      "input": "wav_pcm_s16le_44100_hz_stereo_0.25_seconds",
+      "output": "wav_pcm_f32le_48000_hz_mono_0.25_seconds",
+      "wav_demuxer": true,
+      "wav_muxer": true,
+      "file_protocol": true
+    }
+  },
+  "authorization": {
+    "required": true,
+    "closure": "open",
+    "qualification_implementation": "in_process_fake_asset_single_use_hmac_and_protected_read_handle",
+    "covered": [
+      "bundle_checkpoint_runtime_device_approval_job_and_expiry_binding",
+      "re_hash_on_consume",
+      "single_use_token_burn",
+      "mutation_replacement_hardlink_hash_and_path_rejection",
+      "concurrent_consume_exactly_once"
+    ],
+    "blockers": [
+      "no native root-handle-relative no-reparse open",
+      "no durable cross-process compare-and-swap token store",
+      "actual model loader cannot yet consume the same verified handle",
+      "production approval record and worker identity chain are not integrated"
+    ]
+  },
+  "network": {
+    "required": true,
+    "closure": "partial",
+    "selected_strategy": "audit_hook_ephemeral_firewall_restricted_worker",
+    "phase2a10_os_enforcement_required": true,
+    "permanent_global_firewall_rule_allowed": false,
+    "required_evidence": [
+      "worker_scoped_os_egress_deny",
+      "external_negative_connect_probe",
+      "required_local_ipc_positive_probe",
+      "rollback_verification",
+      "audit_log"
+    ]
+  },
+  "optional": {
+    "retrieval_index": "not_required_for_index_rate_zero",
+    "rmvpe": "open_optional",
+    "lead_extraction": "open_optional"
+  },
+  "real_fixture": {
+    "status": "open_missing_audio",
+    "required_recordings": ["original_vocal", "current_cover", "corrected_guide"],
+    "target_pronunciation": "いーいー",
+    "corrupted_pronunciation": "いーじー",
+    "repository_storage_permitted": false
+  },
+  "vram_and_latency": {
+    "runtime_overhead": "observed_no_model",
+    "free_bytes_before_model_load": 15911092224,
+    "model_peak_vram": "unknown",
+    "inference_latency": "unknown",
+    "production_measurement_executed": false
+  },
+  "closure": {
+    "runtime_closure": "closed",
+    "dependency_closure": "closed",
+    "bundle_closure": "open",
+    "content_encoder_closure": "open",
+    "f0_path_closure": "open",
+    "pm_closure": "open",
+    "ffmpeg_closure": "closed_qualified_support_pair",
+    "rights_closure": "open",
+    "authorization_closure": "open",
+    "network_closure": "partial",
+    "real_fixture_status": "open_missing_audio",
+    "vram_status": "runtime_observed_model_peak_unknown"
+  },
+  "required_blockers": [
+    "checkpoint metadata required for safe class/config selection is unknown without deserialize",
+    "checkpoint has no approved regular-file load path",
+    "content encoder lineage, rights, approved local assets, and loader compatibility remain open",
+    "runtime-local external-F0 consumer and exact output-duration contract remain open",
+    "production PM route cannot preserve VUV through the raw upstream get_f0 path",
+    "qualified FFmpeg and FFprobe pair is not yet bound to the runtime profile and runner",
+    "authorization does not yet preserve one native handle through the actual model loader",
+    "OS-level worker-scoped network denial is not implemented",
+    "checkpoint runtime compatibility, model peak VRAM, and latency are unmeasured"
+  ],
+  "prohibited_actions_observed": {
+    "checkpoint_loaded": false,
+    "checkpoint_deserialized": false,
+    "production_model_initialized": false,
+    "cuda_model_initialized": false,
+    "rvc_inference_executed": false
+  },
+  "approval": {
+    "checkpoint_loading_permitted": false,
+    "production_approved": false,
+    "load_authority": "DENIED",
+    "only_user_authorization_remains": false
+  }
+}

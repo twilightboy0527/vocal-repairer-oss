@@ -1,0 +1,25 @@
+{
+  "schema_version": "vocal-repairer.evaluator-calibration-dataset/1.0",
+  "dataset_id": "phase2d-real-repair-calibration/1",
+  "status": "BLOCKED_MISSING_REAL_FIXTURE",
+  "fixture_ids": [],
+  "evaluator_ids": [
+    "vocal-repairer.evaluator.f0.zero-crossing-qualification",
+    "vocal-repairer.evaluator.boundary.pcm-transition",
+    "vocal-repairer.evaluator.phoneme.ja-singing-boundary",
+    "vocal-repairer.evaluator.singer-similarity.boundary",
+    "vocal-repairer.evaluator.backing-preservation.boundary"
+  ],
+  "records": [],
+  "threshold_policy": {
+    "threshold_source": "UNKNOWN",
+    "calibration_status": "UNCALIBRATED",
+    "numeric_thresholds_defined": false
+  },
+  "statistical_claim": "NONE_NO_REAL_OBSERVATIONS",
+  "blockers": [
+    "REAL_EASY_FIXTURE_MISSING_AUDIO",
+    "RIGHTS_METADATA_UNKNOWN",
+    "NO_HUMAN_LABELED_ACCEPTANCE_OBSERVATIONS"
+  ]
+}

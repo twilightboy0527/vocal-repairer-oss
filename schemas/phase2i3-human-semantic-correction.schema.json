@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i3-human-semantic-correction.schema.json",
+  "title": "Phase 2-I.2 append-only human semantic-range correction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "correction_id", "case_id", "recording_id", "target_role",
+    "target_asset_hash", "asset_pcm_hashes", "semantic_ranges",
+    "semantic_ranges_authoritative", "unassigned_target_gap", "range_separation",
+    "supersession", "reference_policy", "old_phase2i_candidate_blind_status",
+    "span_candidate_emission_permitted", "audio_candidate_generation_permitted",
+    "candidate_generation_permitted", "fixture_record_sha256", "security",
+    "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.human-semantic-range-correction/1.0"},
+    "correction_id": {"const": "phase2i.case_b.human_semantic_correction.v1"},
+    "case_id": {"const": "phase2i.case_b.target_performance_mismatch"},
+    "recording_id": {"const": "recording.romantic.target_converted.a8ca42b843a8"},
+    "target_role": {"const": "TARGET_CONVERTED"},
+    "target_asset_hash": {"const": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"},
+    "asset_pcm_hashes": {"$ref": "#/$defs/exactFourPcmIdentities"},
+    "semantic_ranges": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {"oneOf": [{"$ref": "#/$defs/semanticRange1"}, {"$ref": "#/$defs/semanticRange2"}]},
+      "allOf": [
+        {"contains": {"$ref": "#/$defs/semanticRange1"}, "minContains": 1, "maxContains": 1},
+        {"contains": {"$ref": "#/$defs/semanticRange2"}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "semantic_ranges_authoritative": {"const": true},
+    "unassigned_target_gap": {
+      "allOf": [
+        {"$ref": "#/$defs/boundTargetSpan"},
+        {"properties": {"start_sample": {"const": 142090}, "end_sample": {"const": 151572}}}
+      ]
+    },
+    "range_separation": {
+      "const": {
+        "human_semantic_range": "CONFIRMED",
+        "performance_mismatch_span": null,
+        "coarse_phone_span": null,
+        "acoustic_contamination_span": null,
+        "blend_span": null,
+        "repair_semantic_span": null
+      }
+    },
+    "supersession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "previous_anchor_record_sha256", "previous_localization_record_sha256",
+        "previous_final_gate_record_sha256", "anchor_interpretation_status",
+        "localization_measurements_status", "final_gate_status",
+        "previous_window_truth_use", "numeric_human_ranges_preserved"
+      ],
+      "properties": {
+        "previous_anchor_record_sha256": {"$ref": "#/$defs/sha256"},
+        "previous_localization_record_sha256": {"$ref": "#/$defs/sha256"},
+        "previous_final_gate_record_sha256": {"$ref": "#/$defs/sha256"},
+        "anchor_interpretation_status": {"const": "SUPERSEDED_SEMANTIC_CLASSIFICATION_ONLY"},
+        "localization_measurements_status": {"const": "RETAINED_HISTORICAL_DESCRIPTIVE_ONLY"},
+        "final_gate_status": {"const": "SUPERSEDED_AS_CURRENT_STATE"},
+        "previous_window_truth_use": {"const": "DENIED_UNCALIBRATED_NOT_SEMANTIC_OR_MISMATCH_TRUTH"},
+        "numeric_human_ranges_preserved": {"const": true}
+      }
+    },
+    "reference_policy": {
+      "const": {
+        "primary_reference_roles": ["ORIGINAL_REFERENCE", "GUIDE_REFERENCE"],
+        "comparison_target_role": "TARGET_CONVERTED",
+        "additional_identity_role": "ORIGINAL_CONVERTED",
+        "case_a_5_135_5_454_use_for_case_b": "DENIED_DIFFERENT_CASE_AND_TIMELINE"
+      }
+    },
+    "old_phase2i_candidate_blind_status": {"const": "SUPERSEDED_INVALID_INPUT_SEMANTICS"},
+    "span_candidate_emission_permitted": {"const": true},
+    "audio_candidate_generation_permitted": {"const": false},
+    "candidate_generation_permitted": {"const": false},
+    "fixture_record_sha256": {"$ref": "#/$defs/sha256"},
+    "security": {"$ref": "phase2i1-case-aware-fixture.schema.json#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "pcmIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "pcm_sha256"],
+      "properties": {
+        "role": {"enum": ["ORIGINAL_REFERENCE", "ORIGINAL_CONVERTED", "GUIDE_REFERENCE", "TARGET_CONVERTED"]},
+        "pcm_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "exactFourPcmIdentities": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/pcmIdentity"},
+      "allOf": [
+        {"contains": {"const": {"role": "ORIGINAL_REFERENCE", "pcm_sha256": "D2C9386BADC334AAA09D84F2C53D236E6135BED786837D483005C781FE6ADCAE"}}, "minContains": 1, "maxContains": 1},
+        {"contains": {"const": {"role": "ORIGINAL_CONVERTED", "pcm_sha256": "2D8CA298374BA99358A61ED9830AE1946C642D3E3C83CED5273E817CB332A7B2"}}, "minContains": 1, "maxContains": 1},
+        {"contains": {"const": {"role": "GUIDE_REFERENCE", "pcm_sha256": "D9CA1F335438DDE15DA0EC98866711534C826AB8EF6A7740361550DA753AD732"}}, "minContains": 1, "maxContains": 1},
+        {"contains": {"const": {"role": "TARGET_CONVERTED", "pcm_sha256": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"}}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "boundTargetSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id", "recording_id", "timeline_role", "target_asset_hash",
+        "sample_rate", "start_sample", "end_sample", "end_exclusive"
+      ],
+      "properties": {
+        "case_id": {"const": "phase2i.case_b.target_performance_mismatch"},
+        "recording_id": {"const": "recording.romantic.target_converted.a8ca42b843a8"},
+        "timeline_role": {"const": "TARGET_CONVERTED"},
+        "target_asset_hash": {"const": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"},
+        "sample_rate": {"const": 44100},
+        "start_sample": {"type": "integer", "minimum": 0, "maximum": 401612},
+        "end_sample": {"type": "integer", "minimum": 1, "maximum": 401613},
+        "end_exclusive": {"const": true}
+      }
+    },
+    "semanticRangeBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "semantic_range_id", "label", "case_id", "recording_id", "timeline_role",
+        "target_asset_hash", "input_start_seconds", "input_end", "span", "source",
+        "status", "semantic_authority", "automatic_lyrics_recognition_required",
+        "repair_span_eligible", "audio_candidate_generation_permitted"
+      ],
+      "properties": {
+        "semantic_range_id": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "case_id": {"const": "phase2i.case_b.target_performance_mismatch"},
+        "recording_id": {"const": "recording.romantic.target_converted.a8ca42b843a8"},
+        "timeline_role": {"const": "TARGET_CONVERTED"},
+        "target_asset_hash": {"const": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"},
+        "input_start_seconds": {"type": "string"},
+        "input_end": {"type": "string"},
+        "span": {"$ref": "#/$defs/boundTargetSpan"},
+        "source": {"const": "HUMAN"},
+        "status": {"const": "CONFIRMED_HUMAN_SEMANTIC_RANGE"},
+        "semantic_authority": {"const": "HUMAN"},
+        "automatic_lyrics_recognition_required": {"const": false},
+        "repair_span_eligible": {"const": false},
+        "audio_candidate_generation_permitted": {"const": false}
+      }
+    },
+    "semanticRange1": {
+      "allOf": [
+        {"$ref": "#/$defs/semanticRangeBase"},
+        {"properties": {
+          "semantic_range_id": {"const": "phase2i.case_b.semantic_range.performance_phrase_1"},
+          "label": {"const": "犬みたいに一途ーにーなって"},
+          "input_start_seconds": {"const": "0.000"},
+          "input_end": {"const": "3.222"},
+          "span": {"allOf": [{"$ref": "#/$defs/boundTargetSpan"}, {"properties": {"start_sample": {"const": 0}, "end_sample": {"const": 142090}}}]}
+        }}
+      ]
+    },
+    "semanticRange2": {
+      "allOf": [
+        {"$ref": "#/$defs/semanticRangeBase"},
+        {"properties": {
+          "semantic_range_id": {"const": "phase2i.case_b.semantic_range.performance_phrase_2"},
+          "label": {"const": "猫みたいにいなくなーらーなーいでねー"},
+          "input_start_seconds": {"const": "3.437"},
+          "input_end": {"const": "RECORDING_END"},
+          "span": {"allOf": [{"$ref": "#/$defs/boundTargetSpan"}, {"properties": {"start_sample": {"const": 151572}, "end_sample": {"const": 401613}}}]}
+        }}
+      ]
+    }
+  }
+}

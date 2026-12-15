@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/rights-verification-receipt.schema.json",
+  "title": "Human-authorized private rights verification receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "verification_id", "fixture_id", "fixture_receipt_sha256",
+    "rights_evidence_sha256", "rights_document_sha256", "rights_reference_sha256",
+    "source_identity_sha256", "provenance_sha256", "scope", "decision",
+    "verified_by", "verification_method", "verified_at", "legal_judgment",
+    "verification_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.rights-verification-receipt/1.0"},
+    "verification_id": {"type": "string", "minLength": 1},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "fixture_receipt_sha256": {"$ref": "#/$defs/sha256"},
+    "rights_evidence_sha256": {"$ref": "#/$defs/sha256"},
+    "rights_document_sha256": {"$ref": "#/$defs/sha256"},
+    "rights_reference_sha256": {"$ref": "#/$defs/sha256"},
+    "source_identity_sha256": {"$ref": "#/$defs/sha256"},
+    "provenance_sha256": {"$ref": "#/$defs/sha256"},
+    "scope": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["VERIFIED", "DENIED"]},
+    "verified_by": {"type": "string", "minLength": 1},
+    "verification_method": {"type": "string", "minLength": 1},
+    "verified_at": {"type": "string", "format": "date-time"},
+    "legal_judgment": {"const": "HUMAN_AUTHORIZED_EXTERNAL_RECORD_NOT_AUTOMATIC_LEGAL_DETERMINATION"},
+    "verification_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decision": {"const": "VERIFIED"}}, "required": ["decision"]},
+      "then": {"properties": {"scope": {"const": "PRIVATE_TEST_AND_CALIBRATION"}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

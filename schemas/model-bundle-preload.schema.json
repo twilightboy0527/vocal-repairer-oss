@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/model-bundle-preload.schema.json",
+  "title": "Phase 2-A.7 model bundle pre-load qualification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "bundle_id", "model_family", "variant",
+    "checkpoint_identity", "metadata", "runtime", "assets",
+    "index_profile", "f0_control_profile", "lead_extraction",
+    "rights", "network", "windows_isolation", "vram",
+    "closure", "approval", "prohibited_actions"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.model-bundle-preload/1.0"},
+    "bundle_id": {"const": "tsukuyomi_official_rvc_v1_normal1_phase2a7"},
+    "model_family": {"const": "RVC v2 F0"},
+    "variant": {"const": "通常1"},
+    "checkpoint_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher_filename", "official_source_url", "zip_size", "zip_sha256",
+        "archive_member_size", "archive_member_sha256", "archive_member_count",
+        "quarantine_policy", "identity_status"
+      ],
+      "properties": {
+        "publisher_filename": {"const": "01 つくよみちゃん公式RVCモデル 通常1.pth"},
+        "official_source_url": {"const": "https://tyc.rei-yumesaki.net/files/voice/tyc-rvc.zip"},
+        "zip_size": {"const": 255700053},
+        "zip_sha256": {"$ref": "#/$defs/sha256"},
+        "archive_member_size": {"const": 55237177},
+        "archive_member_sha256": {"$ref": "#/$defs/sha256"},
+        "archive_member_count": {"const": 7},
+        "quarantine_policy": {"const": "external_archive_only_no_runtime_embedding"},
+        "identity_status": {"const": "confirmed_static"}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "if_f0", "sample_rate", "architecture_family", "exact_architecture",
+        "version", "feature_dimension", "index_requirement",
+        "content_encoder", "f0_backend", "runtime_assumptions"
+      ],
+      "properties": {
+        "if_f0": {"$ref": "#/$defs/qualified"},
+        "sample_rate": {"$ref": "#/$defs/qualified"},
+        "architecture_family": {"$ref": "#/$defs/qualified"},
+        "exact_architecture": {"$ref": "#/$defs/qualified"},
+        "version": {"$ref": "#/$defs/qualified"},
+        "feature_dimension": {"$ref": "#/$defs/qualified"},
+        "index_requirement": {"$ref": "#/$defs/qualified"},
+        "content_encoder": {"$ref": "#/$defs/qualified"},
+        "f0_backend": {"$ref": "#/$defs/qualified"},
+        "runtime_assumptions": {"$ref": "#/$defs/qualified"}
+      }
+    },
+    "runtime": {"type": "object"},
+    "assets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/asset"}},
+    "index_profile": {"type": "object"},
+    "f0_control_profile": {"type": "object"},
+    "lead_extraction": {"type": "object"},
+    "rights": {"type": "object"},
+    "network": {"type": "object"},
+    "windows_isolation": {"type": "object"},
+    "vram": {"type": "object"},
+    "closure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime", "dependency", "model_bundle", "content_encoder", "f0_vuv_rms", "lead_extraction", "rights_provenance", "blockers"],
+      "properties": {
+        "runtime": {"const": "closed"},
+        "dependency": {"const": "closed"},
+        "model_bundle": {"const": "open"},
+        "content_encoder": {"const": "open"},
+        "f0_vuv_rms": {"const": "open"},
+        "lead_extraction": {"const": "open_optional"},
+        "rights_provenance": {"const": "open"},
+        "blockers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkpoint_loading_permitted", "production_approved", "load_authority", "only_user_authorization_remains"],
+      "properties": {
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"},
+        "only_user_authorization_remains": {"const": false}
+      }
+    },
+    "prohibited_actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_loading_performed", "checkpoint_deserialization_performed", "inference_performed", "cuda_model_initialization_performed", "asset_download_performed"],
+      "properties": {
+        "model_loading_performed": {"const": false},
+        "checkpoint_deserialization_performed": {"const": false},
+        "inference_performed": {"const": false},
+        "cuda_model_initialization_performed": {"const": false},
+        "asset_download_performed": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "qualified": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "basis"],
+      "properties": {
+        "status": {"enum": ["confirmed", "derived", "unknown"]},
+        "value": {},
+        "basis": {"type": "string", "minLength": 1}
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_name", "role", "required", "optional_enhancement", "publisher",
+        "source_url", "revision", "publisher_filename", "approved_relative_path",
+        "size", "sha256", "identity_status", "provenance_status", "rights_status",
+        "runtime_compatibility_status", "local_state", "approval_status"
+      ],
+      "properties": {
+        "logical_name": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+        "role": {"type": "string", "minLength": 1},
+        "required": {"type": "boolean"},
+        "optional_enhancement": {"type": "boolean"},
+        "publisher": {"type": "string", "minLength": 1},
+        "source_url": {"type": ["string", "null"]},
+        "revision": {"type": ["string", "null"]},
+        "publisher_filename": {"type": ["string", "null"]},
+        "approved_relative_path": {"type": ["string", "null"]},
+        "size": {"type": ["integer", "null"], "minimum": 1},
+        "sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "identity_status": {"enum": ["confirmed", "derived", "unknown"]},
+        "provenance_status": {"enum": ["confirmed", "derived", "unknown"]},
+        "rights_status": {"enum": ["sufficient_personal_local", "unknown", "prohibited"]},
+        "runtime_compatibility_status": {"enum": ["confirmed", "derived", "unknown"]},
+        "local_state": {"enum": ["archive_member_only", "installed_runtime_dependency", "absent", "not_applicable"]},
+        "approval_status": {"enum": ["denied", "approved_for_runtime_only"]}
+      }
+    }
+  }
+}

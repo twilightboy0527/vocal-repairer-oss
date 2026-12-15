@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i3-performance-candidate.schema.json",
+  "title": "Phase 2-I.3 target-only sparse performance-repair Candidate evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "candidate_id", "candidate_kind",
+    "analysis_record_sha256", "target_artifact_sha256",
+    "source_pcm_sha256", "preview_pcm_sha256",
+    "sample_rate", "channels", "sample_count",
+    "plan", "actual_edit_spans", "member_receipts", "locality",
+    "target_waveform_only", "direct_reference_pcm_used",
+    "original_pcm_samples_consumed", "guide_pcm_samples_consumed",
+    "quality", "automatic_adoption_permitted", "security",
+    "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.performance-repair-candidate/1.0"},
+    "candidate_id": {"$ref": "#/$defs/candidateId"},
+    "candidate_kind": {"enum": ["A1", "A2", "A3", "NO_OP"]},
+    "analysis_record_sha256": {"$ref": "#/$defs/sha256"},
+    "target_artifact_sha256": {"$ref": "#/$defs/sha256"},
+    "source_pcm_sha256": {"$ref": "#/$defs/sha256"},
+    "preview_pcm_sha256": {"$ref": "#/$defs/sha256"},
+    "sample_rate": {"const": 44100},
+    "channels": {"const": 1},
+    "sample_count": {"const": 401613},
+    "plan": {"$ref": "#/$defs/planBase"},
+    "actual_edit_spans": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/span"}
+    },
+    "member_receipts": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/memberReceipt"}
+    },
+    "locality": {"$ref": "#/$defs/locality"},
+    "target_waveform_only": {"const": true},
+    "direct_reference_pcm_used": {"const": false},
+    "original_pcm_samples_consumed": {"const": 0},
+    "guide_pcm_samples_consumed": {"const": 0},
+    "quality": {"$ref": "#/$defs/quality"},
+    "automatic_adoption_permitted": {"const": false},
+    "security": {"$ref": "phase2i1-case-aware-fixture.schema.json#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/candidateA1"},
+    {"$ref": "#/$defs/candidateA2"},
+    {"$ref": "#/$defs/candidateA3"},
+    {"$ref": "#/$defs/candidateNoOp"}
+  ],
+  "$defs": {
+    "candidateId": {"type": "string", "pattern": "^candidate_[0-9a-f]{32}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": {"type": "integer", "minimum": 0, "maximum": 401612},
+        "end_sample": {"type": "integer", "minimum": 1, "maximum": 401613}
+      }
+    },
+    "knot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_sample", "source_sample"],
+      "properties": {
+        "output_sample": {"type": "integer", "minimum": 0, "maximum": 401613},
+        "source_sample": {"type": "integer", "minimum": 0, "maximum": 401613}
+      }
+    },
+    "memberBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "member_id", "semantic_range_id", "mismatch_span",
+        "render_span", "blend_span", "time_mapping", "mapping_source"
+      ],
+      "properties": {
+        "member_id": {"type": "string", "pattern": "^phase2i\\.case_b\\.phrase_[12]\\.[a-z0-9_.]+$"},
+        "semantic_range_id": {"type": "string", "pattern": "^phase2i\\.case_b\\.semantic_range\\.performance_phrase_[12]$"},
+        "mismatch_span": {"$ref": "#/$defs/span"},
+        "render_span": {"$ref": "#/$defs/span"},
+        "blend_span": {"$ref": "#/$defs/span"},
+        "time_mapping": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/knot"}
+        },
+        "mapping_source": {
+          "const": "PHASE2I3_MODEL_FREE_PERFORMANCE_EVIDENCE_DESCRIPTIVE_UNCALIBRATED"
+        }
+      }
+    },
+    "phrase1Member": {
+      "allOf": [
+        {"$ref": "#/$defs/memberBase"},
+        {"properties": {
+          "member_id": {"const": "phase2i.case_b.phrase_1.timing_lobe_1"},
+          "semantic_range_id": {"const": "phase2i.case_b.semantic_range.performance_phrase_1"},
+          "mismatch_span": {"const": {"start_sample": 87098, "end_sample": 110030}}
+        }}
+      ]
+    },
+    "phrase2ElongationMember": {
+      "allOf": [
+        {"$ref": "#/$defs/memberBase"},
+        {"properties": {
+          "member_id": {"const": "phase2i.case_b.phrase_2.elongation_lobe"},
+          "semantic_range_id": {"const": "phase2i.case_b.semantic_range.performance_phrase_2"},
+          "mismatch_span": {"const": {"start_sample": 263498, "end_sample": 286430}},
+          "blend_span": {"properties": {"end_sample": {"maximum": 286430}}}
+        }}
+      ]
+    },
+    "phrase2CompensationMember": {
+      "allOf": [
+        {"$ref": "#/$defs/memberBase"},
+        {"properties": {
+          "member_id": {"const": "phase2i.case_b.phrase_2.compensation_lobe"},
+          "semantic_range_id": {"const": "phase2i.case_b.semantic_range.performance_phrase_2"},
+          "mismatch_span": {"const": {"start_sample": 296573, "end_sample": 314213}},
+          "blend_span": {"properties": {"start_sample": {"minimum": 296573}}}
+        }}
+      ]
+    },
+    "phrase2Gap": {"const": {"start_sample": 286430, "end_sample": 296573}},
+    "planBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_kind", "sample_rate", "members", "preserved_gaps", "blend_spans"],
+      "properties": {
+        "candidate_kind": {"enum": ["A1", "A2", "A3", "NO_OP"]},
+        "sample_rate": {"const": 44100},
+        "members": {
+          "type": "array", "maxItems": 3, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/memberBase"}
+        },
+        "preserved_gaps": {
+          "type": "array", "maxItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/span"}
+        },
+        "blend_spans": {
+          "type": "array", "maxItems": 3, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/span"}
+        }
+      }
+    },
+    "planA1": {
+      "allOf": [
+        {"$ref": "#/$defs/planBase"},
+        {"properties": {
+          "candidate_kind": {"const": "A1"},
+          "members": {"type": "array", "prefixItems": [{"$ref": "#/$defs/phrase1Member"}], "items": false, "minItems": 1, "maxItems": 1},
+          "preserved_gaps": {"maxItems": 0},
+          "blend_spans": {"type": "array", "prefixItems": [{"$ref": "#/$defs/span"}], "items": false, "minItems": 1, "maxItems": 1}
+        }}
+      ]
+    },
+    "planA2": {
+      "allOf": [
+        {"$ref": "#/$defs/planBase"},
+        {"properties": {
+          "candidate_kind": {"const": "A2"},
+          "members": {"type": "array", "prefixItems": [{"$ref": "#/$defs/phrase2ElongationMember"}, {"$ref": "#/$defs/phrase2CompensationMember"}], "items": false, "minItems": 2, "maxItems": 2},
+          "preserved_gaps": {"type": "array", "prefixItems": [{"$ref": "#/$defs/phrase2Gap"}], "items": false, "minItems": 1, "maxItems": 1},
+          "blend_spans": {"type": "array", "prefixItems": [{"$ref": "#/$defs/span"}, {"$ref": "#/$defs/span"}], "items": false, "minItems": 2, "maxItems": 2}
+        }}
+      ]
+    },
+    "planA3": {
+      "allOf": [
+        {"$ref": "#/$defs/planBase"},
+        {"properties": {
+          "candidate_kind": {"const": "A3"},
+          "members": {"type": "array", "prefixItems": [{"$ref": "#/$defs/phrase1Member"}, {"$ref": "#/$defs/phrase2ElongationMember"}, {"$ref": "#/$defs/phrase2CompensationMember"}], "items": false, "minItems": 3, "maxItems": 3},
+          "preserved_gaps": {"type": "array", "prefixItems": [{"$ref": "#/$defs/phrase2Gap"}], "items": false, "minItems": 1, "maxItems": 1},
+          "blend_spans": {"type": "array", "prefixItems": [{"$ref": "#/$defs/span"}, {"$ref": "#/$defs/span"}, {"$ref": "#/$defs/span"}], "items": false, "minItems": 3, "maxItems": 3}
+        }}
+      ]
+    },
+    "planNoOp": {
+      "allOf": [
+        {"$ref": "#/$defs/planBase"},
+        {"properties": {
+          "candidate_kind": {"const": "NO_OP"},
+          "members": {"maxItems": 0},
+          "preserved_gaps": {"maxItems": 0},
+          "blend_spans": {"maxItems": 0}
+        }}
+      ]
+    },
+    "memberReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "member_id", "algorithm_id", "algorithm_version", "spans",
+        "time_mapping", "mapping_source", "timing_effect", "synthesis",
+        "artifact_metrics", "target_pcm_samples_consumed",
+        "reference_pcm_samples_consumed"
+      ],
+      "properties": {
+        "member_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "algorithm_id": {"const": "vocal-repairer.target-only.sparse-hann-granular-remap"},
+        "algorithm_version": {"const": "1.0.0"},
+        "spans": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mismatch_span", "render_span", "blend_span", "actual_edit_span"],
+          "properties": {
+            "mismatch_span": {"$ref": "#/$defs/span"},
+            "render_span": {"$ref": "#/$defs/span"},
+            "blend_span": {"$ref": "#/$defs/span"},
+            "actual_edit_span": {"$ref": "#/$defs/span"}
+          }
+        },
+        "time_mapping": {
+          "type": "array", "minItems": 3, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/knot"}
+        },
+        "mapping_source": {"const": "PHASE2I3_MODEL_FREE_PERFORMANCE_EVIDENCE_DESCRIPTIVE_UNCALIBRATED"},
+        "timing_effect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_abs_source_displacement_samples", "max_abs_source_displacement_ms",
+            "duration_change_samples", "fixed_output_timeline"
+          ],
+          "properties": {
+            "max_abs_source_displacement_samples": {"type": "integer", "minimum": 1},
+            "max_abs_source_displacement_ms": {"type": "number", "exclusiveMinimum": 0},
+            "duration_change_samples": {"const": 0},
+            "fixed_output_timeline": {"const": true}
+          }
+        },
+        "synthesis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "window", "window_samples", "hop_samples", "wsola_search_radius_samples",
+            "wsola_search_step_samples", "wsola_selected_offset_min_samples",
+            "wsola_selected_offset_max_samples", "wsola_overlap_correlation_min",
+            "identity_collar_samples", "raised_cosine_transition_samples",
+            "sample_interpolation", "hidden_resampling", "hidden_normalization",
+            "hidden_duration_change"
+          ],
+          "properties": {
+            "window": {"const": "HANN"},
+            "window_samples": {"type": "integer", "minimum": 64},
+            "hop_samples": {"type": "integer", "minimum": 1},
+            "wsola_search_radius_samples": {"type": "integer", "minimum": 0},
+            "wsola_search_step_samples": {"type": "integer", "minimum": 1},
+            "wsola_selected_offset_min_samples": {"type": "integer"},
+            "wsola_selected_offset_max_samples": {"type": "integer"},
+            "wsola_overlap_correlation_min": {"$ref": "#/$defs/nullableNumber"},
+            "identity_collar_samples": {"type": "integer", "minimum": 0},
+            "raised_cosine_transition_samples": {"type": "integer", "minimum": 1},
+            "sample_interpolation": {"const": "LINEAR_TARGET_PCM_ONLY"},
+            "hidden_resampling": {"const": false},
+            "hidden_normalization": {"const": false},
+            "hidden_duration_change": {"const": false}
+          }
+        },
+        "artifact_metrics": {"$ref": "#/$defs/artifactMetrics"},
+        "target_pcm_samples_consumed": {"type": "integer", "minimum": 1},
+        "reference_pcm_samples_consumed": {"const": 0}
+      }
+    },
+    "nullableNumber": {"anyOf": [{"type": "number"}, {"type": "null"}]},
+    "artifactMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_rms", "candidate_rms", "rms_ratio", "rms_delta_db",
+        "delta_to_source_rms_ratio", "first_difference_rms_ratio",
+        "same_timeline_correlation_diagnostic", "new_clipping_count",
+        "max_boundary_derivative_error", "numeric_veto_pass",
+        "spacey_reverb_like_status", "metallic_robotic_status",
+        "timbre_and_breath_status", "threshold_status"
+      ],
+      "properties": {
+        "source_rms": {"type": "number", "minimum": 0},
+        "candidate_rms": {"type": "number", "minimum": 0},
+        "rms_ratio": {"$ref": "#/$defs/nullableNumber"},
+        "rms_delta_db": {"$ref": "#/$defs/nullableNumber"},
+        "delta_to_source_rms_ratio": {"$ref": "#/$defs/nullableNumber"},
+        "first_difference_rms_ratio": {"$ref": "#/$defs/nullableNumber"},
+        "same_timeline_correlation_diagnostic": {"$ref": "#/$defs/nullableNumber"},
+        "new_clipping_count": {"const": 0},
+        "max_boundary_derivative_error": {"type": "integer", "minimum": 0},
+        "numeric_veto_pass": {"const": true},
+        "spacey_reverb_like_status": {"const": "REQUIRES_HUMAN_LISTENING"},
+        "metallic_robotic_status": {"const": "REQUIRES_HUMAN_LISTENING"},
+        "timbre_and_breath_status": {"const": "REQUIRES_HUMAN_LISTENING"},
+        "threshold_status": {"const": "ENGINEERING_VETO_ONLY_UNCALIBRATED"}
+      }
+    },
+    "artifactChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clipping_invalid_pcm", "locality", "duration_format_integrity",
+        "numeric_rms_spectral_boundary_veto", "spacey_metallic_timbre_breath",
+        "no_op_zero_delta_integrity"
+      ],
+      "properties": {
+        "clipping_invalid_pcm": {"const": "PASS"},
+        "locality": {"const": "PASS"},
+        "duration_format_integrity": {"const": "PASS"},
+        "numeric_rms_spectral_boundary_veto": {"const": "PASS"},
+        "spacey_metallic_timbre_breath": {"const": "UNCONFIRMED_HUMAN_LISTENING_REQUIRED"},
+        "no_op_zero_delta_integrity": {"enum": ["PASS", "NOT_APPLICABLE"]}
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technical_success", "acoustic_success", "human_success", "repair_success",
+        "target_voice_preservation", "f0_status", "locality_status",
+        "artifact_checks", "locality_status", "quality_claim"
+      ],
+      "properties": {
+        "technical_success": {"const": "PASS"},
+        "acoustic_success": {"enum": ["PASS", "UNCONFIRMED"]},
+        "human_success": {"const": "UNCONFIRMED"},
+        "repair_success": {"const": "UNCONFIRMED"},
+        "target_voice_preservation": {"const": "UNCONFIRMED_NO_QUALIFIED_EVALUATOR"},
+        "f0_status": {"enum": ["NOT_EVALUATED", "MEASURED_DESCRIPTIVE_UNCALIBRATED"]},
+        "artifact_checks": {"$ref": "#/$defs/artifactChecks"},
+        "locality_status": {"const": "PASS_SAMPLE_EXACT_OUTSIDE_SPARSE_BLEND_AND_GAPS"},
+        "quality_claim": {"const": "NONE_AUDITION_ONLY_HUMAN_AND_REPAIR_SUCCESS_UNCONFIRMED"}
+      }
+    },
+    "locality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outside_blend_sample_equal", "preserved_gaps_sample_equal",
+        "outside_samples_compared", "preserved_gap_samples_compared",
+        "max_abs_error_outside", "max_abs_error_in_preserved_gaps",
+        "source_pcm_sha256", "candidate_pcm_sha256", "actual_edit_spans",
+        "validation_method"
+      ],
+      "properties": {
+        "outside_blend_sample_equal": {"const": true},
+        "preserved_gaps_sample_equal": {"const": true},
+        "outside_samples_compared": {"type": "integer", "minimum": 1},
+        "preserved_gap_samples_compared": {"type": "integer", "minimum": 0},
+        "max_abs_error_outside": {"const": 0},
+        "max_abs_error_in_preserved_gaps": {"const": 0},
+        "source_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "candidate_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "actual_edit_spans": {"type": "array", "maxItems": 3, "uniqueItems": true, "items": {"$ref": "#/$defs/span"}},
+        "validation_method": {"const": "DIRECT_PCM_SAMPLE_EQUALITY_SPARSE_UNION"}
+      }
+    },
+    "receiptP1": {"allOf": [{"$ref": "#/$defs/memberReceipt"}, {"properties": {"member_id": {"const": "phase2i.case_b.phrase_1.timing_lobe_1"}}}]},
+    "receiptP2a": {"allOf": [{"$ref": "#/$defs/memberReceipt"}, {"properties": {"member_id": {"const": "phase2i.case_b.phrase_2.elongation_lobe"}}}]},
+    "receiptP2b": {"allOf": [{"$ref": "#/$defs/memberReceipt"}, {"properties": {"member_id": {"const": "phase2i.case_b.phrase_2.compensation_lobe"}}}]},
+    "actualP1": {"allOf": [{"$ref": "#/$defs/span"}, {"properties": {"start_sample": {"minimum": 0, "maximum": 110029}, "end_sample": {"minimum": 87099, "maximum": 142090}}}]},
+    "actualP2a": {"allOf": [{"$ref": "#/$defs/span"}, {"properties": {"start_sample": {"minimum": 151572, "maximum": 286429}, "end_sample": {"minimum": 263499, "maximum": 286430}}}]},
+    "actualP2b": {"allOf": [{"$ref": "#/$defs/span"}, {"properties": {"start_sample": {"minimum": 296573, "maximum": 314212}, "end_sample": {"minimum": 296574, "maximum": 401613}}}]},
+    "candidateA1": {
+      "properties": {
+        "candidate_kind": {"const": "A1"},
+        "plan": {"$ref": "#/$defs/planA1"},
+        "actual_edit_spans": {"type": "array", "prefixItems": [{"$ref": "#/$defs/actualP1"}], "items": false, "minItems": 1, "maxItems": 1},
+        "member_receipts": {"type": "array", "prefixItems": [{"$ref": "#/$defs/receiptP1"}], "items": false, "minItems": 1, "maxItems": 1}
+      }
+    },
+    "candidateA2": {
+      "properties": {
+        "candidate_kind": {"const": "A2"},
+        "plan": {"$ref": "#/$defs/planA2"},
+        "actual_edit_spans": {"type": "array", "prefixItems": [{"$ref": "#/$defs/actualP2a"}, {"$ref": "#/$defs/actualP2b"}], "items": false, "minItems": 2, "maxItems": 2},
+        "member_receipts": {"type": "array", "prefixItems": [{"$ref": "#/$defs/receiptP2a"}, {"$ref": "#/$defs/receiptP2b"}], "items": false, "minItems": 2, "maxItems": 2}
+      }
+    },
+    "candidateA3": {
+      "properties": {
+        "candidate_kind": {"const": "A3"},
+        "plan": {"$ref": "#/$defs/planA3"},
+        "actual_edit_spans": {"type": "array", "prefixItems": [{"$ref": "#/$defs/actualP1"}, {"$ref": "#/$defs/actualP2a"}, {"$ref": "#/$defs/actualP2b"}], "items": false, "minItems": 3, "maxItems": 3},
+        "member_receipts": {"type": "array", "prefixItems": [{"$ref": "#/$defs/receiptP1"}, {"$ref": "#/$defs/receiptP2a"}, {"$ref": "#/$defs/receiptP2b"}], "items": false, "minItems": 3, "maxItems": 3}
+      }
+    },
+    "candidateNoOp": {
+      "properties": {
+        "candidate_kind": {"const": "NO_OP"},
+        "plan": {"$ref": "#/$defs/planNoOp"},
+        "actual_edit_spans": {"maxItems": 0},
+        "member_receipts": {"maxItems": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/source-provenance-verification-receipt.schema.json",
+  "title": "Redacted source and provenance verification receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "verification_id", "fixture_id", "fixture_receipt_sha256",
+    "source_identity_sha256", "provenance_sha256", "source_record_sha256",
+    "provenance_record_sha256", "source_role_hashes", "verified_by",
+    "verification_method", "verified_at", "verification_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.source-provenance-verification-receipt/1.0"},
+    "verification_id": {"type": "string", "minLength": 1},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "fixture_receipt_sha256": {"$ref": "#/$defs/sha256"},
+    "source_identity_sha256": {"$ref": "#/$defs/sha256"},
+    "provenance_sha256": {"$ref": "#/$defs/sha256"},
+    "source_record_sha256": {"$ref": "#/$defs/sha256"},
+    "provenance_record_sha256": {"$ref": "#/$defs/sha256"},
+    "source_role_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original_vocal", "current_cover", "corrected_guide"],
+      "properties": {
+        "original_vocal": {"$ref": "#/$defs/sha256"},
+        "current_cover": {"$ref": "#/$defs/sha256"},
+        "corrected_guide": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "verified_by": {"type": "string", "minLength": 1},
+    "verification_method": {"type": "string", "minLength": 1},
+    "verified_at": {"type": "string", "format": "date-time"},
+    "verification_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

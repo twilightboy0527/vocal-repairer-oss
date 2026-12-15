@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i2-human-coarse-anchors.schema.json",
+  "title": "Phase 2-I.2 TARGET-bound human coarse anchors",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "anchor_set_id", "case_id", "recording_id", "target_role",
+    "target_asset_hash", "asset_pcm_hashes", "anchors", "reference_policy",
+    "coarse_anchors_are_final_spans", "old_phase2i_candidate_blind_status",
+    "phase2i1_unanchored_proposal_reuse", "candidate_generation_permitted",
+    "fixture_record_sha256", "security", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.human-coarse-anchor-set/1.0"},
+    "anchor_set_id": {"const": "phase2i.case_b.human_coarse_anchor_set.v1"},
+    "case_id": {"const": "phase2i.case_b.target_performance_mismatch"},
+    "recording_id": {"const": "recording.romantic.target_converted.a8ca42b843a8"},
+    "target_role": {"const": "TARGET_CONVERTED"},
+    "target_asset_hash": {"const": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"},
+    "asset_pcm_hashes": {
+      "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/pcmIdentity"},
+      "allOf": [
+        {"contains": {"const": {"role": "ORIGINAL_REFERENCE", "pcm_sha256": "D2C9386BADC334AAA09D84F2C53D236E6135BED786837D483005C781FE6ADCAE"}}, "minContains": 1, "maxContains": 1},
+        {"contains": {"const": {"role": "ORIGINAL_CONVERTED", "pcm_sha256": "2D8CA298374BA99358A61ED9830AE1946C642D3E3C83CED5273E817CB332A7B2"}}, "minContains": 1, "maxContains": 1},
+        {"contains": {"const": {"role": "GUIDE_REFERENCE", "pcm_sha256": "D9CA1F335438DDE15DA0EC98866711534C826AB8EF6A7740361550DA753AD732"}}, "minContains": 1, "maxContains": 1},
+        {"contains": {"const": {"role": "TARGET_CONVERTED", "pcm_sha256": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"}}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "anchors": {
+      "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+      "items": {"oneOf": [{"$ref": "#/$defs/anchor1"}, {"$ref": "#/$defs/anchor2"}]},
+      "allOf": [
+        {"contains": {"$ref": "#/$defs/anchor1"}, "minContains": 1, "maxContains": 1},
+        {"contains": {"$ref": "#/$defs/anchor2"}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "reference_policy": {
+      "const": {
+        "primary_reference_roles": ["ORIGINAL_REFERENCE", "GUIDE_REFERENCE"],
+        "additional_evidence_roles": ["ORIGINAL_CONVERTED"],
+        "case_a_5_135_5_454_use_for_case_b": "DENIED_DIFFERENT_CASE_AND_TIMELINE"
+      }
+    },
+    "coarse_anchors_are_final_spans": {"const": false},
+    "old_phase2i_candidate_blind_status": {"const": "SUPERSEDED_INVALID_INPUT_SEMANTICS"},
+    "phase2i1_unanchored_proposal_reuse": {"const": "NOT_USED_AS_INPUT_RECOMPUTED_UNDER_ANCHORS"},
+    "candidate_generation_permitted": {"const": false},
+    "fixture_record_sha256": {"$ref": "#/$defs/sha256"},
+    "security": {"$ref": "phase2i1-case-aware-fixture.schema.json#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "pcmIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "pcm_sha256"],
+      "properties": {
+        "role": {"enum": ["ORIGINAL_REFERENCE", "ORIGINAL_CONVERTED", "GUIDE_REFERENCE", "TARGET_CONVERTED"]},
+        "pcm_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "boundTargetSpan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case_id", "recording_id", "timeline_role", "target_asset_hash", "sample_rate", "start_sample", "end_sample", "end_exclusive"],
+      "properties": {
+        "case_id": {"const": "phase2i.case_b.target_performance_mismatch"},
+        "recording_id": {"const": "recording.romantic.target_converted.a8ca42b843a8"},
+        "timeline_role": {"const": "TARGET_CONVERTED"},
+        "target_asset_hash": {"const": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"},
+        "sample_rate": {"const": 44100},
+        "start_sample": {"type": "integer", "minimum": 0, "maximum": 401612},
+        "end_sample": {"type": "integer", "minimum": 1, "maximum": 401613},
+        "end_exclusive": {"const": true}
+      }
+    },
+    "anchorBase": {
+      "type": "object", "additionalProperties": false,
+      "required": ["anchor_id", "case_id", "recording_id", "target_role", "target_asset_hash", "phrase_text", "input_start_seconds", "input_end", "resolved_span", "status", "search_bound_authority", "semantic_span_authority", "repair_span_eligible", "candidate_generation_permitted"],
+      "properties": {
+        "anchor_id": {"type": "string"},
+        "case_id": {"const": "phase2i.case_b.target_performance_mismatch"},
+        "recording_id": {"const": "recording.romantic.target_converted.a8ca42b843a8"},
+        "target_role": {"const": "TARGET_CONVERTED"},
+        "target_asset_hash": {"const": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"},
+        "phrase_text": {"type": "string", "minLength": 1},
+        "input_start_seconds": {"type": "string"},
+        "input_end": {"type": "string"},
+        "resolved_span": {"$ref": "#/$defs/boundTargetSpan"},
+        "status": {"const": "HUMAN_COARSE_ANCHOR"},
+        "search_bound_authority": {"const": "HUMAN_COARSE_ONLY"},
+        "semantic_span_authority": {"const": "NONE"},
+        "repair_span_eligible": {"const": false},
+        "candidate_generation_permitted": {"const": false}
+      }
+    },
+    "anchor1": {
+      "allOf": [
+        {"$ref": "#/$defs/anchorBase"},
+        {"properties": {
+          "anchor_id": {"const": "phase2i.case_b.anchor.performance_mismatch_1"},
+          "phrase_text": {"const": "犬みたいに一途ーにーなって"},
+          "input_start_seconds": {"const": "0.000"},
+          "input_end": {"const": "3.222"},
+          "resolved_span": {"allOf": [{"$ref": "#/$defs/boundTargetSpan"}, {"properties": {"start_sample": {"const": 0}, "end_sample": {"const": 142090}}}]}
+        }}
+      ]
+    },
+    "anchor2": {
+      "allOf": [
+        {"$ref": "#/$defs/anchorBase"},
+        {"properties": {
+          "anchor_id": {"const": "phase2i.case_b.anchor.performance_mismatch_2"},
+          "phrase_text": {"const": "猫みたいにいなくなーらーなーいでねー"},
+          "input_start_seconds": {"const": "3.437"},
+          "input_end": {"const": "RECORDING_END"},
+          "resolved_span": {"allOf": [{"$ref": "#/$defs/boundTargetSpan"}, {"properties": {"start_sample": {"const": 151572}, "end_sample": {"const": 401613}}}]}
+        }}
+      ]
+    }
+  }
+}

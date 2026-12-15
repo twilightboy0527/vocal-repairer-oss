@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/quality-pipeline-result.schema.json",
+  "title": "Staged model-free candidate quality pipeline result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_type", "schema_version", "pipeline_version", "candidate_report", "stages",
+    "required_evidence_complete", "fallback_to_no_op", "created_at"
+  ],
+  "properties": {
+    "artifact_type": { "const": "PIPELINE_RESULT" },
+    "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+    "pipeline_version": { "type": "string", "minLength": 1 },
+    "candidate_report": { "$ref": "candidate-quality-report.schema.json" },
+    "stages": {
+      "type": "array",
+      "prefixItems": [
+        { "$ref": "#/$defs/technical" },
+        { "$ref": "#/$defs/hard" },
+        { "$ref": "#/$defs/cheap" },
+        { "$ref": "#/$defs/mid" },
+        { "$ref": "#/$defs/expensive" },
+        { "$ref": "#/$defs/ranking" }
+      ],
+      "items": false,
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "required_evidence_complete": { "type": "boolean" },
+    "fallback_to_no_op": { "type": "boolean" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "stage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["stage", "status", "evaluated_metric_names", "reason_codes"],
+      "properties": {
+        "stage": { "type": "string" },
+        "status": { "enum": ["PASS", "FAIL", "INCOMPLETE", "SKIPPED", "DEFERRED"] },
+        "evaluated_metric_names": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "reason_codes": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "technical": { "allOf": [{ "$ref": "#/$defs/stage" }, { "properties": { "stage": { "const": "TECHNICAL_PREFLIGHT" } } }] },
+    "hard": { "allOf": [{ "$ref": "#/$defs/stage" }, { "properties": { "stage": { "const": "HARD_GATES" } } }] },
+    "cheap": { "allOf": [{ "$ref": "#/$defs/stage" }, { "properties": { "stage": { "const": "CHEAP_METRICS" } } }] },
+    "mid": { "allOf": [{ "$ref": "#/$defs/stage" }, { "properties": { "stage": { "const": "MID_METRICS" } } }] },
+    "expensive": { "allOf": [{ "$ref": "#/$defs/stage" }, { "properties": { "stage": { "const": "EXPENSIVE_METRICS" } } }] },
+    "ranking": { "allOf": [{ "$ref": "#/$defs/stage" }, { "properties": { "stage": { "const": "RANKING" } } }] }
+  }
+}

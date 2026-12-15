@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/evaluator-capability-matrix.schema.json",
+  "title": "Phase 2-D evaluator capability matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "matrix_id", "evaluators", "production_gate"],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.evaluator-capability-matrix/1.0"},
+    "matrix_id": {"const": "phase2d-safe-evaluators/1"},
+    "evaluators": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["descriptor", "production_ready", "production_blockers"],
+        "properties": {
+          "descriptor": {"$ref": "candidate-evaluator.schema.json"},
+          "production_ready": {"const": false},
+          "production_blockers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "production_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkpoint_loading_permitted", "production_approved", "load_authority", "network_isolation"],
+      "properties": {
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"},
+        "network_isolation": {"const": "PARTIAL_BLOCKED"}
+      }
+    }
+  }
+}

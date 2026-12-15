@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2g-final-gate.schema.json",
+  "title": "Phase 2-G fail-closed final gate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "fixture_candidate_record_sha256", "f0_evidence_sha256",
+    "boundary_evidence_sha256", "real_fixture_status", "evidence_status",
+    "calibration_readiness", "security", "final_gate", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.phase2g-final-gate/1.0"},
+    "fixture_candidate_record_sha256": {"$ref": "#/$defs/sha256"},
+    "f0_evidence_sha256": {"$ref": "#/$defs/sha256"},
+    "boundary_evidence_sha256": {"$ref": "#/$defs/sha256"},
+    "real_fixture_status": {"const": "PAIR_CANDIDATE_REGISTERED_FORMAL_ADMISSION_BLOCKED"},
+    "evidence_status": {
+      "type": "object", "additionalProperties": false,
+      "required": ["f0", "boundary", "real_repair_benchmark", "threshold_fitting"],
+      "properties": {
+        "f0": {"const": "MEASURED_UNCALIBRATED_PRE_REPAIR_PAIR_DIAGNOSTIC"},
+        "boundary": {"const": "NOT_EVALUATED"},
+        "real_repair_benchmark": {"const": "NOT_ADMITTED"},
+        "threshold_fitting": {"const": "NOT_EXECUTED"}
+      }
+    },
+    "calibration_readiness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_count", "calibration_eligible_count", "validation_count", "holdout_count"],
+      "properties": {
+        "evidence_count": {"const": 1},
+        "calibration_eligible_count": {"const": 0},
+        "validation_count": {"const": 0},
+        "holdout_count": {"const": 0}
+      }
+    },
+    "security": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "checkpoint_load", "checkpoint_deserialize", "rvc_inference", "seed_vc_inference",
+        "singer_informed_inference", "content_encoder_load", "cuda_model_initialization",
+        "model_download", "dependency_install", "applio_modified", "firewall_modified",
+        "appcontainer_modified", "system_path_modified", "private_audio_committed",
+        "network_isolation", "phase_2a10_blocker"
+      ],
+      "properties": {
+        "checkpoint_load": {"const": false},
+        "checkpoint_deserialize": {"const": false},
+        "rvc_inference": {"const": false},
+        "seed_vc_inference": {"const": false},
+        "singer_informed_inference": {"const": false},
+        "content_encoder_load": {"const": false},
+        "cuda_model_initialization": {"const": false},
+        "model_download": {"const": false},
+        "dependency_install": {"const": false},
+        "applio_modified": {"const": false},
+        "firewall_modified": {"const": false},
+        "appcontainer_modified": {"const": false},
+        "system_path_modified": {"const": false},
+        "private_audio_committed": {"const": false},
+        "network_isolation": {"const": "PARTIAL_BLOCKED"},
+        "phase_2a10_blocker": {"const": "PHASE_2A10_BLOCKER_NETWORK_ISOLATION"}
+      }
+    },
+    "final_gate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["checkpoint_loading_permitted", "production_approved", "load_authority"],
+      "properties": {
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

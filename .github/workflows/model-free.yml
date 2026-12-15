@@ -1,0 +1,41 @@
+name: Model-free tests
+
+"on": workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux
+          - os: windows-2025
+            platform: win32
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          for file in src/vocal_repairer/static/*.js; do
+            node --check "$file"
+          done
+      - name: Run the full suite and check native Windows coverage
+        env:
+          PYTHONPATH: src
+          PYTHONUTF8: "1"
+        run: python -B .github/run_tests.py ${{ matrix.platform }}

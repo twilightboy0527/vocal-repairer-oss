@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/fixture-annotation.schema.json",
+  "title": "Immutable private fixture annotation revision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "annotation_id", "annotation_version", "supersedes_annotation_hash",
+    "fixture_id", "fixture_identity_sha256", "source_audio_hashes", "annotator_pseudonym",
+    "annotation_protocol_id", "annotation_protocol_version", "annotated_at", "span_schema_version",
+    "sample_rate", "timeline_frame_count", "semantic_span", "coarse_phone_span",
+    "acoustic_contamination_span", "stable_left_anchor", "stable_right_anchor", "blend_span",
+    "donor_reference", "contamination_severity", "annotation_confidence", "quality_labels",
+    "annotation_hash"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.fixture-annotation/1.0"},
+    "annotation_id": {"type": "string", "minLength": 1},
+    "annotation_version": {"type": "integer", "minimum": 1},
+    "supersedes_annotation_hash": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "fixture_identity_sha256": {"$ref": "#/$defs/sha256"},
+    "source_audio_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original_vocal", "current_cover", "corrected_guide"],
+      "properties": {
+        "original_vocal": {"$ref": "#/$defs/sha256"},
+        "current_cover": {"$ref": "#/$defs/sha256"},
+        "corrected_guide": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "annotator_pseudonym": {"type": "string", "minLength": 1},
+    "annotation_protocol_id": {"type": "string", "minLength": 1},
+    "annotation_protocol_version": {"type": "string", "minLength": 1},
+    "annotated_at": {"type": "string", "format": "date-time"},
+    "span_schema_version": {"type": "string", "minLength": 1},
+    "sample_rate": {"enum": [44100, 48000]},
+    "timeline_frame_count": {"type": "integer", "minimum": 1},
+    "semantic_span": {"$ref": "#/$defs/span"},
+    "coarse_phone_span": {"$ref": "#/$defs/span"},
+    "acoustic_contamination_span": {"$ref": "#/$defs/span"},
+    "stable_left_anchor": {"$ref": "#/$defs/span"},
+    "stable_right_anchor": {"$ref": "#/$defs/span"},
+    "blend_span": {"$ref": "#/$defs/span"},
+    "donor_reference": {"type": ["string", "null"], "minLength": 1},
+    "contamination_severity": {"$ref": "#/$defs/label"},
+    "annotation_confidence": {"$ref": "#/$defs/label"},
+    "quality_labels": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/label"}
+    },
+    "annotation_hash": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"annotation_version": {"const": 1}}},
+      "then": {"properties": {"supersedes_annotation_hash": {"type": "null"}}},
+      "else": {"properties": {"supersedes_annotation_hash": {"$ref": "#/$defs/sha256"}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": {"type": "integer", "minimum": 0},
+        "end_sample": {"type": "integer", "minimum": 1}
+      }
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scale_id", "scale_version", "label"],
+      "properties": {
+        "scale_id": {"type": "string", "minLength": 1},
+        "scale_version": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

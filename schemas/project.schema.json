@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/project.schema.json",
+  "title": "Vocal Repairer Phase 1 persisted project",
+  "$comment": "Describes project.json/history snapshots. API-only history_state is excluded.",
+  "type": "object",
+  "required": [
+    "schema_version", "project_id", "name", "canonical_sample_rate", "channel_policy",
+    "timeline", "tracks", "artifacts", "guide_artifacts", "repairs", "composite_repair_regions",
+    "candidates", "adoptions", "quality", "clips", "phoneme_timeline", "guide_source_defaults",
+    "adapter_contract", "model_registry", "performance_policy", "reproducibility_policy",
+    "export_policy", "created_at", "updated_at", "document_revision"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "project_id": { "type": "string", "pattern": "^project_[0-9a-f]{32}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "canonical_sample_rate": { "enum": [44100, 48000] },
+    "guide_alignment_offset_samples": { "type": "integer" },
+    "channel_policy": {
+      "type": "object",
+      "required": ["supported_processing_channels", "stereo_import", "stereo_handling"],
+      "properties": {
+        "supported_processing_channels": { "const": 1 },
+        "stereo_import": { "const": true },
+        "stereo_handling": { "const": "equal_weight_mono_downmix" }
+      },
+      "additionalProperties": false
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "const": 0 },
+        "end_sample": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "tracks": {
+      "type": "object",
+      "required": ["original_vocal", "current_cover", "reference_voice"],
+      "properties": {
+        "original_vocal": { "$ref": "#/$defs/nullableTrack" },
+        "current_cover": { "$ref": "#/$defs/nullableTrack" },
+        "reference_voice": { "$ref": "#/$defs/nullableTrack" }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": { "type": "object", "additionalProperties": { "$ref": "#/$defs/artifact" } },
+    "guide_artifacts": { "type": "array", "items": { "$ref": "#/$defs/guideArtifact" } },
+    "repairs": { "type": "array", "items": { "$ref": "#/$defs/repair" } },
+    "composite_repair_regions": { "type": "array", "items": { "$ref": "#/$defs/compositeRegion" } },
+    "candidates": { "type": "array", "items": { "$ref": "#/$defs/candidate" } },
+    "candidate_rejections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "created_at"],
+        "properties": {
+          "candidate_id": { "type": "string", "pattern": "^candidate_[0-9a-f]{32}$" },
+          "created_at": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "adoptions": { "type": "array", "items": { "$ref": "#/$defs/adoption" } },
+    "quality": { "$ref": "project-quality-state.schema.json" },
+    "clips": { "type": "array", "items": { "$ref": "#/$defs/clip" } },
+    "phoneme_timeline": {
+      "type": "object",
+      "required": ["schema_version", "phone_set", "nodes", "status"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "phone_set": { "type": ["string", "null"] },
+        "nodes": { "type": "array", "items": { "type": "object" } },
+        "status": { "const": "not_analyzed_phase_1" }
+      },
+      "additionalProperties": false
+    },
+    "guide_source_defaults": { "type": "object" },
+    "adapter_contract": {
+      "type": "object",
+      "required": ["version", "configured_adapters", "phase_1_execution_enabled"],
+      "properties": {
+        "version": { "const": "1.0" },
+        "configured_adapters": { "type": "array", "maxItems": 0 },
+        "phase_1_execution_enabled": { "const": false }
+      },
+      "additionalProperties": false
+    },
+    "model_registry": { "type": "array", "items": { "$ref": "#/$defs/modelRecord" } },
+    "performance_policy": { "type": "object" },
+    "reproducibility_policy": { "type": "object" },
+    "export_policy": { "type": "object" },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "document_revision": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z]+_[0-9a-f]{32}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "span": {
+      "type": "object",
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "type": "integer", "minimum": 0 },
+        "end_sample": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "spans": {
+      "type": "object",
+      "required": ["semantic_span", "render_span", "blend_span"],
+      "properties": {
+        "semantic_span": { "$ref": "#/$defs/span" },
+        "render_span": { "$ref": "#/$defs/span" },
+        "blend_span": { "$ref": "#/$defs/span" }
+      },
+      "additionalProperties": false
+    },
+    "timeMap": {
+      "type": "object",
+      "required": ["knots", "interpolation", "extrapolation"],
+      "properties": {
+        "knots": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["project_sample", "artifact_sample"],
+            "properties": {
+              "project_sample": { "type": "integer", "minimum": 0 },
+              "artifact_sample": { "type": "integer", "minimum": 0 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "interpolation": { "const": "linear_monotonic" },
+        "extrapolation": { "const": "forbidden" }
+      },
+      "additionalProperties": false
+    },
+    "nullableTrack": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["role", "source_artifact_id", "canonical_artifact_id", "placement"],
+          "properties": {
+            "role": { "enum": ["original_vocal", "current_cover", "reference_voice"] },
+            "source_artifact_id": { "$ref": "#/$defs/id" },
+            "canonical_artifact_id": { "$ref": "#/$defs/id" },
+            "placement": {
+              "type": "object",
+              "required": ["start_sample", "time_map", "sync_status"],
+              "properties": {
+                "start_sample": { "const": 0 },
+                "time_map": { "enum": ["identity_at_project_rate", "unverified_identity_placeholder"] },
+                "sync_status": { "enum": ["reference_timeline", "unverified"] }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "audioMetadata": {
+      "type": "object",
+      "required": ["sample_rate", "channels", "sample_width_bytes", "sample_count"],
+      "properties": {
+        "sample_rate": { "type": "integer", "minimum": 8000, "maximum": 384000 },
+        "channels": { "enum": [1, 2] },
+        "sample_width_bytes": { "const": 2 },
+        "sample_count": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["artifact_id", "kind", "purpose", "blob_sha256", "relative_path", "audio", "created_at"],
+      "properties": {
+        "artifact_id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["source_audio", "canonical_audio", "generated_audio"] },
+        "purpose": { "type": "string", "minLength": 1 },
+        "blob_sha256": { "$ref": "#/$defs/sha256" },
+        "relative_path": { "type": "string", "pattern": "^artifacts/(source|canonical|generated)/[0-9A-F]{2}/[0-9A-F]{64}\\.[A-Za-z0-9]{1,8}$" },
+        "original_filename": { "type": "string" },
+        "source_artifact_id": { "$ref": "#/$defs/id" },
+        "audio": { "$ref": "#/$defs/audioMetadata" },
+        "derivation": { "type": "object" },
+        "created_at": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "guideArtifact": {
+      "type": "object",
+      "required": ["guide_artifact_id", "target_repair_id", "target_repair_revision_sha256", "target_base_current_cover_artifact_id", "target_base_current_cover_sha256", "target_render_span", "audio_artifact_id", "audio_sha256", "source_kind", "time_map", "effective_content", "provenance", "rights_status", "user_confirmed", "created_at"],
+      "properties": {
+        "guide_artifact_id": { "type": "string", "pattern": "^guide_[0-9a-f]{32}$" },
+        "target_repair_id": { "type": "string", "pattern": "^repair_[0-9a-f]{32}$" },
+        "target_repair_revision_sha256": { "$ref": "#/$defs/sha256" },
+        "target_base_current_cover_artifact_id": { "$ref": "#/$defs/id" },
+        "target_base_current_cover_sha256": { "$ref": "#/$defs/sha256" },
+        "target_render_span": { "$ref": "#/$defs/span" },
+        "audio_artifact_id": { "$ref": "#/$defs/id" },
+        "audio_sha256": { "$ref": "#/$defs/sha256" },
+        "source_kind": { "enum": ["original_vocal", "alternate_take", "imported_guide", "singing_synthesis", "phoneme_constrained_generation", "current_cover_self_donor"] },
+        "time_map": { "$ref": "#/$defs/timeMap" },
+        "effective_content": { "type": "object" },
+        "provenance": { "type": "object" },
+        "rights_status": { "type": "string", "minLength": 1 },
+        "user_confirmed": { "type": "boolean" },
+        "created_at": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "repair": {
+      "type": "object",
+      "required": ["repair_id", "anchor", "label", "issue_type", "target_text", "strategy", "base_current_cover_artifact_id", "base_current_cover_sha256", "guide_source", "spans", "status", "created_at", "updated_at"],
+      "properties": {
+        "repair_id": { "type": "string", "pattern": "^repair_[0-9a-f]{32}$" },
+        "anchor": {
+          "type": "object",
+          "required": ["kind", "semantic_node_id"],
+          "properties": { "kind": { "const": "manual_sample_range" }, "semantic_node_id": { "type": "null" } },
+          "additionalProperties": false
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "issue_type": { "enum": ["pronunciation", "pitch", "timing", "timbre", "combined"] },
+        "target_text": { "type": "string" },
+        "strategy": { "enum": ["voice_conversion", "singing_synthesis", "synthesis_then_voice_conversion", "self_donor_micro_repair"] },
+        "base_current_cover_artifact_id": { "$ref": "#/$defs/id" },
+        "base_current_cover_sha256": { "$ref": "#/$defs/sha256" },
+        "guide_source": {
+          "type": "object",
+          "required": ["source_kind", "track_role", "source_artifact_id", "source_artifact_sha256", "source_time_map", "expected_content", "target_duration_samples", "alignment_policy", "resolved_audio_artifact_id", "guide_artifact_id", "provider_id", "confirmed"],
+          "properties": {
+            "source_kind": {
+              "enum": ["original_vocal", "alternate_take", "imported_guide", "singing_synthesis", "phoneme_constrained_generation", "current_cover_self_donor"]
+            },
+            "track_role": { "type": ["string", "null"] },
+            "source_artifact_id": { "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+            "source_artifact_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+            "source_time_map": { "anyOf": [{ "$ref": "#/$defs/timeMap" }, { "type": "null" }] },
+            "expected_content": { "type": "object" },
+            "target_duration_samples": { "type": "integer", "minimum": 1 },
+            "alignment_policy": { "enum": ["project_timeline_locked", "provider_generated_to_render_span"] },
+            "resolved_audio_artifact_id": { "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+            "guide_artifact_id": { "anyOf": [{ "type": "string", "pattern": "^guide_[0-9a-f]{32}$" }, { "type": "null" }] },
+            "provider_id": { "type": ["string", "null"] },
+            "confirmed": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "spans": { "$ref": "#/$defs/spans" },
+        "status": { "enum": ["draft", "stale_base"] },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "resolutionSegment": {
+      "type": "object",
+      "required": ["span", "repair_ids", "policy"],
+      "properties": {
+        "span": { "$ref": "#/$defs/span" },
+        "repair_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "policy": { "enum": ["single_repair_intent", "overlap_requires_explicit_resolution"] }
+      },
+      "additionalProperties": false
+    },
+    "compositeRegion": {
+      "type": "object",
+      "required": ["region_id", "repair_ids", "is_composite", "semantic_intervals", "render_span", "blend_span", "composition_policy", "resolution_segments"],
+      "properties": {
+        "region_id": { "type": "string", "pattern": "^composite_[0-9a-f]{16}$" },
+        "repair_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "is_composite": { "type": "boolean" },
+        "semantic_intervals": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/span" } },
+        "render_span": { "$ref": "#/$defs/span" },
+        "blend_span": { "$ref": "#/$defs/span" },
+        "composition_policy": { "const": "phase_1_single_adoption_only" },
+        "resolution_segments": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/resolutionSegment" } }
+      },
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["candidate_id", "repair_id", "repair_revision_sha256", "artifact_id", "producer", "base_current_cover_artifact_id", "base_current_cover_sha256", "guide_source_artifact_id", "guide_artifact_id", "render_span", "composition_time_map", "status", "created_at"],
+      "properties": {
+        "candidate_id": { "type": "string", "pattern": "^candidate_[0-9a-f]{32}$" },
+        "repair_id": { "$ref": "#/$defs/id" },
+        "repair_revision_sha256": { "$ref": "#/$defs/sha256" },
+        "artifact_id": { "$ref": "#/$defs/id" },
+        "producer": { "type": "object" },
+        "base_current_cover_artifact_id": { "$ref": "#/$defs/id" },
+        "base_current_cover_sha256": { "$ref": "#/$defs/sha256" },
+        "guide_source_artifact_id": { "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "guide_artifact_id": { "anyOf": [{ "type": "string", "pattern": "^guide_[0-9a-f]{32}$" }, { "type": "null" }] },
+        "render_span": { "$ref": "#/$defs/span" },
+        "composition_time_map": { "$ref": "#/$defs/timeMap" },
+        "status": { "const": "available" },
+        "created_at": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "adoption": {
+      "type": "object",
+      "required": ["adoption_id", "repair_id", "candidate_id", "composition_policy", "created_at"],
+      "properties": {
+        "adoption_id": { "$ref": "#/$defs/id" },
+        "repair_id": { "$ref": "#/$defs/id" },
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "composition_policy": { "enum": ["single_candidate_blend_phase_1", "explicit_margin_overlap_v1"] },
+        "created_at": { "type": "string" },
+        "quality_decision_id": {
+          "anyOf": [
+            { "type": "string", "pattern": "^[a-z]+_[0-9a-f]{32}$" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "clip": {
+      "type": "object",
+      "required": ["clip_id", "artifact_id", "project_span", "base_document_revision", "created_at"],
+      "properties": {
+        "clip_id": { "$ref": "#/$defs/id" },
+        "artifact_id": { "$ref": "#/$defs/id" },
+        "project_span": { "$ref": "#/$defs/span" },
+        "base_document_revision": { "type": "integer", "minimum": 0 },
+        "created_at": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "modelRecord": {
+      "type": "object",
+      "required": ["model_id", "sha256", "source_status", "license_status", "trust_status", "load_permitted"],
+      "properties": {
+        "model_id": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "source_status": { "const": "unverified" },
+        "license_status": { "const": "unverified" },
+        "trust_status": { "const": "not_approved" },
+        "load_permitted": { "const": false }
+      },
+      "additionalProperties": false
+    }
+  }
+}

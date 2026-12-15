@@ -1,0 +1,11 @@
+# Resolution input only. Do not install this file directly.
+# Source: upstream commit 81eed5e8f68b6bed1789f682fe78cdd324495afc.
+# The future uv lock must target CPython 3.12.10 / win_amd64 and include hashes.
+torch==2.7.1+cu128
+torchaudio==2.7.1+cu128
+praat-parselmouth==0.4.7
+
+# Remaining direct requirements are intentionally not promoted to an exact
+# reproducible lock until uv resolves every transitive Windows wheel and the
+# native DLL inventory is recorded. See the pinned upstream requirements hash
+# in runtime-artifact-manifest.json.

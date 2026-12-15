@@ -1,0 +1,29 @@
+{
+  "case_id": "jp_pronunciation_easy_001",
+  "display_name": "いーじー代表回帰",
+  "language": "ja",
+  "issue_type": "pronunciation",
+  "perceived_failure": "いーじー",
+  "target_pronunciation": "いーいー",
+  "rights_status": "user_authorized_for_project_regression_2026-08-22",
+  "phase_1_asset_status": "synthetic_contract_surrogate",
+  "actual_audio_status": "path_not_supplied",
+  "required_routes": [
+    "guide_to_voice_conversion_to_candidate",
+    "synthesis_to_candidate",
+    "synthesis_to_voice_conversion_to_candidate"
+  ],
+  "phase_1_assertions": [
+    "manual_sample_range_anchor",
+    "three_span_invariant",
+    "candidate_provenance_is_manual_import",
+    "blend_outside_samples_are_unchanged",
+    "undo_redo_restores_composition"
+  ],
+  "phase_2_assertions": [
+    "human_listener_prefers_target_pronunciation",
+    "trusted_model_only",
+    "actual_fixture_hash_recorded"
+  ]
+}
+

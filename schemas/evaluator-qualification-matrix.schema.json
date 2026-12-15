@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/evaluator-qualification-matrix.schema.json",
+  "title": "Phase 2-E/2-F evaluator qualification matrix snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "matrix_id", "registry_sha256", "profiles", "production_gate"],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.evaluator-qualification-matrix/1.0"},
+    "matrix_id": {"enum": ["phase2e-evaluator-qualification/1", "phase2f-evaluator-qualification/1"]},
+    "registry_sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "profiles": {
+      "type": "array", "minItems": 5, "maxItems": 5,
+      "items": {"$ref": "evaluator-qualification-profile.schema.json"}
+    },
+    "production_gate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["checkpoint_loading_permitted", "production_approved", "load_authority", "network_isolation", "phase_2a10_blocker"],
+      "properties": {
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"},
+        "network_isolation": {"const": "PARTIAL_BLOCKED"},
+        "phase_2a10_blocker": {"const": "PHASE_2A10_BLOCKER_NETWORK_ISOLATION"}
+      }
+    }
+  }
+}

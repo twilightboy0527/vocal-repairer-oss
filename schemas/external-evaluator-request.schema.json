@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/external-evaluator-request.schema.json",
+  "title": "Hash-bound external evaluator request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "kind", "evaluator_id", "evaluator_version", "candidate_id",
+    "execution_id", "source_artifact_id", "candidate_artifact_id", "input_hash",
+    "output_hash", "target_artifact_id", "target_hash", "spans", "target_phoneme",
+    "expected_phone_sequence", "phone_set", "required_gate_id",
+    "threshold_profile_version", "request_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.external-evaluator-request/1.0"},
+    "kind": {"enum": ["PHONEME", "F0", "SINGER_SIMILARITY", "BACKING_PRESERVATION", "BOUNDARY"]},
+    "evaluator_id": {"type": "string", "minLength": 1},
+    "evaluator_version": {"type": "string", "minLength": 1},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "execution_id": {"type": "string", "minLength": 1},
+    "source_artifact_id": {"type": "string", "minLength": 1},
+    "candidate_artifact_id": {"type": "string", "minLength": 1},
+    "input_hash": {"$ref": "#/$defs/sha256"},
+    "output_hash": {"$ref": "#/$defs/sha256"},
+    "target_artifact_id": {"type": ["string", "null"]},
+    "target_hash": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "spans": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semantic_span", "render_span", "blend_span"],
+      "properties": {
+        "semantic_span": {"$ref": "#/$defs/span"},
+        "render_span": {"$ref": "#/$defs/span"},
+        "blend_span": {"$ref": "#/$defs/span"}
+      }
+    },
+    "target_phoneme": {"type": ["string", "null"]},
+    "expected_phone_sequence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "phone_set": {"type": ["string", "null"]},
+    "required_gate_id": {"type": ["string", "null"]},
+    "threshold_profile_version": {"type": "string", "minLength": 1},
+    "request_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": {"type": "integer", "minimum": 0},
+        "end_sample": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/boundary-annotation-comparison.schema.json",
+  "title": "Candidate boundary measurements compared with finalized human annotation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "comparison_id", "fixture_id", "candidate_id", "annotation_hash",
+    "annotation_finalization_sha256", "boundary_evidence_hash", "input_hash", "output_hash",
+    "errors_samples", "blend_relation", "measurement_coverage", "status",
+    "calibration_status", "threshold_version", "created_at", "comparison_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.boundary-annotation-comparison/1.0"},
+    "comparison_id": {"type": "string", "minLength": 1},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "annotation_hash": {"$ref": "#/$defs/sha256"},
+    "annotation_finalization_sha256": {"$ref": "#/$defs/sha256"},
+    "boundary_evidence_hash": {"$ref": "#/$defs/sha256"},
+    "input_hash": {"$ref": "#/$defs/sha256"},
+    "output_hash": {"$ref": "#/$defs/sha256"},
+    "errors_samples": {"$ref": "#/$defs/errors"},
+    "blend_relation": {
+      "enum": ["CONTAINS_ANNOTATED_CONTAMINATION", "PARTIAL_OVERLAP", "DISJOINT"]
+    },
+    "measurement_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+    "status": {"enum": ["MEASURED_UNCALIBRATED", "EVIDENCE_INCOMPLETE"]},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "threshold_version": {"type": "null"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "comparison_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "MEASURED_UNCALIBRATED"}}, "required": ["status"]},
+      "then": {"properties": {"errors_samples": {"$ref": "#/$defs/completeErrors"}}},
+      "else": {
+        "properties": {
+          "errors_samples": {
+            "allOf": [
+              {"$ref": "#/$defs/errors"},
+              {"not": {"$ref": "#/$defs/completeErrors"}}
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "nonNegative": {"type": "integer", "minimum": 0},
+    "nullableNonNegative": {"type": ["integer", "null"], "minimum": 0},
+    "errors": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "semantic_start", "semantic_end", "contamination_start", "contamination_end",
+        "left_anchor_edge", "right_anchor_edge", "blend_start", "blend_end"
+      ],
+      "properties": {
+        "semantic_start": {"$ref": "#/$defs/nonNegative"},
+        "semantic_end": {"$ref": "#/$defs/nonNegative"},
+        "contamination_start": {"$ref": "#/$defs/nullableNonNegative"},
+        "contamination_end": {"$ref": "#/$defs/nullableNonNegative"},
+        "left_anchor_edge": {"$ref": "#/$defs/nullableNonNegative"},
+        "right_anchor_edge": {"$ref": "#/$defs/nullableNonNegative"},
+        "blend_start": {"$ref": "#/$defs/nonNegative"},
+        "blend_end": {"$ref": "#/$defs/nonNegative"}
+      }
+    },
+    "completeErrors": {
+      "allOf": [
+        {"$ref": "#/$defs/errors"},
+        {"properties": {
+          "contamination_start": {"$ref": "#/$defs/nonNegative"},
+          "contamination_end": {"$ref": "#/$defs/nonNegative"},
+          "left_anchor_edge": {"$ref": "#/$defs/nonNegative"},
+          "right_anchor_edge": {"$ref": "#/$defs/nonNegative"}
+        }}
+      ]
+    }
+  }
+}

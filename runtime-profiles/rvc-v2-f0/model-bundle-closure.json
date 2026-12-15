@@ -1,0 +1,124 @@
+{
+  "assets": [
+    {
+      "approval_status": "denied",
+      "filename": "01 つくよみちゃん公式RVCモデル 通常1.pth",
+      "license": "つくよみちゃん公式RVCモデル利用規約",
+      "local_present": true,
+      "logical_name": "checkpoint",
+      "provenance_status": "confirmed",
+      "publisher": "夢前黎 / つくよみちゃん公式",
+      "required": true,
+      "role": "target singer checkpoint",
+      "sha256": "CD4996435D0E9C9F93858A13D9DDF5442A011388478DAAB1F732E0AC2B2C4020",
+      "size": 55237177,
+      "source_url": "https://tyc.rei-yumesaki.net/files/voice/tyc-rvc.zip"
+    },
+    {
+      "approval_status": "denied",
+      "filename": "hubert_base/config.json",
+      "license": "MIT declared by distribution repository; upstream model/data provenance review open",
+      "local_present": false,
+      "logical_name": "hubert_config",
+      "provenance_status": "confirmed",
+      "publisher": "lj1995/VoiceConversionWebUI",
+      "required": true,
+      "role": "content encoder configuration",
+      "sha256": "0346950779DFB7F9316FA74ED846E2B8A22A08EEDFDC5387B73F327CB1A4A7CF",
+      "size": 1492,
+      "source_url": "https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/e6d0c1a17da07c33557852f9dfa2bd44cc75737d/hubert_base/config.json"
+    },
+    {
+      "approval_status": "denied",
+      "filename": "hubert_base/preprocessor_config.json",
+      "license": "MIT declared by distribution repository; upstream model/data provenance review open",
+      "local_present": false,
+      "logical_name": "hubert_preprocessor",
+      "provenance_status": "confirmed",
+      "publisher": "lj1995/VoiceConversionWebUI",
+      "required": true,
+      "role": "content encoder preprocessing configuration",
+      "sha256": "7C1976A680FB7ACC757CD36FB08EEF878FA36C70B4C9D2D595DF9C608BBBBF0E",
+      "size": 225,
+      "source_url": "https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/e6d0c1a17da07c33557852f9dfa2bd44cc75737d/hubert_base/preprocessor_config.json"
+    },
+    {
+      "approval_status": "denied",
+      "filename": "hubert_base/pytorch_model.bin",
+      "license": "MIT declared by distribution repository; upstream model/data provenance review open",
+      "local_present": false,
+      "logical_name": "hubert_weights",
+      "provenance_status": "confirmed",
+      "publisher": "lj1995/VoiceConversionWebUI",
+      "required": true,
+      "role": "HuBERT/ContentVec content encoder weights",
+      "sha256": "CC8C20F4B90A520757260197A3FF2505705A7ADBD20AD9EEAA4E1A9B38442EF5",
+      "size": 189206711,
+      "source_url": "https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/e6d0c1a17da07c33557852f9dfa2bd44cc75737d/hubert_base/pytorch_model.bin"
+    },
+    {
+      "approval_status": "denied",
+      "filename": "praat_parselmouth-0.4.7-cp312-cp312-win_amd64.whl",
+      "license": "GPL-3.0",
+      "local_present": false,
+      "logical_name": "pm_backend",
+      "provenance_status": "confirmed",
+      "publisher": "Praat-Parselmouth maintainers / PyPI",
+      "required": true,
+      "role": "official-profile F0 backend",
+      "sha256": "7CFD6941A4E8DD1D8398260F1269A831B84E9F230B03C569993E144A20704F99",
+      "size": 8958177,
+      "source_url": "https://files.pythonhosted.org/packages/6c/df/a358062226918326825b7af95850ce561a22c6dcdc2cac0665a8efc6a2d9/praat_parselmouth-0.4.7-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "approval_status": "denied",
+      "filename": "rmvpe.pt",
+      "license": "MIT declared by distribution repository; training provenance review open",
+      "local_present": false,
+      "logical_name": "rmvpe_weights",
+      "provenance_status": "confirmed",
+      "publisher": "lj1995/VoiceConversionWebUI",
+      "required": false,
+      "role": "optional comparison F0 backend weights",
+      "sha256": "6D62215F4306E3CA278246188607209F09AF3DC77ED4232EFDD069798C4EC193",
+      "size": 181184272,
+      "source_url": "https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/e6d0c1a17da07c33557852f9dfa2bd44cc75737d/rmvpe.pt"
+    }
+  ],
+  "blockers": [
+    "checkpoint if_f0/sample_rate/exact architecture remain unknown without deserialize",
+    "raw CLI has no external F0/VUV artifact input",
+    "complete uv transitive wheel/native DLL lock is absent",
+    "required content encoder and PM assets are not present or user-approved",
+    "FFmpeg build/version/license configuration is not qualified",
+    "isolated runtime CUDA probe has not run",
+    "runtime compatibility has not been tested without loading the checkpoint"
+  ],
+  "bundle_id": "tsukuyomi_official_rvc_v1_normal1_phase2a5",
+  "checkpoint_loading_permitted": false,
+  "closure_status": "open",
+  "external_control_profile": {
+    "original_f0": "required_by_vocal_repairer_contract",
+    "raw_cli_support": false,
+    "rms": "required_by_vocal_repairer_contract",
+    "vuv": "required_by_vocal_repairer_contract"
+  },
+  "index_profile": {
+    "auto_discovery": false,
+    "index_present": false,
+    "index_rate": 0,
+    "mode": "disabled"
+  },
+  "load_authority": "denied",
+  "metadata": {
+    "architecture": { "status": "derived", "value": "RVC v2 family" },
+    "feature_dimension": { "status": "derived", "value": 768 },
+    "if_f0": { "status": "unknown", "value": null },
+    "sample_rate": { "status": "unknown", "value": null },
+    "version": { "status": "derived", "value": "v2 family; internal key unobserved" }
+  },
+  "model_family": "RVC v2 F0",
+  "production_approved": false,
+  "schema_version": "vocal-repairer.model-bundle-closure/1.0",
+  "variant": "01 つくよみちゃん公式RVCモデル 通常1.pth"
+}

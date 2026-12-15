@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/candidate-quality-report.schema.json",
+  "title": "Immutable candidate quality report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "candidate_id", "execution_id", "candidate_type", "input_hash",
+    "output_hash", "semantic_span", "render_span", "blend_span", "locality_report",
+    "metric_vector", "gate_results", "ranking_status", "evaluator_version", "created_at"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+    "candidate_id": { "$ref": "#/$defs/id" },
+    "execution_id": { "$ref": "#/$defs/id" },
+    "candidate_type": { "enum": ["GENERATED", "NO_OP"] },
+    "input_hash": { "$ref": "#/$defs/sha256" },
+    "output_hash": { "$ref": "#/$defs/sha256" },
+    "semantic_span": { "$ref": "#/$defs/span" },
+    "render_span": { "$ref": "#/$defs/span" },
+    "blend_span": { "$ref": "#/$defs/span" },
+    "locality_report": { "$ref": "#/$defs/locality" },
+    "metric_vector": { "$ref": "#/$defs/metricVector" },
+    "gate_results": { "$ref": "#/$defs/gateResult" },
+    "ranking_status": {
+      "enum": ["NOT_RANKED", "ELIGIBLE", "HARD_REJECTED", "EVIDENCE_INCOMPLETE", "HUMAN_REVIEW_REQUIRED", "SELECTED"]
+    },
+    "evaluator_version": { "$ref": "#/$defs/id" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "evaluator_evidence": {
+      "type": "array",
+      "items": { "$ref": "evaluator-evidence.schema.json" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "type": "integer", "minimum": 0 },
+        "end_sample": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "ccr": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "ratio", "outside_change_energy", "inside_change_energy", "outside_reference_energy",
+        "inside_reference_energy", "channel_ratios", "blend_coverage_fraction", "status",
+        "reference_energy_status", "scalar_safe_for_gate", "diagnostic_only"
+      ],
+      "properties": {
+        "ratio": { "type": ["number", "null"] },
+        "outside_change_energy": { "type": "integer", "minimum": 0 },
+        "inside_change_energy": { "type": "integer", "minimum": 0 },
+        "outside_reference_energy": { "type": "integer", "minimum": 0 },
+        "inside_reference_energy": { "type": "integer", "minimum": 0 },
+        "channel_ratios": { "type": "array", "items": { "type": ["number", "null"] } },
+        "blend_coverage_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "reference_energy_status": { "enum": ["EXACT_SILENCE_INSIDE", "NONZERO_REFERENCE_ENERGY_UNCALIBRATED"] },
+        "scalar_safe_for_gate": { "const": false },
+        "diagnostic_only": { "const": true }
+      }
+    },
+    "locality": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "schema_version", "semantic_span", "render_span", "blend_span", "effective_blend_spans",
+        "actual_edit_span", "contamination_span", "stable_left_anchor", "stable_right_anchor",
+        "channel_count", "sample_rate", "sample_count", "outside_sample_equal",
+        "outside_samples_compared", "max_abs_error_outside", "rms_error_outside",
+        "stft_error_outside", "input_pcm_sha256", "output_pcm_sha256", "ccr",
+        "validation_method"
+      ],
+      "properties": {
+        "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+        "semantic_span": { "$ref": "#/$defs/span" },
+        "render_span": { "$ref": "#/$defs/span" },
+        "blend_span": { "$ref": "#/$defs/span" },
+        "effective_blend_spans": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/span" } },
+        "actual_edit_span": { "oneOf": [{ "$ref": "#/$defs/span" }, { "type": "null" }] },
+        "contamination_span": { "oneOf": [{ "$ref": "#/$defs/span" }, { "type": "null" }] },
+        "stable_left_anchor": { "oneOf": [{ "$ref": "#/$defs/span" }, { "type": "null" }] },
+        "stable_right_anchor": { "oneOf": [{ "$ref": "#/$defs/span" }, { "type": "null" }] },
+        "channel_count": { "enum": [1, 2] },
+        "sample_rate": { "enum": [44100, 48000] },
+        "sample_count": { "type": "integer", "minimum": 1 },
+        "outside_sample_equal": { "type": "boolean" },
+        "outside_samples_compared": { "type": "integer", "minimum": 0 },
+        "max_abs_error_outside": { "type": "integer", "minimum": 0 },
+        "rms_error_outside": { "type": "number", "minimum": 0 },
+        "stft_error_outside": { "type": ["number", "null"] },
+        "input_pcm_sha256": { "$ref": "#/$defs/sha256" },
+        "output_pcm_sha256": { "$ref": "#/$defs/sha256" },
+        "ccr": { "$ref": "#/$defs/ccr" },
+        "validation_method": { "const": "DIRECT_PCM_SAMPLE_EQUALITY" }
+      }
+    },
+    "threshold": {
+      "type": "object", "additionalProperties": false,
+      "required": ["threshold_id", "threshold_source", "calibration_status", "threshold_version", "value"],
+      "properties": {
+        "threshold_id": { "$ref": "#/$defs/id" },
+        "threshold_source": { "enum": ["RESEARCH", "DATASET_CALIBRATED", "ENGINEERING_DEFAULT", "UNKNOWN"] },
+        "calibration_status": { "enum": ["CALIBRATED", "UNCALIBRATED"] },
+        "threshold_version": { "$ref": "#/$defs/id" },
+        "value": { "type": ["number", "null"] },
+        "unit": { "type": ["string", "null"] },
+        "evidence_artifact_ids": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      },
+      "allOf": [{
+        "if": { "properties": { "calibration_status": { "const": "CALIBRATED" } } },
+        "then": {
+          "properties": {
+            "threshold_source": { "const": "DATASET_CALIBRATED" },
+            "value": { "type": "number" },
+            "unit": { "type": "string", "minLength": 1 },
+            "evidence_artifact_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } }
+          },
+          "required": ["unit", "evidence_artifact_ids"]
+        }
+      }]
+    },
+    "metric": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "name", "value", "unit", "evaluator", "evaluator_version", "metric_version",
+        "threshold_version", "input_artifact_id", "candidate_id", "cost_tier", "diagnostic_only", "unavailable_reason"
+      ],
+      "properties": {
+        "name": { "$ref": "#/$defs/id" },
+        "value": { "type": ["number", "boolean", "null"] },
+        "unit": { "$ref": "#/$defs/id" },
+        "evaluator": { "$ref": "#/$defs/id" },
+        "evaluator_version": { "$ref": "#/$defs/id" },
+        "metric_version": { "$ref": "#/$defs/id" },
+        "threshold_version": { "type": ["string", "null"] },
+        "input_artifact_id": { "$ref": "#/$defs/id" },
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "cost_tier": { "enum": ["CHEAP", "MID", "EXPENSIVE"] },
+        "diagnostic_only": { "type": "boolean" },
+        "unavailable_reason": { "type": ["string", "null"] }
+      }
+    },
+    "metricVector": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "candidate_id", "metrics"],
+      "properties": {
+        "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "metrics": { "type": "array", "items": { "$ref": "#/$defs/metric" } }
+      }
+    },
+    "gate": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "gate_id", "kind", "status", "reason", "evidence_artifact_ids", "threshold",
+        "evaluator_id", "evaluator_version", "evidence_input_hash", "evidence_output_hash"
+      ],
+      "properties": {
+        "gate_id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["HARD", "SOFT"] },
+        "status": { "enum": ["PASS", "FAIL", "NOT_EVALUATED"] },
+        "reason": { "$ref": "#/$defs/id" },
+        "evidence_artifact_ids": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "threshold": { "oneOf": [{ "$ref": "#/$defs/threshold" }, { "type": "null" }] },
+        "evaluator_id": { "type": ["string", "null"] },
+        "evaluator_version": { "type": ["string", "null"] },
+        "evidence_input_hash": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "evidence_output_hash": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+      },
+      "allOf": [{
+        "if": { "properties": { "status": { "enum": ["PASS", "FAIL"] } } },
+        "then": {
+          "properties": {
+            "evidence_artifact_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+            "evaluator_id": { "$ref": "#/$defs/id" },
+            "evaluator_version": { "$ref": "#/$defs/id" },
+            "evidence_input_hash": { "$ref": "#/$defs/sha256" },
+            "evidence_output_hash": { "$ref": "#/$defs/sha256" }
+          }
+        }
+      }]
+    },
+    "gateResult": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "schema_version", "candidate_id", "gates", "evaluator_version",
+        "threshold_profile_version", "required_hard_gate_ids", "release_policy_calibration",
+        "release_policy_artifact_ids"
+      ],
+      "properties": {
+        "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "gates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/gate" } },
+        "evaluator_version": { "$ref": "#/$defs/id" },
+        "threshold_profile_version": { "$ref": "#/$defs/id" },
+        "required_hard_gate_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "release_policy_calibration": { "enum": ["CALIBRATED", "UNCALIBRATED"] },
+        "release_policy_artifact_ids": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      },
+      "allOf": [{
+        "if": { "properties": { "release_policy_calibration": { "const": "CALIBRATED" } } },
+        "then": { "properties": { "release_policy_artifact_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } } } }
+      }]
+    }
+  }
+}

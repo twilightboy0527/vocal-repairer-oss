@@ -1,0 +1,30 @@
+{
+  "contract_version": "vocal-repairer.real-fixture-evaluation/1.0.0",
+  "qualification_registry_sha256": "A9F51E0BFD7833AB4D918941B08A59D5A74A4B259CA77EB6CD03E7E78AF5A0CA",
+  "profiles": {
+    "vocal-repairer.evaluator.f0.zero-crossing-qualification": "42F744D29EAF9FA854C10F0D41A59BCE01769018A3B4EC706F4D7CC00F030D3D",
+    "vocal-repairer.evaluator.boundary.pcm-transition": "9DDB777B869B1BEECBA30AA41BC9219ABA5A649A44A085DEEAE3BC7691165F82"
+  },
+  "required_observations": {
+    "vocal-repairer.evaluator.f0.zero-crossing-qualification": [
+      "candidate_f0",
+      "candidate_vuv",
+      "confidence",
+      "contour_similarity",
+      "f0_error",
+      "invalid_frame_count",
+      "target_f0",
+      "target_vuv",
+      "voiced_mask",
+      "vuv_mismatch_rate"
+    ],
+    "vocal-repairer.evaluator.boundary.pcm-transition": [
+      "anchor_rms_error",
+      "confidence",
+      "rms_transition_residual",
+      "waveform_transition_residual"
+    ]
+  },
+  "threshold_policy": "MEASURE_ONLY_UNCALIBRATED_NO_ACCEPTANCE_THRESHOLD",
+  "contract_sha256": "D64EE8DC45185DD42ECD3FA437EF9C560572B09FA8EE279A882DF53DB0E99361"
+}

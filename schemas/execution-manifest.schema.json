@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/execution-manifest.schema.json",
+  "title": "Vocal Repairer Phase 2-A.4 mutable execution status manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "project_id",
+    "repair_region_id",
+    "request_id",
+    "request_manifest_sha256",
+    "frozen_request",
+    "generation_spec_sha256",
+    "candidate_basis_sha256",
+    "staging_manifest_sha256",
+    "asset_execution_manifest_sha256",
+    "semantic_span",
+    "render_span",
+    "blend_span",
+    "canonical_sample_rate",
+    "guide_crop_span",
+    "model_bundle",
+    "bundle_approval",
+    "runtime_evidence",
+    "runner_id",
+    "requested_device",
+    "operation",
+    "created_at",
+    "timeout_seconds",
+    "execution_policy",
+    "runner_parameters",
+    "input_artifacts",
+    "output_artifacts",
+    "status",
+    "failure_code",
+    "status_history"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.execution-manifest/1.0" },
+    "job_id": { "type": "string", "pattern": "^job_[0-9a-f]{32}$" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "repair_region_id": { "type": "string", "pattern": "^repair_[0-9a-f]{32}$" },
+    "request_id": { "type": "string", "minLength": 1 },
+    "request_manifest_sha256": { "$ref": "#/$defs/sha256" },
+    "frozen_request": { "type": "object" },
+    "generation_spec_sha256": { "$ref": "#/$defs/sha256" },
+    "candidate_basis_sha256": { "$ref": "#/$defs/sha256" },
+    "staging_manifest_sha256": { "$ref": "#/$defs/sha256" },
+    "asset_execution_manifest_sha256": { "$ref": "#/$defs/sha256" },
+    "semantic_span": { "$ref": "#/$defs/span" },
+    "render_span": { "$ref": "#/$defs/span" },
+    "blend_span": { "$ref": "#/$defs/span" },
+    "canonical_sample_rate": { "enum": [44100, 48000] },
+    "guide_crop_span": { "$ref": "#/$defs/span" },
+    "model_bundle": { "$ref": "#/$defs/modelBundle" },
+    "bundle_approval": { "$ref": "#/$defs/bundleApproval" },
+    "runtime_evidence": { "$ref": "#/$defs/runtimeEvidence" },
+    "runner_id": { "enum": ["fake.v1", "strict_rvc_preflight.v1"] },
+    "requested_device": { "type": "string", "pattern": "^(fake|cuda:[0-9]+)$" },
+    "operation": { "enum": ["generate", "preflight"] },
+    "created_at": { "type": "string", "minLength": 1 },
+    "timeout_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "execution_policy": { "$ref": "#/$defs/executionPolicy" },
+    "runner_parameters": { "type": "object" },
+    "input_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "output_artifacts": {
+      "type": "array",
+      "maxItems": 1,
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "status": {
+      "enum": [
+        "created",
+        "prepared",
+        "preflight_passed",
+        "running",
+        "worker_succeeded",
+        "verifying",
+        "verified",
+        "published",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "failure_code": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "BUNDLE_NOT_APPROVED",
+        "RUNTIME_NOT_READY",
+        "DEVICE_UNAVAILABLE",
+        "INVALID_REQUEST",
+        "INVALID_SPAN",
+        "INPUT_ARTIFACT_MISSING",
+        "ASSET_MISSING",
+        "OUTPUT_ARTIFACT_INVALID",
+        "RUNNER_TIMEOUT",
+        "RUNNER_CANCELLED",
+        "RUNNER_CRASH",
+        "RUNNER_TERMINATION_FAILED",
+        "VERIFY_FAILED",
+        "PUBLISH_FAILED",
+        "MODEL_LOADING_BLOCKED",
+        "SEPARATION_BACKEND_UNAVAILABLE",
+        "WORKER_PROTOCOL_ERROR"
+      ]
+    },
+    "status_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/statusEvent" }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9A-F]{64}$"
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "type": "integer", "minimum": 0 },
+        "end_sample": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "assetBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logical_name", "sha256"],
+      "properties": {
+        "logical_name": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "modelBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundle_id",
+        "descriptor_sha256",
+        "asset_hashes",
+        "runtime_profile_id",
+        "runtime_profile_sha256"
+      ],
+      "properties": {
+        "bundle_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" },
+        "descriptor_sha256": { "$ref": "#/$defs/sha256" },
+        "asset_hashes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/assetBinding" }
+        },
+        "runtime_profile_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" },
+        "runtime_profile_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "bundleApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundle_descriptor_sha256",
+        "runtime_profile_sha256",
+        "approval_scope",
+        "approved_by",
+        "load_authority",
+        "production_approved"
+      ],
+      "properties": {
+        "bundle_descriptor_sha256": { "$ref": "#/$defs/sha256" },
+        "runtime_profile_sha256": { "$ref": "#/$defs/sha256" },
+        "approval_scope": { "enum": ["denied", "preflight_only", "fake_execution"] },
+        "approved_by": { "type": ["string", "null"] },
+        "load_authority": { "const": "denied" },
+        "production_approved": { "const": false }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "approval_scope": { "const": "denied" } }, "required": ["approval_scope"] },
+          "then": { "properties": { "approved_by": { "type": "null" } } },
+          "else": { "properties": { "approved_by": { "const": "user" } } }
+        }
+      ]
+    },
+    "runtimeEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime_profile_id",
+        "runtime_profile_sha256",
+        "runtime_exists",
+        "required_packages_present",
+        "available_devices",
+        "declared_asset_names"
+      ],
+      "properties": {
+        "runtime_profile_id": { "type": "string" },
+        "runtime_profile_sha256": { "$ref": "#/$defs/sha256" },
+        "runtime_exists": { "type": "boolean" },
+        "required_packages_present": { "type": "boolean" },
+        "available_devices": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^(fake|cuda:[0-9]+)$" }
+        },
+        "declared_asset_names": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" }
+        }
+      }
+    },
+    "executionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested_device",
+        "allow_fallback",
+        "fallback_devices",
+        "network_access",
+        "auto_download",
+        "auto_discovery"
+      ],
+      "properties": {
+        "requested_device": { "type": "string", "pattern": "^(fake|cuda:[0-9]+)$" },
+        "allow_fallback": { "const": false },
+        "fallback_devices": { "type": "array", "maxItems": 0 },
+        "network_access": { "const": "deny" },
+        "auto_download": { "const": false },
+        "auto_discovery": { "const": false }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_name",
+        "relative_path",
+        "sha256",
+        "byte_size",
+        "sample_rate",
+        "channels",
+        "sample_count"
+      ],
+      "properties": {
+        "logical_name": { "enum": ["content_audio", "candidate_audio"] },
+        "relative_path": { "enum": ["input/content.wav", "verified/candidate.wav"] },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "byte_size": { "type": "integer", "minimum": 1, "maximum": 536870912 },
+        "sample_rate": { "type": ["integer", "null"] },
+        "channels": { "type": ["integer", "null"] },
+        "sample_count": { "type": ["integer", "null"] }
+      }
+    },
+    "statusEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "timestamp"],
+      "properties": {
+        "status": {
+          "enum": [
+            "created",
+            "prepared",
+            "preflight_passed",
+            "running",
+            "worker_succeeded",
+            "verifying",
+            "verified",
+            "published",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "timestamp": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

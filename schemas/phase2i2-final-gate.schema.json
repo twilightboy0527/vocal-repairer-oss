@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i2-final-gate.schema.json",
+  "title": "Phase 2-I.2 closed localization-only gate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "fixture_record_sha256", "supersession_record_sha256",
+    "anchor_set_record_sha256", "localization_record_sha256", "case_b_status",
+    "localization_status", "semantic_span_status", "final_spans",
+    "old_phase2i_candidate_blind_status", "candidate_generation_permitted",
+    "repair_success", "security", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.phase2i2-final-gate/1.0"},
+    "fixture_record_sha256": {"$ref": "#/$defs/sha256"},
+    "supersession_record_sha256": {"$ref": "#/$defs/sha256"},
+    "anchor_set_record_sha256": {"$ref": "#/$defs/sha256"},
+    "localization_record_sha256": {"$ref": "#/$defs/sha256"},
+    "case_b_status": {"const": "HUMAN_COARSE_ANCHORS_BOUND_LOCALIZATION_UNCONFIRMED"},
+    "localization_status": {"const": "MODEL_FREE_LOCALIZATION_CANDIDATES_UNCONFIRMED"},
+    "semantic_span_status": {"const": "UNKNOWN_PENDING_HUMAN_CONFIRMATION"},
+    "final_spans": {"$ref": "phase2i2-anchor-localization.schema.json#/$defs/finalSpans"},
+    "old_phase2i_candidate_blind_status": {"const": "SUPERSEDED_INVALID_INPUT_SEMANTICS"},
+    "candidate_generation_permitted": {"const": false},
+    "repair_success": {"const": "NOT_EVALUATED_NO_VALID_CANDIDATE"},
+    "security": {"$ref": "phase2i1-case-aware-fixture.schema.json#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i3-final-gate.schema.json",
+  "title": "Phase 2-I.2 corrected semantic/performance final gate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "fixture_record_sha256", "semantic_correction_record_sha256",
+    "performance_analysis_record_sha256", "case_a_status", "case_b_status",
+    "semantic_range_status", "performance_mismatch_candidate_status", "final_spans",
+    "old_phase2i2_final_gate_status", "old_phase2i_candidate_blind_status",
+    "span_candidate_emission_permitted", "audio_candidate_generation_permitted",
+    "candidate_generation_permitted", "repair_success", "checkpoint_loading_permitted",
+    "production_approved", "load_authority", "security", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.phase2i2-corrected-final-gate/1.0"},
+    "fixture_record_sha256": {"$ref": "#/$defs/sha256"},
+    "semantic_correction_record_sha256": {"$ref": "#/$defs/sha256"},
+    "performance_analysis_record_sha256": {"$ref": "#/$defs/sha256"},
+    "case_a_status": {"const": "SEPARATE_ORIGINAL_CONVERTED_PRONUNCIATION_CASE_UNCHANGED"},
+    "case_b_status": {"const": "HUMAN_SEMANTIC_RANGES_CONFIRMED_PERFORMANCE_MISMATCH_CANDIDATES_FOUND"},
+    "semantic_range_status": {"const": "CONFIRMED_HUMAN_SEMANTIC_RANGE"},
+    "performance_mismatch_candidate_status": {"const": "MODEL_FREE_DIAGNOSTIC_CANDIDATES_PRESENT"},
+    "final_spans": {"$ref": "phase2i3-performance-mismatch-analysis.schema.json#/$defs/finalSpans"},
+    "old_phase2i2_final_gate_status": {"const": "SUPERSEDED_AS_CURRENT_STATE"},
+    "old_phase2i_candidate_blind_status": {"const": "SUPERSEDED_INVALID_INPUT_SEMANTICS"},
+    "span_candidate_emission_permitted": {"const": true},
+    "audio_candidate_generation_permitted": {"const": false},
+    "candidate_generation_permitted": {"const": false},
+    "repair_success": {"const": "NOT_EVALUATED_NO_AUDIO_CANDIDATE"},
+    "checkpoint_loading_permitted": {"const": false},
+    "production_approved": {"const": false},
+    "load_authority": {"const": "DENIED"},
+    "security": {"$ref": "phase2i1-case-aware-fixture.schema.json#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i1-case-aware-fixture.schema.json",
+  "title": "Phase 2-I.1 case-aware four-recording fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "fixture_id", "recording_group_id", "recordings", "cases",
+    "candidate_generation", "security", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.case-aware-fixture/2.0"},
+    "fixture_id": {"const": "phase2i.fixture.case_aware_multi_reference_v2"},
+    "recording_group_id": {"const": "phase2i.recording_group.romantic_four_asset_v1"},
+    "recordings": {
+      "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/recording"},
+      "allOf": [
+        {"contains": {"properties": {"role": {"const": "ORIGINAL_REFERENCE"}, "recording_id": {"const": "recording.romantic.original_reference.63bf353eed37"}, "source_file_sha256": {"const": "63BF353EED37A4EBAABD9A8008F1E0726BC45097C54FAADF3EBF55F4C08D9999"}, "canonical_pcm_sha256": {"const": "D2C9386BADC334AAA09D84F2C53D236E6135BED786837D483005C781FE6ADCAE"}, "sample_count": {"const": 394171}}, "required": ["role", "recording_id", "source_file_sha256", "canonical_pcm_sha256", "sample_count"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "ORIGINAL_CONVERTED"}, "recording_id": {"const": "recording.romantic.original_converted.495bd14e5360"}, "source_file_sha256": {"const": "495BD14E536033CAD60912E3AE8A65A7ED7357A14C8F0D1029631C816D4E8554"}, "canonical_pcm_sha256": {"const": "2D8CA298374BA99358A61ED9830AE1946C642D3E3C83CED5273E817CB332A7B2"}, "sample_count": {"const": 391704}}, "required": ["role", "recording_id", "source_file_sha256", "canonical_pcm_sha256", "sample_count"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "GUIDE_REFERENCE"}, "recording_id": {"const": "recording.romantic.guide_reference.c813f426c2ad"}, "source_file_sha256": {"const": "C813F426C2ADEAC495D2A01D5A6399D5B3F0D4CC5D30ECF104491AAABFD0E417"}, "canonical_pcm_sha256": {"const": "D9CA1F335438DDE15DA0EC98866711534C826AB8EF6A7740361550DA753AD732"}, "sample_count": {"const": 410108}}, "required": ["role", "recording_id", "source_file_sha256", "canonical_pcm_sha256", "sample_count"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "TARGET_CONVERTED"}, "recording_id": {"const": "recording.romantic.target_converted.a8ca42b843a8"}, "source_file_sha256": {"const": "A8CA42B843A8C6084D1B9F9A234D0E014419FFEDC345EB2AFA5B1F706D65E0D6"}, "canonical_pcm_sha256": {"const": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"}, "sample_count": {"const": 401613}}, "required": ["role", "recording_id", "source_file_sha256", "canonical_pcm_sha256", "sample_count"]}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "cases": {
+      "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+      "items": {"oneOf": [{"$ref": "#/$defs/caseA"}, {"$ref": "#/$defs/caseB"}]},
+      "allOf": [
+        {"contains": {"properties": {"case_id": {"const": "phase2i.case_a.original_converted_pronunciation"}}, "required": ["case_id"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"case_id": {"const": "phase2i.case_b.target_performance_mismatch"}}, "required": ["case_id"]}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "candidate_generation": {"const": "BLOCKED_ALL_CASES_PHASE2I1"},
+    "security": {"$ref": "#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "role": {"enum": ["ORIGINAL_REFERENCE", "ORIGINAL_CONVERTED", "GUIDE_REFERENCE", "TARGET_CONVERTED"]},
+    "recording": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recording_id", "role", "source_file_sha256", "canonical_pcm_sha256", "sample_rate", "sample_count"],
+      "properties": {
+        "recording_id": {"$ref": "#/$defs/id"},
+        "role": {"$ref": "#/$defs/role"},
+        "source_file_sha256": {"$ref": "#/$defs/sha256"},
+        "canonical_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "sample_rate": {"const": 44100},
+        "sample_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "humanHint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recording_id", "timeline_role", "start", "end", "unit", "source", "status"],
+      "properties": {
+        "recording_id": {"$ref": "#/$defs/id"},
+        "timeline_role": {"$ref": "#/$defs/role"},
+        "start": {"type": ["string", "null"]},
+        "end": {"type": ["string", "null"]},
+        "unit": {"enum": ["SECONDS", "SEMANTIC_DESCRIPTION"]},
+        "source": {"type": "string", "minLength": 1},
+        "status": {"enum": ["HUMAN_SEMANTIC_HINT", "SEMANTIC_ONLY_NO_TIME_BOUNDARY"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"unit": {"const": "SECONDS"}}, "required": ["unit"]},
+          "then": {
+            "properties": {
+              "start": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"},
+              "end": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"},
+              "status": {"const": "HUMAN_SEMANTIC_HINT"}
+            }
+          },
+          "else": {
+            "properties": {
+              "start": {"type": "null"}, "end": {"type": "null"},
+              "status": {"const": "SEMANTIC_ONLY_NO_TIME_BOUNDARY"}
+            }
+          }
+        }
+      ]
+    },
+    "semanticEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "kind", "source", "expected", "observed", "description", "acoustic_boundary_authority"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/id"},
+        "kind": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "minLength": 1},
+        "expected": {"type": ["string", "null"]},
+        "observed": {"type": ["string", "null"]},
+        "description": {"type": "string", "minLength": 1},
+        "acoustic_boundary_authority": {"const": "NONE"}
+      }
+    },
+    "boundSpan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case_id", "recording_id", "timeline_role", "target_asset_hash", "sample_rate", "start_sample", "end_sample", "end_exclusive"],
+      "properties": {
+        "case_id": {"$ref": "#/$defs/id"},
+        "recording_id": {"$ref": "#/$defs/id"},
+        "timeline_role": {"$ref": "#/$defs/role"},
+        "target_asset_hash": {"$ref": "#/$defs/sha256"},
+        "sample_rate": {"const": 44100},
+        "start_sample": {"type": "integer", "minimum": 0},
+        "end_sample": {"type": "integer", "minimum": 1},
+        "end_exclusive": {"const": true}
+      }
+    },
+    "case": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "case_id", "recording_id", "source_roles", "target_role", "target_asset_hash",
+        "problem_types", "human_hints", "semantic_evidence", "semantic_span",
+        "semantic_span_status", "status", "candidate_generation_permitted"
+      ],
+      "properties": {
+        "case_id": {"$ref": "#/$defs/id"},
+        "recording_id": {"$ref": "#/$defs/id"},
+        "source_roles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/role"}},
+        "target_role": {"$ref": "#/$defs/role"},
+        "target_asset_hash": {"$ref": "#/$defs/sha256"},
+        "problem_types": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "human_hints": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/humanHint"}},
+        "semantic_evidence": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/semanticEvidence"}},
+        "semantic_span": {"anyOf": [{"$ref": "#/$defs/boundSpan"}, {"type": "null"}]},
+        "semantic_span_status": {"enum": ["HUMAN_SEMANTIC_HINT", "UNKNOWN_PENDING_TARGET_LOCALIZATION"]},
+        "status": {"enum": ["PREPARED_HUMAN_HINT_BOUND_NO_CANDIDATE", "PENDING_TARGET_LOCALIZATION"]},
+        "candidate_generation_permitted": {"const": false}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"semantic_span_status": {"const": "UNKNOWN_PENDING_TARGET_LOCALIZATION"}}, "required": ["semantic_span_status"]},
+          "then": {"properties": {"semantic_span": {"type": "null"}, "status": {"const": "PENDING_TARGET_LOCALIZATION"}}},
+          "else": {"properties": {"semantic_span": {"$ref": "#/$defs/boundSpan"}, "status": {"const": "PREPARED_HUMAN_HINT_BOUND_NO_CANDIDATE"}}}
+        }
+      ]
+    },
+    "caseA": {
+      "allOf": [
+        {"$ref": "#/$defs/case"},
+        {
+          "properties": {
+            "case_id": {"const": "phase2i.case_a.original_converted_pronunciation"},
+            "recording_id": {"const": "recording.romantic.original_converted.495bd14e5360"},
+            "source_roles": {"const": ["ORIGINAL_REFERENCE"]},
+            "target_role": {"const": "ORIGINAL_CONVERTED"},
+            "target_asset_hash": {"const": "2D8CA298374BA99358A61ED9830AE1946C642D3E3C83CED5273E817CB332A7B2"},
+            "problem_types": {"const": ["PRONUNCIATION_PHONEME_ERROR"]},
+            "human_hints": {"const": [{"recording_id": "recording.romantic.original_converted.495bd14e5360", "timeline_role": "ORIGINAL_CONVERTED", "start": "5.135", "end": "5.454", "unit": "SECONDS", "source": "USER_AUDACITY_AND_SEMANTIC_CORRECTION", "status": "HUMAN_SEMANTIC_HINT"}]},
+            "semantic_evidence": {"const": [{"evidence_id": "phase2i.case_a.user_pronunciation_report", "kind": "EXPECTED_VS_OBSERVED_PRONUNCIATION", "source": "USER_CORRECTION", "expected": "いなく", "observed": "いなか", "description": "RVC pronunciation failure reported on ORIGINAL_CONVERTED only", "acoustic_boundary_authority": "NONE"}]},
+            "semantic_span": {"const": {"case_id": "phase2i.case_a.original_converted_pronunciation", "recording_id": "recording.romantic.original_converted.495bd14e5360", "timeline_role": "ORIGINAL_CONVERTED", "target_asset_hash": "2D8CA298374BA99358A61ED9830AE1946C642D3E3C83CED5273E817CB332A7B2", "sample_rate": 44100, "start_sample": 226454, "end_sample": 240521, "end_exclusive": true}},
+            "semantic_span_status": {"const": "HUMAN_SEMANTIC_HINT"},
+            "status": {"const": "PREPARED_HUMAN_HINT_BOUND_NO_CANDIDATE"},
+            "candidate_generation_permitted": {"const": false}
+          }
+        }
+      ]
+    },
+    "caseB": {
+      "allOf": [
+        {"$ref": "#/$defs/case"},
+        {
+          "properties": {
+            "case_id": {"const": "phase2i.case_b.target_performance_mismatch"},
+            "recording_id": {"const": "recording.romantic.target_converted.a8ca42b843a8"},
+            "source_roles": {"const": ["ORIGINAL_REFERENCE", "GUIDE_REFERENCE"]},
+            "target_role": {"const": "TARGET_CONVERTED"},
+            "target_asset_hash": {"const": "3532CD5C8B4FB6254D6950E0DDE2EBE0F7B89E17521D79AD31E21B57284BE3E6"},
+            "problem_types": {"const": ["SYLLABLE_DURATION_MISMATCH", "VOWEL_ELONGATION_MISMATCH", "NOTE_ALLOCATION_MISMATCH", "PHRASE_TIMING_MISMATCH", "SINGING_PATTERN_MISMATCH"]},
+            "human_hints": {"const": [{"recording_id": "recording.romantic.target_converted.a8ca42b843a8", "timeline_role": "TARGET_CONVERTED", "start": null, "end": null, "unit": "SEMANTIC_DESCRIPTION", "source": "USER_PROVIDED_LYRIC_AND_PERFORMANCE_DESCRIPTION", "status": "SEMANTIC_ONLY_NO_TIME_BOUNDARY"}]},
+            "semantic_evidence": {"const": [{"evidence_id": "phase2i.case_b.user_performance_report", "kind": "EXPECTED_VS_OBSERVED_SINGING_PATTERN", "source": "USER_DESCRIPTION", "expected": "犬みたいに一途になって、猫みたいにーいなく、ならないーでねー", "observed": "犬みたいに一途ーにーなって、猫みたいにいなくなーらーなーいでねー", "description": "Composite syllable, vowel, note-allocation, phrase-timing and singing-pattern mismatch", "acoustic_boundary_authority": "NONE"}]},
+            "semantic_span": {"type": "null"},
+            "semantic_span_status": {"const": "UNKNOWN_PENDING_TARGET_LOCALIZATION"},
+            "status": {"const": "PENDING_TARGET_LOCALIZATION"},
+            "candidate_generation_permitted": {"const": false}
+          }
+        }
+      ]
+    },
+    "security": {
+      "type": "object", "additionalProperties": false,
+      "required": ["checkpoint_load", "deserialize", "rvc_inference", "seed_vc_inference", "singer_inference", "cuda_model_init", "model_download", "dependency_install", "applio_modified", "firewall_modified", "appcontainer_modified", "private_audio_committed", "network_isolation", "phase_2a10_blocker", "checkpoint_loading_permitted", "production_approved", "load_authority"],
+      "properties": {
+        "checkpoint_load": {"const": false}, "deserialize": {"const": false},
+        "rvc_inference": {"const": false}, "seed_vc_inference": {"const": false},
+        "singer_inference": {"const": false}, "cuda_model_init": {"const": false},
+        "model_download": {"const": false}, "dependency_install": {"const": false},
+        "applio_modified": {"const": false}, "firewall_modified": {"const": false},
+        "appcontainer_modified": {"const": false}, "private_audio_committed": {"const": false},
+        "network_isolation": {"const": "PARTIAL_BLOCKED"},
+        "phase_2a10_blocker": {"const": "PHASE_2A10_BLOCKER_NETWORK_ISOLATION"},
+        "checkpoint_loading_permitted": {"const": false}, "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"}
+      }
+    }
+  }
+}

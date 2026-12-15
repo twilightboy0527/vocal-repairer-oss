@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/gold-repair-corpus.schema.json",
+  "title": "Vocal Repairer Gold repair corpus 1.0",
+  "$comment": "Benchmark metadata only. Missing audio remains explicitly unavailable and cannot be inferred from this descriptor.",
+  "type": "object",
+  "required": [
+    "schema_version", "corpus_id", "language", "representative_repair", "decision_policy",
+    "metrics", "fixtures", "checkpoint_loading_permitted", "production_approved"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.gold-repair-corpus/1.0" },
+    "corpus_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+    "language": { "const": "ja" },
+    "representative_repair": {
+      "type": "object",
+      "required": ["correct", "corrupted", "current", "target", "operation"],
+      "properties": {
+        "correct": { "const": "いーいー" },
+        "corrupted": { "const": "いーじー" },
+        "current": { "const": "いーじー" },
+        "target": { "const": "いーいー" },
+        "operation": { "const": "いーじー → いーいー" }
+      },
+      "additionalProperties": false
+    },
+    "decision_policy": {
+      "type": "object",
+      "required": ["winner_rule", "sdr_role", "human_ab_required"],
+      "properties": {
+        "winner_rule": { "const": "multi_metric_plus_human_ab" },
+        "sdr_role": { "const": "diagnostic_only_not_a_winner_rule" },
+        "human_ab_required": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": { "$ref": "#/$defs/metric" }
+    },
+    "fixtures": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/fixture" }
+    },
+    "checkpoint_loading_permitted": { "const": false },
+    "production_approved": { "const": false }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "metric": {
+      "type": "object",
+      "required": ["metric_id", "evaluation_kind", "direction", "required"],
+      "properties": {
+        "metric_id": {
+          "enum": [
+            "f0_deviation", "vuv_error", "phoneme_alignment", "speaker_identity",
+            "bgv_leakage_after_vc", "transient_preservation", "robotic_artifacts",
+            "timing_shift", "human_ab"
+          ]
+        },
+        "evaluation_kind": { "enum": ["objective", "perceptual", "hybrid"] },
+        "direction": { "enum": ["lower_is_better", "higher_is_better", "human_preference"] },
+        "required": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "audioSlot": {
+      "type": "object",
+      "required": ["status", "artifact_sha256", "rights_status"],
+      "properties": {
+        "status": { "enum": ["not_supplied", "synthetic_pending", "user_authorized_pending_hash"] },
+        "artifact_sha256": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[0-9A-F]{64}$" }
+          ]
+        },
+        "rights_status": { "enum": ["not_applicable_synthetic", "pending_user_confirmation"] }
+      },
+      "additionalProperties": false
+    },
+    "fixture": {
+      "type": "object",
+      "required": [
+        "fixture_id", "category", "display_name", "lead_content", "current_content",
+        "target_content", "backing_severity", "singer_relationship", "stage2_default_route",
+        "forced_comparison_required", "experimental", "control_pair", "audio_assets", "closure",
+        "evaluation_metric_ids"
+      ],
+      "properties": {
+        "fixture_id": { "type": "string", "pattern": "^gold_[0-9]{2}_[a-z0-9_]+$" },
+        "category": {
+          "enum": [
+            "clean_lead", "lead_mild_backing", "lead_heavy_backing",
+            "lead_same_singer_backing", "lead_different_singer_backing"
+          ]
+        },
+        "display_name": { "type": "string", "minLength": 1 },
+        "lead_content": { "const": "いーいー" },
+        "current_content": { "const": "いーじー" },
+        "target_content": { "const": "いーいー" },
+        "backing_severity": { "enum": ["none", "mild", "heavy"] },
+        "singer_relationship": { "enum": ["none", "same_singer", "different_singer"] },
+        "stage2_default_route": { "enum": ["bypass", "lead_extraction"] },
+        "forced_comparison_required": { "type": "boolean" },
+        "experimental": { "type": "boolean" },
+        "control_pair": {
+          "type": "object",
+          "required": ["control_pair_id", "positive_guide", "negative_guide"],
+          "properties": {
+            "control_pair_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+            "positive_guide": { "const": "いーいー" },
+            "negative_guide": { "const": "いーじー" }
+          },
+          "additionalProperties": false
+        },
+        "audio_assets": {
+          "type": "object",
+          "required": ["corrected_guide", "corrupted_current", "target_timbre_reference"],
+          "properties": {
+            "corrected_guide": { "$ref": "#/$defs/audioSlot" },
+            "corrupted_current": { "$ref": "#/$defs/audioSlot" },
+            "target_timbre_reference": { "$ref": "#/$defs/audioSlot" }
+          },
+          "additionalProperties": false
+        },
+        "closure": { "$ref": "#/$defs/futureClosure" },
+        "evaluation_metric_ids": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "futureClosure": {
+      "type": "object",
+      "required": ["closure_status", "canonical_sample_rate", "spans", "time_map", "artifacts"],
+      "properties": {
+        "closure_status": { "const": "planned_placeholder" },
+        "canonical_sample_rate": { "enum": [44100, 48000] },
+        "spans": {
+          "type": "object",
+          "required": ["semantic_span", "render_span", "blend_span"],
+          "properties": {
+            "semantic_span": { "$ref": "#/$defs/span" },
+            "render_span": { "$ref": "#/$defs/span" },
+            "blend_span": { "$ref": "#/$defs/span" }
+          },
+          "additionalProperties": false
+        },
+        "time_map": {
+          "type": "object",
+          "required": ["status", "interpolation", "knots"],
+          "properties": {
+            "status": { "const": "planned_unresolved" },
+            "interpolation": { "type": ["string", "null"], "enum": [null, "linear_monotonic"] },
+            "knots": {
+              "anyOf": [
+                { "type": "null" },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "required": ["project_sample", "artifact_sample"],
+                    "properties": {
+                      "project_sample": { "type": "integer", "minimum": 0 },
+                      "artifact_sample": { "type": "integer", "minimum": 0 }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "artifacts": {
+          "type": "object",
+          "required": [
+            "mixture", "ground_truth_lead", "ground_truth_backing", "stage1_output",
+            "estimated_lead", "repaired_lead", "f0", "vuv", "rms"
+          ],
+          "properties": {
+            "mixture": { "$ref": "#/$defs/closureSlot" },
+            "ground_truth_lead": { "$ref": "#/$defs/closureSlot" },
+            "ground_truth_backing": { "$ref": "#/$defs/closureSlot" },
+            "stage1_output": { "$ref": "#/$defs/closureSlot" },
+            "estimated_lead": { "$ref": "#/$defs/closureSlot" },
+            "repaired_lead": { "$ref": "#/$defs/closureSlot" },
+            "f0": { "$ref": "#/$defs/closureSlot" },
+            "vuv": { "$ref": "#/$defs/closureSlot" },
+            "rms": { "$ref": "#/$defs/closureSlot" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "closureSlot": {
+      "type": "object",
+      "required": [
+        "media_kind", "status", "artifact_id", "artifact_sha256", "hash_status",
+        "rights_status", "provenance_status", "sample_rate", "channels", "sample_count"
+      ],
+      "properties": {
+        "media_kind": { "enum": ["audio", "f0_control", "vuv_control", "rms_control"] },
+        "status": { "const": "planned_not_materialized" },
+        "artifact_id": { "type": ["string", "null"] },
+        "artifact_sha256": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[0-9A-F]{64}$" }
+          ]
+        },
+        "hash_status": { "enum": ["unavailable", "verified"] },
+        "rights_status": { "enum": ["pending_user_confirmation", "not_applicable_synthetic"] },
+        "provenance_status": { "enum": ["planned_unresolved", "verified"] },
+        "sample_rate": { "type": ["integer", "null"], "enum": [null, 44100, 48000] },
+        "channels": { "type": ["integer", "null"], "enum": [null, 1, 2] },
+        "sample_count": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 1 }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "span": {
+      "type": "object",
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "type": "integer", "minimum": 0 },
+        "end_sample": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

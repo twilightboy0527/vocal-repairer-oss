@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/guide-lead-pipeline-plan.schema.json",
+  "title": "One-route-per-job Guide / Lead pipeline plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plan_id",
+    "repair_revision_sha256",
+    "candidate_base_sha256",
+    "stage1_profile",
+    "stage1_execution_sha256",
+    "routing_decision",
+    "execution_route",
+    "stage2_backend_id",
+    "stage2_request",
+    "routing_adoption_eligible",
+    "comparison_only",
+    "checkpoint_loading_permitted",
+    "production_approved"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.guide-lead-pipeline-plan/1.0" },
+    "plan_id": { "type": "string", "pattern": "^plan_[0-9a-f]{32}$" },
+    "repair_revision_sha256": { "$ref": "#/$defs/sha256" },
+    "candidate_base_sha256": { "$ref": "#/$defs/sha256" },
+    "stage1_profile": { "enum": ["vocal_balanced", "vocal_clean", "vocal_rvc"] },
+    "stage1_execution_sha256": { "$ref": "#/$defs/sha256" },
+    "routing_decision": {
+      "$ref": "separation-backend.schema.json#/$defs/routingDecision"
+    },
+    "execution_route": { "enum": ["bypass", "lead_extraction"] },
+    "stage2_backend_id": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "stage2_request": {
+      "anyOf": [
+        { "$ref": "separation-backend.schema.json#/$defs/request" },
+        { "type": "null" }
+      ]
+    },
+    "routing_adoption_eligible": { "type": "boolean" },
+    "comparison_only": { "type": "boolean" },
+    "checkpoint_loading_permitted": { "const": false },
+    "production_approved": { "const": false }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "execution_route": { "const": "bypass" } } },
+      "then": {
+        "properties": {
+          "stage2_backend_id": { "type": "null" },
+          "stage2_request": { "type": "null" }
+        }
+      },
+      "else": {
+        "properties": {
+          "stage2_backend_id": { "const": "audio_separator.stage2.strict" },
+          "stage2_request": { "$ref": "separation-backend.schema.json#/$defs/request" }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "execution_route": { "const": "bypass" },
+              "routing_decision": {
+                "properties": { "production_route": { "const": "bypass" } },
+                "required": ["production_route"]
+              }
+            },
+            "required": ["execution_route", "routing_decision"]
+          },
+          {
+            "properties": {
+              "execution_route": { "const": "lead_extraction" },
+              "routing_decision": {
+                "properties": { "production_route": { "const": "lead_extraction" } },
+                "required": ["production_route"]
+              }
+            },
+            "required": ["execution_route", "routing_decision"]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "routing_adoption_eligible": { "const": true },
+          "comparison_only": { "const": false }
+        }
+      },
+      "else": {
+        "properties": {
+          "routing_adoption_eligible": { "const": false },
+          "comparison_only": { "const": true }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" }
+  }
+}

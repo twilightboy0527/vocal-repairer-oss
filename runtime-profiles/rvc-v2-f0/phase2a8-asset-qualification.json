@@ -1,0 +1,36 @@
+{
+  "schema_version": "vocal-repairer.phase2a8-assets/1.0",
+  "downloaded": false,
+  "loaded": false,
+  "content_encoder": {
+    "required": true,
+    "revision": "e6d0c1a17da07c33557852f9dfa2bd44cc75737d",
+    "publisher_license_label": "MIT",
+    "exact_conversion_lineage": "unknown",
+    "runtime_compatibility": "unknown",
+    "closure": "open",
+    "files": [
+      {"filename": "hubert_base/config.json", "size": 1492, "sha256": "0346950779DFB7F9316FA74ED846E2B8A22A08EEDFDC5387B73F327CB1A4A7CF"},
+      {"filename": "hubert_base/preprocessor_config.json", "size": 225, "sha256": "7C1976A680FB7ACC757CD36FB08EEF878FA36C70B4C9D2D595DF9C608BBBBF0E"},
+      {"filename": "hubert_base/pytorch_model.bin", "size": 189206711, "sha256": "CC8C20F4B90A520757260197A3FF2505705A7ADBD20AD9EEAA4E1A9B38442EF5"}
+    ]
+  },
+  "media_tools": {
+    "required": true,
+    "existing_pair_matches": false,
+    "closure": "open",
+    "ffmpeg": {"version": "n4.3.2-160-gfbb9368226", "sha256": "B6A4D917A444790F4C06ADA640C1C0C95AECDE2F8953ED8D0DFB19352500BFCD"},
+    "ffprobe": {"version": "2022-04-07-git-607ecc27ed-full_build-www.gyan.dev", "sha256": "2DA5B980A9A14A808F423D181C4ED51C2B8AF11B1366699F3F7EAB0609926F8F"},
+    "candidate_archive": {"filename": "ffmpeg-n8.1.2-34-g9b6c8969e0-win64-lgpl-8.1.zip", "size": 145349121, "sha256": "089E4169E93B2B3F3ACBFCED3C0704D24276A225641BDDA04D796D28B07A2A38", "acquired": false}
+  },
+  "lead_extraction": {
+    "required": false,
+    "closure": "open_optional",
+    "offline_runtime": "open",
+    "assets": [
+      {"name": "viperx", "size": 913096801, "sha256": null, "license": "unknown"},
+      {"name": "gabox_v2", "size": 913090472, "sha256": "EC34BE50327AEAF1A996C27977F5C30D1AC80C0076D69683D3E5184C31EA29D3", "license": "unknown"},
+      {"name": "becruily", "size": 1719139254, "sha256": "D3AA262AC01DF870B9FC033E9C7B6CAD33FE04FC9C148B6C40841326A515A0E0", "license": "unknown"}
+    ]
+  }
+}

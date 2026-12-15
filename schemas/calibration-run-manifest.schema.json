@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/calibration-run-manifest.schema.json",
+  "title": "Calibration run preparation manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "run_id", "run_version", "status", "dataset_id", "dataset_version",
+    "dataset_sha256", "calibration_record_ids", "validation_record_ids", "holdout_record_ids",
+    "threshold_fit_consumable_record_ids", "validation_locked", "holdout_locked",
+    "evaluator_versions", "metric_versions", "input_threshold_versions",
+    "output_threshold_version", "threshold_outputs", "code_identity", "source_hashes",
+    "evidence_hashes", "annotation_hashes", "generated_at", "calibration_status",
+    "statistical_claim", "blockers", "manifest_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.calibration-run-manifest/1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "run_version": {"type": "string", "minLength": 1},
+    "status": {"enum": ["BLOCKED_MISSING_REAL_FIXTURE", "READY_UNCALIBRATED"]},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "dataset_sha256": {"$ref": "#/$defs/sha256"},
+    "calibration_record_ids": {"$ref": "#/$defs/idArray"},
+    "validation_record_ids": {"$ref": "#/$defs/idArray"},
+    "holdout_record_ids": {"$ref": "#/$defs/idArray"},
+    "threshold_fit_consumable_record_ids": {"$ref": "#/$defs/idArray"},
+    "validation_locked": {"const": true},
+    "holdout_locked": {"const": true},
+    "evaluator_versions": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "metric_versions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "input_threshold_versions": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "output_threshold_version": {"type": "null"},
+    "threshold_outputs": {"type": "array", "maxItems": 0},
+    "code_identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["head_commit", "tree_state", "source_tree_sha256", "implementation_version"],
+      "properties": {
+        "head_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "tree_state": {"enum": ["CLEAN_COMMIT", "DIRTY_UNCOMMITTED"]},
+        "source_tree_sha256": {"$ref": "#/$defs/sha256"},
+        "implementation_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "source_hashes": {"$ref": "#/$defs/hashArray"},
+    "evidence_hashes": {"$ref": "#/$defs/hashArray"},
+    "annotation_hashes": {"$ref": "#/$defs/hashArray"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "statistical_claim": {"const": "NONE_NO_THRESHOLD_FIT_EXECUTED"},
+    "blockers": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "manifest_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "BLOCKED_MISSING_REAL_FIXTURE"}}},
+      "then": {
+        "properties": {
+          "calibration_record_ids": {"maxItems": 0},
+          "validation_record_ids": {"maxItems": 0},
+          "holdout_record_ids": {"maxItems": 0},
+          "threshold_fit_consumable_record_ids": {"maxItems": 0},
+          "source_hashes": {"maxItems": 0},
+          "evidence_hashes": {"maxItems": 0},
+          "annotation_hashes": {"maxItems": 0},
+          "blockers": {"minItems": 1}
+        }
+      },
+      "else": {
+        "properties": {
+          "calibration_record_ids": {"minItems": 1},
+          "validation_record_ids": {"minItems": 1},
+          "holdout_record_ids": {"minItems": 1},
+          "threshold_fit_consumable_record_ids": {"minItems": 1},
+          "blockers": {"maxItems": 0}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "idArray": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "hashArray": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/sha256"}}
+  }
+}

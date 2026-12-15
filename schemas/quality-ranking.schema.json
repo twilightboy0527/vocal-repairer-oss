@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/quality-ranking.schema.json",
+  "title": "Gated ranking or blind human-review artifact",
+  "oneOf": [
+    { "$ref": "#/$defs/ranking" },
+    { "$ref": "#/$defs/review" },
+    { "$ref": "#/$defs/noOp" },
+    { "$ref": "#/$defs/weightProfile" },
+    { "$ref": "#/$defs/lifecycleDecision" }
+  ],
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "ranked": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "candidate_id", "score", "hard_gate_eligible", "ranking_eligible",
+        "missing_required_metrics", "missing_optional_metrics"
+      ],
+      "properties": {
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "score": { "type": ["number", "null"] },
+        "hard_gate_eligible": { "type": "boolean" },
+        "ranking_eligible": { "type": "boolean" },
+        "missing_required_metrics": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "missing_optional_metrics": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "ranking": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "artifact_type", "schema_version", "ranking_id", "candidates", "ranking_version",
+        "weight_profile_version", "weight_profile_status", "selected_candidate_id",
+        "no_op_candidate_id", "human_review_status", "created_at", "provenance_artifact_ids"
+      ],
+      "properties": {
+        "artifact_type": { "const": "RANKING_RESULT" },
+        "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+        "ranking_id": { "$ref": "#/$defs/id" },
+        "candidates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ranked" } },
+        "ranking_version": { "$ref": "#/$defs/id" },
+        "weight_profile_version": { "$ref": "#/$defs/id" },
+        "weight_profile_status": { "enum": ["EXPERIMENTAL", "CALIBRATED"] },
+        "selected_candidate_id": { "type": ["string", "null"] },
+        "no_op_candidate_id": { "$ref": "#/$defs/id" },
+        "human_review_status": { "enum": ["PENDING", "COMPLETED", "NOT_REQUIRED"] },
+        "created_at": { "type": "string", "format": "date-time" },
+        "provenance_artifact_ids": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "human_review_status": { "const": "PENDING" } } },
+          "then": { "properties": { "selected_candidate_id": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "human_review_status": { "const": "COMPLETED" } } },
+          "then": { "properties": { "selected_candidate_id": { "$ref": "#/$defs/id" } } }
+        }
+      ]
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "artifact_type", "schema_version", "review_id", "candidate_order", "selected_candidate_id", "status",
+        "reviewer_id", "question", "acceptance_policy_status", "blind_labels",
+        "randomization_provenance", "protocol_version", "created_at", "completed_at"
+      ],
+      "properties": {
+        "artifact_type": { "const": "HUMAN_REVIEW" },
+        "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+        "review_id": { "$ref": "#/$defs/id" },
+        "candidate_order": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "selected_candidate_id": { "type": ["string", "null"] },
+        "status": { "enum": ["PENDING", "COMPLETED", "NOT_REQUIRED"] },
+        "reviewer_id": { "type": ["string", "null"] },
+        "question": { "const": "どちらが元の歌唱を保ったまま、発音を正しく修正できていますか？" },
+        "acceptance_policy_status": { "enum": ["UNCALIBRATED", "ENGINEERING_DEFAULT"] },
+        "blind_labels": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } },
+        "randomization_provenance": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } },
+        "protocol_version": { "$ref": "#/$defs/id" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "COMPLETED" } } },
+          "then": {
+            "properties": {
+              "selected_candidate_id": { "$ref": "#/$defs/id" },
+              "reviewer_id": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["PENDING", "NOT_REQUIRED"] } } },
+          "then": { "properties": { "selected_candidate_id": { "type": "null" } } }
+        }
+      ]
+    },
+    "noOp": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "artifact_type", "schema_version", "candidate_id", "execution_id", "original_artifact_id",
+        "input_hash", "output_hash", "zero_delta_sha256", "zero_delta_encoding", "zero_delta_byte_count",
+        "sample_rate", "channel_count",
+        "sample_count", "created_at"
+      ],
+      "properties": {
+        "artifact_type": { "const": "NO_OP" },
+        "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "execution_id": { "$ref": "#/$defs/id" },
+        "original_artifact_id": { "$ref": "#/$defs/id" },
+        "input_hash": { "$ref": "#/$defs/sha256" },
+        "output_hash": { "$ref": "#/$defs/sha256" },
+        "zero_delta_sha256": { "$ref": "#/$defs/sha256" },
+        "zero_delta_encoding": { "const": "SIGNED_PCM16_LE_INTERLEAVED_NO_HEADER" },
+        "zero_delta_byte_count": { "type": "integer", "minimum": 2 },
+        "sample_rate": { "enum": [44100, 48000] },
+        "channel_count": { "enum": [1, 2] },
+        "sample_count": { "type": "integer", "minimum": 1 },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "metricWeight": {
+      "type": "object", "additionalProperties": false,
+      "required": ["metric_name", "weight", "higher_is_better", "cost_tier", "requirement"],
+      "properties": {
+        "metric_name": { "$ref": "#/$defs/id" },
+        "weight": { "type": "number", "minimum": 0 },
+        "higher_is_better": { "type": "boolean" },
+        "cost_tier": { "enum": ["CHEAP", "MID", "EXPENSIVE"] },
+        "requirement": { "enum": ["REQUIRED", "OPTIONAL"] }
+      }
+    },
+    "weightProfile": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "artifact_type", "schema_version", "ranking_version", "weight_profile_version",
+        "status", "weights", "calibration_artifact_ids"
+      ],
+      "properties": {
+        "artifact_type": { "const": "WEIGHT_PROFILE" },
+        "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+        "ranking_version": { "$ref": "#/$defs/id" },
+        "weight_profile_version": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["EXPERIMENTAL", "CALIBRATED"] },
+        "weights": { "type": "array", "items": { "$ref": "#/$defs/metricWeight" } },
+        "calibration_artifact_ids": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      },
+      "allOf": [{
+        "if": { "properties": { "status": { "const": "CALIBRATED" } } },
+        "then": { "properties": { "calibration_artifact_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } } } }
+      }]
+    },
+    "lifecycleDecision": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "artifact_type", "schema_version", "selected_candidate_id", "selected_type",
+        "reason_code", "human_review_id"
+      ],
+      "properties": {
+        "artifact_type": { "const": "LIFECYCLE_DECISION" },
+        "schema_version": { "const": "vocal-repairer.candidate-quality/1.0" },
+        "selected_candidate_id": { "$ref": "#/$defs/id" },
+        "selected_type": { "enum": ["GENERATED", "NO_OP"] },
+        "reason_code": { "$ref": "#/$defs/id" },
+        "human_review_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

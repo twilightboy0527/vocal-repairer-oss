@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/pair-boundary-status.schema.json",
+  "title": "Fail-closed boundary evidence status for an incomplete real pair",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "fixture_candidate_id", "pair_record_sha256", "status",
+    "calibration_status", "observations", "reason_codes", "repair_candidate",
+    "ground_truth_annotation", "production_eligible", "created_at", "evidence_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.pair-boundary-status/1.0"},
+    "fixture_candidate_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "pair_record_sha256": {"$ref": "#/$defs/sha256"},
+    "status": {"const": "NOT_EVALUATED"},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "observations": {"type": "array", "maxItems": 0},
+    "reason_codes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "repair_candidate": {"const": false},
+    "ground_truth_annotation": {"const": false},
+    "production_eligible": {"const": false},
+    "created_at": {"type": "string", "format": "date-time"},
+    "evidence_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Vocal Repairer — 音節単位で歌唱を非破壊修復するローカルDAW型エディター"
+    />
+    <title>Vocal Repairer</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#timelinePanel">タイムラインへ移動</a>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Vocal Repairer">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="brand-copy">
+            <strong>Vocal Repairer</strong>
+            <small>歌唱の局所修復ワークスペース</small>
+          </span>
+        </div>
+
+        <div class="project-switcher">
+          <strong id="projectTitle" class="header-project-title">未選択</strong>
+          <label class="sr-only" for="projectSelect">プロジェクト</label>
+          <select id="projectSelect" aria-label="プロジェクトを選択">
+            <option value="">プロジェクトを選択</option>
+          </select>
+          <button id="newProjectButton" class="button button-secondary" type="button">
+            <span aria-hidden="true">＋</span> 新規
+          </button>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="connectionBadge" class="connection-badge" data-state="checking">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>API確認中</span>
+          </div>
+          <div class="history-actions" aria-label="編集履歴">
+            <button id="undoButton" class="icon-button" type="button" disabled title="元に戻す (Ctrl+Z)">
+              <span aria-hidden="true">↶</span><span class="sr-only">元に戻す</span>
+            </button>
+            <button id="redoButton" class="icon-button" type="button" disabled title="やり直す (Ctrl+Shift+Z)">
+              <span aria-hidden="true">↷</span><span class="sr-only">やり直す</span>
+            </button>
+          </div>
+          <button id="fullExportButton" class="button button-primary" type="button" disabled>
+            修復済みボーカルを書き出す
+          </button>
+        </div>
+      </header>
+
+      <nav class="workflow-orientation" aria-label="作業の流れ">
+        <span>音声</span><i aria-hidden="true">→</i><span>修復箇所</span><i aria-hidden="true">→</i><span>聴き比べ</span><i aria-hidden="true">→</i><span>書き出し</span>
+        <button id="quickStartToggle" class="text-button" type="button" aria-expanded="false" aria-controls="quickStart">使い方</button>
+        <label class="sr-only" for="languageSelect">表示言語</label>
+        <select id="languageSelect">
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+      </nav>
+
+      <main class="workspace">
+        <section id="quickStart" class="quick-start" hidden aria-labelledby="quickStartTitle">
+          <div class="quick-heading">
+            <h2 id="quickStartTitle" tabindex="-1">最初の手動修復</h2>
+            <button id="quickStartClose" type="button" class="icon-button" aria-label="使い方を閉じる">×</button>
+          </div>
+          <ol>
+            <li>
+              <strong>ボーカルを読み込む</strong>
+              <p>新規プロジェクトを作り、直したい歌声のPCM16 WAVを「変換後ボーカル」に追加します。</p>
+            </li>
+            <li>
+              <strong>直す箇所を選ぶ</strong>
+              <p>紫の波形をドラッグし、下の「修復方式」で「修復リージョンを作成」を押します。</p>
+            </li>
+            <li>
+              <strong>修正済みの音声を試聴する</strong>
+              <p>「Candidate WAVを読み込む」で同じ長さ・位置の修正済み音声を選び、Context AとBで聴き比べます。</p>
+            </li>
+          </ol>
+          <div class="quick-actions">
+            <button id="quickStartNew" type="button" class="button button-secondary">新規プロジェクト</button>
+            <p>書き出しに反映するのは「採用」した候補だけです。</p>
+          </div>
+        </section>
+
+        <section class="source-summary panel" aria-label="音声素材">
+          <section class="panel-section project-overview">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">PROJECT</p>
+                <h2>作業用音声</h2>
+              </div>
+              <span id="projectDirtyBadge" class="mini-badge" hidden>更新あり</span>
+            </div>
+            <dl class="project-stats">
+              <div>
+                <dt>Sample rate</dt>
+                <dd id="sampleRateValue">—</dd>
+              </div>
+              <div>
+                <dt>Length</dt>
+                <dd id="projectLengthValue">—</dd>
+              </div>
+              <div>
+                <dt>Revision</dt>
+                <dd id="revisionValue">—</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="panel-section asset-section">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">ASSETS</p>
+                <h3>元ボーカルと変換後ボーカル</h3>
+              </div>
+              <span class="quiet-label">PCM16 WAV</span>
+            </div>
+
+            <div class="asset-list">
+              <button class="asset-card" type="button" data-upload-role="original_vocal">
+                <span class="track-chip track-original">O</span>
+                <span class="asset-copy">
+                  <strong>元ボーカル（Guide素材）</strong>
+                  <small data-asset-status="original_vocal">ファイルを選択</small>
+                </span>
+                <span class="asset-action" aria-hidden="true">↑</span>
+              </button>
+
+              <button class="asset-card" type="button" data-upload-role="current_cover">
+                <span class="track-chip track-current">C</span>
+                <span class="asset-copy">
+                  <strong>変換後ボーカル</strong>
+                  <small data-asset-status="current_cover">ファイルを選択</small>
+                </span>
+                <span class="asset-action" aria-hidden="true">↑</span>
+              </button>
+
+              <button class="asset-card optional-asset" type="button" data-upload-role="reference_voice">
+                <span class="track-chip track-reference">R</span>
+                <span class="asset-copy">
+                  <strong>補助音声（任意）</strong>
+                  <small data-asset-status="reference_voice">任意・ファイルを選択</small>
+                </span>
+                <span class="asset-action" aria-hidden="true">↑</span>
+              </button>
+            </div>
+
+            <input id="original_vocalFile" type="file" accept="audio/wav,audio/x-wav,.wav" hidden />
+            <input id="current_coverFile" type="file" accept="audio/wav,audio/x-wav,.wav" hidden />
+            <input id="reference_voiceFile" type="file" accept="audio/wav,audio/x-wav,.wav" hidden />
+          </section>
+
+        </section>
+
+        <section id="timelinePanel" tabindex="-1" class="timeline-panel panel" aria-label="オーディオタイムライン">
+          <div class="transport-bar">
+            <div class="transport-controls" aria-label="トランスポート">
+              <button id="playButton" class="transport-button play" type="button" disabled title="再生 (Space)">
+                <span aria-hidden="true">▶</span><span class="sr-only">再生</span>
+              </button>
+              <button id="stopButton" class="transport-button" type="button" disabled title="停止">
+                <span aria-hidden="true">■</span><span class="sr-only">停止</span>
+              </button>
+              <div class="ab-switch" role="group" aria-label="A/B試聴">
+                <button id="auditionAButton" type="button" class="is-active" disabled>
+                  <span>A</span> <i id="auditionALabel" class="ab-source-label">Current</i>
+                </button>
+                <button id="auditionBButton" type="button" disabled>
+                  <span>B</span> <i id="auditionBLabel" class="ab-source-label">Candidate</i>
+                </button>
+              </div>
+            </div>
+
+            <div class="time-readout" aria-live="off">
+              <span id="timeDisplay">00:00.000</span>
+              <small id="sampleDisplay">sample —</small>
+            </div>
+
+            <div class="view-controls">
+              <label for="zoomRange">Zoom</label>
+              <button id="zoomOutButton" class="zoom-step-button" type="button" aria-label="縮小" disabled>−</button>
+              <input id="zoomRange" type="range" min="0" max="1" value="0" step="any" disabled />
+              <output id="zoomOutput" for="zoomRange">1×</output>
+              <button id="zoomInButton" class="zoom-step-button" type="button" aria-label="拡大" disabled>＋</button>
+              <button id="fitSelectionButton" class="text-button" type="button" disabled title="選択範囲を前後の余白とともに表示">選択を拡大</button>
+              <button id="fitButton" class="text-button" type="button" disabled>全体表示</button>
+            </div>
+          </div>
+
+          <div id="fullTrackReadiness" class="session-readiness" role="status" aria-live="polite">
+            Full-track Repair Session: Project未選択
+          </div>
+          <div id="timelineViewport" class="timeline-viewport">
+            <div class="ruler-row">
+              <div class="track-label ruler-label">TIME</div>
+              <canvas id="rulerCanvas" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="track-row" data-role="original_vocal">
+              <div class="track-label">
+                <span class="track-index track-original">O</span>
+                <span>
+                  <strong>元ボーカル</strong>
+                  <small>Guide素材</small>
+                </span>
+                <button class="track-monitor" type="button" data-monitor-role="original_vocal" disabled aria-label="元ボーカルを試聴" title="このトラックを試聴">M</button>
+              </div>
+              <div class="waveform-wrap" data-drop-role="original_vocal">
+                <canvas class="waveform-canvas" id="original_vocalCanvas" data-role="original_vocal" aria-label="Original Vocal波形。ドラッグして範囲選択"></canvas>
+                <button type="button" class="track-empty" data-empty-role="original_vocal">
+                  <strong>Original Vocalを追加</strong><span>クリックまたはドロップ</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="track-row primary-track" data-role="current_cover">
+              <div class="track-label">
+                <span class="track-index track-current">C</span>
+                <span>
+                  <strong>変換後ボーカル</strong>
+                  <small id="alignmentBadge">位置: 0 ms</small>
+                </span>
+                <button class="track-monitor is-active" type="button" data-monitor-role="current_cover" disabled aria-label="変換後ボーカルを試聴" title="このトラックを試聴">M</button>
+              </div>
+              <div class="waveform-wrap" data-drop-role="current_cover">
+                <canvas class="waveform-canvas" id="current_coverCanvas" data-role="current_cover" aria-label="Current Cover波形。ドラッグして修復範囲を選択"></canvas>
+                <button id="alignmentGrip" class="alignment-grip" type="button" disabled
+                  aria-label="変換後ボーカルの位置を調整" title="修復用Guideとの位置を合わせます。修復箇所を作成する前に使用してください。">位置を調整 · Guideとの位置合わせ</button>
+                <button type="button" class="track-empty" data-empty-role="current_cover">
+                  <strong>Current Coverを追加</strong><span>クリックまたはドロップ</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="track-row" data-role="reference_voice">
+              <div class="track-label">
+                <span class="track-index track-reference">R</span>
+                <span>
+                  <strong>補助音声</strong>
+                  <small>任意</small>
+                </span>
+                <button class="track-monitor" type="button" data-monitor-role="reference_voice" disabled aria-label="補助音声を試聴" title="このトラックを試聴">M</button>
+              </div>
+              <div class="waveform-wrap" data-drop-role="reference_voice">
+                <canvas class="waveform-canvas" id="reference_voiceCanvas" data-role="reference_voice" aria-label="Reference Voice波形。ドラッグして範囲選択"></canvas>
+                <button type="button" class="track-empty" data-empty-role="reference_voice">
+                  <strong>Reference Voiceを追加</strong><span>任意・クリックまたはドロップ</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="playhead" class="playhead" aria-hidden="true"><i></i></div>
+          </div>
+
+          <div class="alignment-controls" aria-label="Guideとの位置合わせ">
+            <span id="alignmentHelp">必要なら変換後ボーカル上端を掴み、元ボーカルとの位置を合わせます。</span>
+            <em id="alignmentState" class="alignment-state">修復表示</em>
+            <strong id="alignmentExact" class="alignment-exact">0 samples</strong>
+            <button id="alignmentStart" type="button" disabled>位置を調整</button>
+            <details class="alignment-precision">
+              <summary>sample単位で調整</summary>
+              <form id="alignmentSampleForm">
+                <label for="alignmentSamples">位置（samples）</label>
+                <input id="alignmentSamples" type="number" step="1" value="0" disabled />
+                <button id="alignmentApply" type="submit" disabled>下書きに反映</button>
+              </form>
+            </details>
+            <button id="alignmentReset" type="button" disabled>0に戻す</button>
+            <button id="alignmentConfirm" type="button" hidden disabled>この位置で確定</button>
+            <button id="alignmentCancel" type="button" hidden disabled>キャンセル</button>
+            <button id="alignmentExit" type="button" hidden disabled>修復範囲を選ぶ</button>
+          </div>
+
+          <div class="timeline-scroll-row">
+            <span id="viewStartLabel">0:00</span>
+            <input id="timelineScroll" type="range" min="0" max="1000" value="0" step="1" disabled aria-label="タイムラインを横スクロール" />
+            <span id="viewEndLabel">0:00</span>
+          </div>
+        </section>
+
+        <section class="selection-action-area panel" aria-label="選択範囲と修復箇所の追加">
+          <div class="timeline-toolbar">
+            <div class="selection-summary">
+              <span class="selection-kicker">SELECTION</span>
+              <strong id="selectionDuration">範囲をドラッグして選択</strong>
+              <span id="selectionSamples">[—, —)</span>
+              <span id="selectionSourceLabel" class="selection-source-label"></span>
+            </div>
+            <div class="span-legend" aria-label="区間表示の凡例">
+              <span><i class="legend-render"></i>Render</span>
+              <span><i class="legend-blend"></i>Blend</span>
+              <span><i class="legend-semantic"></i>Semantic</span>
+            </div>
+          </div>
+          <div class="selection-action-controls">
+            <p id="sessionRepairAvailability" class="session-repair-availability" role="status" aria-live="polite">変換後ボーカル（下段の紫の波形）をドラッグして修復範囲を選択してください。</p>
+            <button id="useCurrentCoverSelectionButton" class="button button-secondary" type="button" hidden>同じ範囲を変換後ボーカルの修復対象にする</button>
+            <label class="vevo2-consent"><input id="sessionVevo2LocalProfile" type="checkbox" />Local Vevo2向けに生成範囲を自動調整（Session Repairのみ）</label>
+            <button id="createSessionRepairButton" class="button button-secondary" type="button" aria-describedby="sessionRepairAvailability" disabled>
+              選択範囲を同時刻Repairとして追加
+            </button>
+          </div>
+        </section>
+
+        <section class="lower-tray" aria-label="修復箇所・候補・比較">
+          <section class="tray-panel repair-tray panel" aria-label="修復箇所">
+            <div class="section-heading compact tray-heading">
+              <div><p class="eyebrow">REPAIRS</p><h3>修復箇所</h3></div>
+              <span id="repairCountBadge" class="count-badge">0</span>
+            </div>
+            <div id="repairList" class="repair-list empty-state-small">
+              <p>波形をドラッグして<br />最初の修復範囲を作成します。</p>
+            </div>
+          </section>
+
+          <section class="tray-panel candidate-tray panel" aria-label="修復候補">
+            <div class="section-heading compact tray-heading">
+              <div><p class="eyebrow">CANDIDATES</p><h3>修復候補</h3></div>
+              <span id="candidateCountBadge" class="count-badge">0</span>
+            </div>
+            <div id="candidateList" class="candidate-list empty-state-small">
+              <p>Candidateはまだありません。</p>
+            </div>
+          </section>
+
+          <section class="tray-panel compare-tray panel" aria-label="比較・判断">
+            <div class="section-heading compact tray-heading">
+              <div><p class="eyebrow">COMPARE</p><h3>比較・判断</h3></div>
+            </div>
+
+          <div class="candidate-strip">
+            <div class="candidate-strip-heading">
+              <span class="candidate-orb" aria-hidden="true"></span>
+              <div>
+                <p class="eyebrow">AUDITION B</p>
+                <strong id="activeCandidateName">Candidate未選択</strong>
+              </div>
+            </div>
+            <canvas id="candidatePreviewCanvas" aria-label="選択中Candidateのプレビュー波形"></canvas>
+            <div class="candidate-strip-meta">
+              <span id="candidateStatusLabel">Manual import待ち</span>
+            </div>
+            <div class="context-audition" role="group" aria-label="Project文脈での仮試聴">
+              <button id="contextAButton" type="button" class="button button-secondary" disabled>Context A · 現在の採用状態</button>
+              <button id="contextBButton" type="button" class="button button-secondary" disabled>Context B · 選択候補を仮追加</button>
+              <small>Context Bは試聴専用です。Candidateは採用されません。Candidate素材の試聴は上のBを使用します。</small>
+              <small id="contextAvailability" class="context-availability" role="status" hidden></small>
+            </div>
+            <section id="candidateVolumePanel" class="candidate-volume-controls" aria-label="候補の音量調整" hidden>
+              <strong>候補の音量を耳で調整</strong>
+              <label class="candidate-volume-value">音量
+                <input id="candidateVolumeDb" type="number" min="-24" max="24" step="0.1" value="0" aria-label="候補の音量 dB" /> dB
+              </label>
+              <input id="candidateVolumeRange" type="range" min="-24" max="24" step="0.1" value="0" aria-label="候補の音量スライダー" />
+              <div class="candidate-volume-buttons">
+                <button id="candidateVolumeDown" type="button" class="button button-secondary">小さく −0.5 dB</button>
+                <button id="candidateVolumeUp" type="button" class="button button-secondary">大きく +0.5 dB</button>
+                <button id="candidateVolumeAuto" type="button" class="button button-secondary">自動合わせ</button>
+                <button id="candidateVolumeReset" type="button" class="button button-secondary">0 dBに戻す</button>
+                <button id="candidateVolumePlay" type="button" class="button button-secondary">調整したBを試聴</button>
+                <button id="candidateVolumeSave" type="button" class="button button-primary" disabled>この音量で候補を保存</button>
+              </div>
+              <small id="candidateVolumeStatus">調整・試聴だけでは保存も採用もされません。</small>
+            </section>
+          </div>
+          <p class="compare-note">採用・不採用は候補行または下の詳細操作から明示的に行います。</p>
+          </section>
+        </section>
+
+        <aside class="right-panel panel" aria-label="修復インスペクター">
+          <div class="inspector-header">
+            <div>
+              <p class="eyebrow">REPAIR INSPECTOR</p>
+              <h2>音節を修復</h2>
+            </div>
+            <span id="inspectorStateBadge" class="mini-badge muted">範囲未選択</span>
+          </div>
+
+          <div class="inspector-scroll">
+            <section class="inspector-section">
+              <div class="section-title-row">
+                <h3><span>1</span> 修復対象</h3>
+                <button id="clearSelectionButton" class="text-button" type="button" disabled>解除</button>
+              </div>
+
+              <button type="button" id="selectAtPlayhead" class="text-button" disabled>再生位置から1秒を選択</button>
+              <div class="field-grid two-columns">
+                <label>
+                  <span>Start sample</span>
+                  <input id="semanticStartInput" type="number" min="0" step="1" placeholder="—" disabled />
+                </label>
+                <label>
+                  <span>End sample</span>
+                  <input id="semanticEndInput" type="number" min="1" step="1" placeholder="—" disabled />
+                </label>
+              </div>
+
+              <div class="context-controls">
+                <label>
+                  <span>Render context</span>
+                  <div class="unit-input"><input id="renderContextInput" type="number" min="0" max="2000" value="120" step="5" disabled /><b>ms</b></div>
+                </label>
+                <label>
+                  <span>Blend margin</span>
+                  <div class="unit-input"><input id="blendMarginInput" type="number" min="0" max="500" value="35" step="5" disabled /><b>ms</b></div>
+                </label>
+              </div>
+
+              <div class="span-stack" aria-live="polite">
+                <div><span class="span-swatch render"></span><b>Render</b><code id="renderSpanValue">[—, —)</code></div>
+                <div><span class="span-swatch blend"></span><b>Blend</b><code id="blendSpanValue">[—, —)</code></div>
+                <div><span class="span-swatch semantic"></span><b>Semantic</b><code id="semanticSpanValue">[—, —)</code></div>
+              </div>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-title-row"><h3><span>2</span> 修復意図</h3></div>
+              <label class="field-block">
+                <span>ラベル</span>
+                <input id="repairLabelInput" type="text" maxlength="80" placeholder="例：サビ「いーいー」" disabled />
+              </label>
+              <label class="field-block">
+                <span>問題の種類</span>
+                <select id="issueTypeSelect" disabled>
+                  <option value="pronunciation">発音</option>
+                  <option value="pitch">音高</option>
+                  <option value="timing">タイミング</option>
+                  <option value="timbre">声質</option>
+                  <option value="combined">複合</option>
+                </select>
+              </label>
+              <label class="field-block">
+                <span>目標の歌詞・発音</span>
+                <input id="targetTextInput" type="text" maxlength="160" placeholder="この部分をどう発音させたいか" disabled />
+              </label>
+            </section>
+
+            <section class="inspector-section">
+              <div class="section-title-row"><h3><span>3</span> 修復方式</h3></div>
+              <div class="method-cards">
+                <label class="method-card is-selected">
+                  <input type="radio" name="repairMethod" value="voice_conversion" checked />
+                  <span class="method-icon">M</span>
+                  <span>
+                    <strong>Manual Candidate</strong>
+                    <small>権利処理済みWAVを手動で読み込みます</small>
+                  </span>
+                  <i>Phase 1</i>
+                </label>
+                <label class="method-card">
+                  <input id="vevo2MethodInput" type="radio" name="repairMethod" value="vevo2_fm" />
+                  <span class="method-icon">FM</span>
+                  <span><strong>Vevo2 FM-only</strong><small>手動alignment · shifted_src=False</small></span>
+                  <i>実験</i>
+                </label>
+                <label class="method-card is-disabled" aria-disabled="true">
+                  <input type="radio" name="repairMethod" value="engine_voice_conversion" disabled />
+                  <span class="method-icon">VC</span>
+                  <span>
+                    <strong>Voice Conversion</strong>
+                    <small>Applio / Seed-VC Adapter</small>
+                  </span>
+                  <i>Phase 2+</i>
+                </label>
+                <label class="method-card is-disabled" aria-disabled="true">
+                  <input type="radio" name="repairMethod" value="singing_synthesis" disabled />
+                  <span class="method-icon">S</span>
+                  <span>
+                    <strong>Singing Synthesis</strong>
+                    <small>歌詞・音素・F0・duration</small>
+                  </span>
+                  <i>Phase 2+</i>
+                </label>
+              </div>
+
+              <button id="createRepairButton" class="button button-primary button-full" type="button" disabled>
+                修復リージョンを作成
+              </button>
+              <button id="createClipButton" class="button button-secondary button-full" type="button" disabled>
+                Render範囲をクリップ化
+              </button>
+            </section>
+
+            <section class="inspector-section candidate-section">
+              <div class="section-title-row">
+                <h3><span>4</span> Candidate</h3>
+              </div>
+
+              <div id="vevo2Panel" class="vevo2-panel" hidden>
+                <p id="vevo2RuntimeStatus" class="phase-note" role="status"></p>
+                <label class="field-block"><span>GUIDE source · Original Vocal</span>
+                  <input id="vevo2GuideSource" type="text" readonly aria-label="GUIDE source" />
+                </label>
+                <button type="button" class="text-button" data-upload-role="original_vocal">GUIDEのWAVを選択／変更</button>
+                <label class="field-block"><span>TARGET / reference voice · Current Cover</span>
+                  <input id="vevo2TargetSource" type="text" readonly aria-label="TARGET source" />
+                </label>
+                <button type="button" class="text-button" data-upload-role="current_cover">TARGETのWAVを選択／変更</button>
+                <p class="phase-note">このAdapterでは声質参照もCurrent Coverです。別のReference Voiceトラックは使用しません。source変更後は修復リージョンを作成し直してください。</p>
+                <button id="vevo2FullRenderButton" class="button button-secondary button-full" type="button">Renderを全フレーズへ設定</button>
+                <p class="phase-note">Renderは上の範囲入力で指定し、リージョン作成時に固定します。現在は全フレーズ・30秒以内のみ。Semantic / Blendは変更しません。</p>
+                <label class="field-block"><span>Alignment offset（sample・必須）</span>
+                  <input id="vevo2OffsetInput" type="number" step="1" placeholder="ケースごとに指定（＋は後方）" autocomplete="off" />
+                </label>
+                <small id="vevo2OffsetHelp"></small>
+                <label class="vevo2-consent"><input id="vevo2AlignmentConfirmed" type="checkbox" />このGUIDE/TARGETと手動offsetを確認した</label>
+                <label class="vevo2-consent"><input id="vevo2TargetConfirmed" type="checkbox" />不足部分のTARGET保持を確認・許可した（必要な場合のみ）</label>
+                <p class="phase-note">自然出力は保持されます。配置後のrender超過分はCandidateに含まれません。不足部分が非無音で保持未確認なら登録を停止します。</p>
+                <label class="vevo2-consent"><input id="vevo2ExperimentConfirmed" type="checkbox" />この隔離runtime実験を1回許可する（Production承認ではない／OSネットワーク遮断は未確立）</label>
+                <p id="vevo2ValidationMessage" class="phase-note" role="status"></p>
+                <button id="generateVevo2Button" class="button button-primary button-full" type="button" disabled>Vevo2 Candidateを1個生成</button>
+              </div>
+
+              <div id="candidateImportZone" role="button" class="candidate-import is-disabled" tabindex="-1" aria-disabled="true">
+                <span class="import-icon" aria-hidden="true">＋</span>
+                <strong>Candidate WAVを読み込む</strong>
+                <small class="import-locked">修復リージョン作成後に利用できます</small>
+                <small class="import-ready">クリックまたはドロップ · 全長またはRender範囲のPCM16 WAV</small>
+                <input id="candidateFileInput" type="file" accept="audio/wav,audio/x-wav,.wav" hidden />
+              </div>
+
+              <div class="quality-toolbar">
+                <button id="qualityWorkflowButton" class="button button-secondary" type="button" disabled>
+                  品質を評価・順位付け
+                </button>
+                <span id="qualityStateBadge" class="quality-badge is-neutral">未評価</span>
+              </div>
+
+              <div id="qualityOverview" class="quality-overview" aria-live="polite">
+                <div>
+                  <span>Ranking</span>
+                  <strong id="rankingStatusLabel">未作成</strong>
+                </div>
+                <div>
+                  <span>Evaluators</span>
+                  <strong id="evaluatorStatusLabel">状態なし</strong>
+                </div>
+                <div>
+                  <span>Candidate evidence</span>
+                  <strong id="evaluatorEvidenceLabel">NOT_EVALUATED</strong>
+                </div>
+              </div>
+
+              <div id="humanReviewPanel" class="human-review-panel" hidden>
+                <div class="human-review-heading">
+                  <div>
+                    <span class="eyebrow">BLIND HUMAN REVIEW</span>
+                    <strong>候補を試聴して選択</strong>
+                  </div>
+                  <span id="humanReviewStatusBadge" class="quality-badge is-neutral">PENDING</span>
+                </div>
+                <p id="humanReviewQuestion">どちらが元の歌唱を保ったまま、発音を正しく修正できていますか？</p>
+                <div id="blindReviewList" class="blind-review-list" role="radiogroup" aria-label="Blind Candidate選択"></div>
+                <button id="completeReviewButton" class="button button-secondary button-full" type="button" disabled>
+                  レビュー結果を確定
+                </button>
+              </div>
+
+              <div class="benchmark-row">
+                <div>
+                  <span>Model-free smoke</span>
+                  <strong id="benchmarkStatusLabel">未実行</strong>
+                </div>
+                <button id="benchmarkButton" class="text-button" type="button" disabled>BURST_NOISEを実行</button>
+              </div>
+
+              <button id="adoptCandidateButton" class="button button-accent button-full" type="button" disabled>
+                このCandidateを採用
+              </button>
+            </section>
+
+            <section class="inspector-section overlay-preview-section">
+              <details>
+                <summary>Overlay Preview（未登録・未採用）</summary>
+                <p>PCM16 WAVを無変換で使用。sample rate / channelsは一致必須。座標は整数・半開区間です。</p>
+                <form id="overlayForm">
+                  <label class="field-block">SOURCE WAV<input id="overlaySource" type="file" accept=".wav" required /></label>
+                  <canvas id="overlaySourceWave" class="overlay-wave" aria-label="SOURCE波形：ドラッグでstart/endを指定"></canvas>
+                  <p id="overlaySourceInfo">SOURCE WAVを選択すると全体波形を表示します。</p>
+                  <label class="field-block">TARGET WAV<input id="overlayTarget" type="file" accept=".wav" required /></label>
+                  <label class="field-block">TARGET波形の操作<select id="overlayWaveMode"><option value="placement">placement（クリック／ドラッグ）</option><option value="attenuation">attenuation（範囲ドラッグ）</option></select></label>
+                  <canvas id="overlayTargetWave" class="overlay-wave" aria-label="TARGET波形：選択した操作で配置または減衰範囲を指定"></canvas>
+                  <p id="overlayTargetInfo">TARGET WAVを選択すると全体波形を表示します。</p>
+                  <label class="field-block">SOURCE start sample<input id="overlayStart" type="number" min="0" step="1" required /></label>
+                  <label class="field-block">SOURCE end sample（含まない）<input id="overlayEnd" type="number" min="1" step="1" required /></label>
+                  <label class="field-block">TARGET placement sample<input id="overlayPlacement" type="number" min="0" step="1" value="0" required /></label>
+                  <label><input id="overlayAttenuate" type="checkbox" /> TARGETの指定範囲だけ減衰</label>
+                  <label class="field-block">attenuation start<input id="overlayAttStart" type="number" min="0" step="1" disabled /></label>
+                  <label class="field-block">attenuation end（含まない）<input id="overlayAttEnd" type="number" min="1" step="1" disabled /></label>
+                  <label class="field-block">SOURCE gain dB<input id="overlaySourceGain" type="number" step="any" value="0" required /></label>
+                  <label class="field-block">TARGET gain dB（減衰範囲だけ）<input id="overlayTargetGain" type="number" step="any" value="0" disabled /></label>
+                  <button id="overlayExample" class="button button-secondary" type="button">Case 04 テスト用数値を入力</button>
+                  <p>入力例は数値のみ。対応する既存SOURCE/TARGET WAVは自分で選択してください。</p>
+                  <button id="overlayGenerate" class="button button-primary" type="submit">Previewを生成</button>
+                </form>
+                <p id="overlayStatus" role="status" aria-live="polite">Preview未生成。Candidateには登録しません。</p>
+                <audio id="overlayAudio" controls preload="metadata" hidden aria-label="Overlay Preview試聴（Candidateではありません）"></audio>
+                <a id="overlayDownload" hidden download="overlay-preview.wav">Preview WAVを保存</a>
+              </details>
+            </section>
+
+            <section class="inspector-section export-section">
+              <div class="section-title-row"><h3><span>5</span> Export</h3></div>
+              <button id="selectionExportButton" class="button button-secondary button-full" type="button" disabled>
+                Repair RegionをWAV書き出し
+              </button>
+              <p>Repair Composerは`blend_span`外のCurrent Coverを変更しません。</p>
+            </section>
+
+            <section class="inspector-section phase-two-section" aria-labelledby="phaseTwoTitle">
+              <div class="section-heading compact">
+                <div><p class="eyebrow">PHASE 2+</p><h3 id="phaseTwoTitle">解析・生成</h3></div>
+                <span class="mini-badge muted">未接続</span>
+              </div>
+              <div class="disabled-tools">
+                <button type="button" disabled><span aria-hidden="true">文</span> 歌詞・音素解析</button>
+                <button type="button" disabled><span aria-hidden="true">ƒ</span> F0抽出・編集</button>
+                <button type="button" disabled><span aria-hidden="true">AI</span> Candidate自動生成</button>
+              </div>
+              <p class="phase-note">標準経路はmodel-freeです。Vevo2は明示許可した隔離実験のみ。Production modelはロード・実行しません。</p>
+            </section>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="statusbar">
+        <div id="statusMessage" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>プロジェクトを選択してください。</span>
+        </div>
+        <div class="statusbar-meta">
+          <span id="audioStateLabel">A: Current Cover</span>
+          <span>整数sample · half-open spans</span>
+          <span>Offline-first</span>
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="newProjectDialog" aria-labelledby="newProjectTitle" class="modal">
+      <form id="newProjectForm" method="dialog">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">NEW PROJECT</p>
+            <h2 id="newProjectTitle">修復プロジェクトを作成</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="閉じる">×</button>
+        </div>
+        <div class="modal-body">
+          <label class="field-block">
+            <span>プロジェクト名</span>
+            <input id="newProjectName" type="text" maxlength="100" required autofocus placeholder="例：Vocal Repair 01" />
+          </label>
+          <label class="field-block">
+            <span>Canonical sample rate</span>
+            <select id="newProjectSampleRate">
+              <option value="48000">48,000 Hz</option>
+              <option value="44100">44,100 Hz</option>
+            </select>
+          </label>
+          <div class="modal-note">
+            <strong>Phase 1の範囲</strong>
+            <p>Dry vocal、mono processing、manual Candidateによる非破壊修復を検証します。</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-dialog>キャンセル</button>
+          <button id="confirmProjectButton" class="button button-primary" type="submit">作成</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script src="/messages-a.js" defer></script>
+    <script src="/messages-b.js" defer></script>
+    <script src="/messages.js" defer></script>
+    <script src="/locale.js" defer></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

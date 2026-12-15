@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/candidate-evaluator.schema.json",
+  "title": "Future candidate evaluator descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evaluator_id", "kind", "status", "evaluator_version", "cost_tier",
+    "unavailable_reason", "capability", "input_requirements", "output_schema",
+    "provenance", "model_required", "model_status", "execution_mode",
+    "calibration_status", "required_gate_id"
+  ],
+  "properties": {
+    "evaluator_id": {"type": "string", "minLength": 1},
+    "kind": {
+      "enum": ["PHONEME", "F0", "SINGER_SIMILARITY", "BACKING_PRESERVATION", "BOUNDARY"]
+    },
+    "status": {"enum": ["AVAILABLE", "UNAVAILABLE", "EXPERIMENTAL", "BLOCKED", "UNCALIBRATED"]},
+    "evaluator_version": {"type": "string", "minLength": 1},
+    "cost_tier": {"enum": ["CHEAP", "MID", "EXPENSIVE"]},
+    "unavailable_reason": {"type": ["string", "null"]},
+    "capability": {"type": "string", "minLength": 1},
+    "input_requirements": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "output_schema": {"type": "string", "minLength": 1},
+    "provenance": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "model_required": {"type": "boolean"},
+    "model_status": {"type": "string", "minLength": 1},
+    "execution_mode": {"type": "string", "minLength": 1},
+    "calibration_status": {"enum": ["CALIBRATED", "UNCALIBRATED"]},
+    "required_gate_id": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"enum": ["UNAVAILABLE", "BLOCKED"]}}},
+      "then": {"properties": {"unavailable_reason": {"type": "string", "minLength": 1}}},
+      "else": {"properties": {"unavailable_reason": {"type": "null"}}}
+    }
+  ]
+}

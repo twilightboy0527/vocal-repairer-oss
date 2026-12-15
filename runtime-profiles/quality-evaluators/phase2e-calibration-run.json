@@ -1,0 +1,54 @@
+{
+  "schema_version": "vocal-repairer.calibration-run-manifest/1.0",
+  "run_id": "phase2e-real-fixture-calibration-run",
+  "run_version": "1.0.0",
+  "status": "BLOCKED_MISSING_REAL_FIXTURE",
+  "dataset_id": "phase2e-real-fixture-calibration",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "7493ED32E57431B182C1E5C477E08381BD94DC47762D5D7E7F76EBB8061ABED4",
+  "calibration_record_ids": [],
+  "validation_record_ids": [],
+  "holdout_record_ids": [],
+  "threshold_fit_consumable_record_ids": [],
+  "validation_locked": true,
+  "holdout_locked": true,
+  "evaluator_versions": {
+    "vocal-repairer.evaluator.phoneme.ja-singing-boundary": "unimplemented/1",
+    "vocal-repairer.evaluator.f0.zero-crossing-qualification": "1.0.0",
+    "vocal-repairer.evaluator.singer-similarity.boundary": "unimplemented/1",
+    "vocal-repairer.evaluator.backing-preservation.boundary": "unimplemented/1",
+    "vocal-repairer.evaluator.boundary.pcm-transition": "1.0.0"
+  },
+  "metric_versions": [
+    "vocal-repairer.evaluator.phoneme-evidence/1.0",
+    "vocal-repairer.evaluator.f0-comparison/1.0",
+    "vocal-repairer.evaluator.singer-similarity-evidence/1.0",
+    "vocal-repairer.evaluator.backing-preservation-evidence/1.0",
+    "vocal-repairer.evaluator.boundary-measurement/1.0"
+  ],
+  "input_threshold_versions": [
+    "phase2d-uncalibrated/1"
+  ],
+  "output_threshold_version": null,
+  "threshold_outputs": [],
+  "code_identity": {
+    "head_commit": "ca9aab769a329787f963688824d56dc76728c973",
+    "tree_state": "DIRTY_UNCOMMITTED",
+    "source_tree_sha256": "B34F0C2E3AD7D14DE2A1675DABADF44EB30D5C2767E070039E63A6DA81994787",
+    "implementation_version": "vocal-repairer.phase2e.calibration/1.0.0"
+  },
+  "source_hashes": [],
+  "evidence_hashes": [],
+  "annotation_hashes": [],
+  "generated_at": "2026-08-29T01:50:00+09:00",
+  "calibration_status": "UNCALIBRATED",
+  "statistical_claim": "NONE_NO_THRESHOLD_FIT_EXECUTED",
+  "blockers": [
+    "REAL_EASY_FIXTURE_MISSING_AUDIO",
+    "RIGHTS_METADATA_UNKNOWN",
+    "NO_HUMAN_ANNOTATIONS",
+    "INSUFFICIENT_DISJOINT_SPLIT_GROUPS",
+    "NO_REAL_EVALUATOR_CALIBRATION_OBSERVATIONS"
+  ],
+  "manifest_sha256": "D0501E9B8BB713751B0AA1D2E83404EF90A6C1172CCDC91DCD2ED7884C0F9A65"
+}

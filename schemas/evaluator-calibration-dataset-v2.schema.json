@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/evaluator-calibration-dataset-v2.schema.json",
+  "title": "Hash-referencing evaluator calibration dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "dataset_id", "dataset_version", "status", "created_at",
+    "fixture_receipts", "records", "split_policy", "threshold_policy",
+    "statistical_claim", "blockers", "dataset_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.evaluator-calibration-dataset/2.0"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "status": {"enum": ["BLOCKED_MISSING_REAL_FIXTURE", "PREPARED_UNCALIBRATED"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "fixture_receipts": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/sha256"}
+    },
+    "records": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "split_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "group_keys", "splits"],
+      "properties": {
+        "strategy": {"const": "EXPLICIT_CONNECTED_GROUPS"},
+        "group_keys": {
+          "const": ["singer_group_id", "song_group_id", "candidate_family_id", "fixture_identity_sha256"]
+        },
+        "splits": {"const": ["CALIBRATION", "VALIDATION", "HOLDOUT"]}
+      }
+    },
+    "threshold_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["threshold_source", "calibration_status", "numeric_thresholds_defined"],
+      "properties": {
+        "threshold_source": {"const": "UNKNOWN"},
+        "calibration_status": {"const": "UNCALIBRATED"},
+        "numeric_thresholds_defined": {"const": false}
+      }
+    },
+    "statistical_claim": {"enum": ["NONE_NO_REAL_OBSERVATIONS", "NONE_DATASET_PREPARED_ONLY"]},
+    "blockers": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "dataset_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "BLOCKED_MISSING_REAL_FIXTURE"}}},
+      "then": {
+        "properties": {
+          "fixture_receipts": {"type": "object", "maxProperties": 0},
+          "records": {"type": "array", "maxItems": 0},
+          "blockers": {"type": "array", "minItems": 1},
+          "statistical_claim": {"const": "NONE_NO_REAL_OBSERVATIONS"}
+        }
+      },
+      "else": {
+        "properties": {
+          "fixture_receipts": {"type": "object", "minProperties": 1},
+          "records": {"type": "array", "minItems": 3},
+          "blockers": {"type": "array", "maxItems": 0},
+          "statistical_claim": {"const": "NONE_DATASET_PREPARED_ONLY"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id", "fixture_id", "fixture_identity_sha256", "fixture_receipt_sha256",
+        "candidate_id", "candidate_family_id", "singer_group_id", "song_group_id", "split",
+        "evaluation_record_id", "evaluation_record_sha256", "evaluator_id", "evaluator_version",
+        "metric_version", "threshold_version", "evaluator_evidence_hash", "input_hash", "output_hash",
+        "annotation_hashes", "membership", "exclusion_reasons", "created_at"
+      ],
+      "properties": {
+        "record_id": {"type": "string", "minLength": 1},
+        "fixture_id": {"type": "string", "minLength": 1},
+        "fixture_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "fixture_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "candidate_id": {"type": "string", "minLength": 1},
+        "candidate_family_id": {"type": "string", "minLength": 1},
+        "singer_group_id": {"type": "string", "minLength": 1},
+        "song_group_id": {"type": "string", "minLength": 1},
+        "split": {"enum": ["CALIBRATION", "VALIDATION", "HOLDOUT"]},
+        "evaluation_record_id": {"type": "string", "minLength": 1},
+        "evaluation_record_sha256": {"$ref": "#/$defs/sha256"},
+        "evaluator_id": {"type": "string", "minLength": 1},
+        "evaluator_version": {"type": "string", "minLength": 1},
+        "metric_version": {"type": "string", "minLength": 1},
+        "threshold_version": {"type": "string", "minLength": 1},
+        "evaluator_evidence_hash": {"$ref": "#/$defs/sha256"},
+        "input_hash": {"$ref": "#/$defs/sha256"},
+        "output_hash": {"$ref": "#/$defs/sha256"},
+        "annotation_hashes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/sha256"}},
+        "membership": {"enum": ["INCLUDED", "EXCLUDED"]},
+        "exclusion_reasons": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "created_at": {"type": "string", "format": "date-time"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"membership": {"const": "INCLUDED"}}},
+          "then": {"properties": {"exclusion_reasons": {"type": "array", "maxItems": 0}}},
+          "else": {"properties": {"exclusion_reasons": {"type": "array", "minItems": 1}}}
+        }
+      ]
+    }
+  }
+}

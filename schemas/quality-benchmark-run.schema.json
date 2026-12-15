@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/quality-benchmark-run.schema.json",
+  "title": "Persisted model-free quality benchmark run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "benchmark_id", "benchmark_version", "fixture_id", "case_id",
+    "clean_hash", "corrupted_hash", "candidate_hash", "recipe", "executor",
+    "observation", "candidate_report", "metric_vector", "gate_results",
+    "evaluator_inventory", "statistical_claim", "status", "created_at", "finalized"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.quality-benchmark-run/1.0"},
+    "benchmark_id": {"type": "string", "pattern": "^benchmark_[0-9a-f]{32}$"},
+    "benchmark_version": {"const": "phase2c-burst-noise-smoke/1"},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "clean_hash": {"$ref": "#/$defs/sha256"},
+    "corrupted_hash": {"$ref": "#/$defs/sha256"},
+    "candidate_hash": {"$ref": "#/$defs/sha256"},
+    "recipe": {"$ref": "synthetic-repair-benchmark.schema.json#/$defs/recipe"},
+    "executor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["executor_id", "executor_version"],
+      "properties": {
+        "executor_id": {"type": "string", "minLength": 1},
+        "executor_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "observation": {"$ref": "synthetic-benchmark-observation.schema.json"},
+    "candidate_report": {"$ref": "candidate-quality-report.schema.json"},
+    "metric_vector": {"$ref": "candidate-quality-report.schema.json#/$defs/metricVector"},
+    "gate_results": {"$ref": "candidate-quality-report.schema.json#/$defs/gateResult"},
+    "evaluator_inventory": {"type": "array", "items": {"$ref": "candidate-evaluator.schema.json"}},
+    "statistical_claim": {"const": "NONE_CASE_COUNT_UNCALIBRATED"},
+    "status": {"const": "COMPLETED"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "finalized": {"const": true}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

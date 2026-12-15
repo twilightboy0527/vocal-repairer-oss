@@ -1,0 +1,30 @@
+{
+  "schema_version": "vocal-repairer.phase2a8-closure/1.0",
+  "model_family": "RVC v2 F0",
+  "runtime_commit": "81eed5e8f68b6bed1789f682fe78cdd324495afc",
+  "required": {
+    "checkpoint_identity": "confirmed",
+    "checkpoint_metadata": "open",
+    "content_encoder_identity": "confirmed",
+    "content_encoder_lineage_and_runtime": "open",
+    "f0_vuv_rms_artifact_codec": "closed_synthetic_qualification",
+    "external_f0_rvc_consumer": "open",
+    "canonical_ffmpeg_pair": "open",
+    "os_network_isolation": "open",
+    "real_fixture": "open"
+  },
+  "optional": {
+    "retrieval_index_rate_zero_profile": "not_required",
+    "lead_extraction": "open_optional",
+    "rmvpe": "open_optional"
+  },
+  "future": {
+    "seed_vc": "not_in_phase_2a",
+    "singing_synthesis": "not_in_phase_2a",
+    "lyric_phoneme_alignment": "not_in_phase_2a"
+  },
+  "checkpoint_loading_permitted": false,
+  "production_approved": false,
+  "load_authority": "DENIED",
+  "only_user_authorization_remains": false
+}

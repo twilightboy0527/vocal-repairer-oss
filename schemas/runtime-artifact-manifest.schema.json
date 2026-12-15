@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/runtime-artifact-manifest.schema.json",
+  "title": "Phase 2-A.5 RVC runtime artifact manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "runtime_profile_id", "source", "target", "entrypoint",
+    "python", "torch", "torchaudio", "requirements", "dependency_lock",
+    "ffmpeg", "ffprobe", "device_policy", "closure_status",
+    "checkpoint_loading_permitted", "production_approved", "load_authority"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.runtime-artifact-manifest/1.0" },
+    "runtime_profile_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" },
+    "source": { "$ref": "#/$defs/source" },
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["os", "architecture", "python_version", "cuda_userspace"],
+      "properties": {
+        "os": { "const": "windows" },
+        "architecture": { "const": "x86_64" },
+        "python_version": { "const": "3.12.10" },
+        "cuda_userspace": { "const": "12.8" }
+      }
+    },
+    "entrypoint": { "$ref": "#/$defs/sourceFile" },
+    "python": { "$ref": "#/$defs/artifact" },
+    "torch": { "$ref": "#/$defs/package" },
+    "torchaudio": { "$ref": "#/$defs/package" },
+    "requirements": { "$ref": "#/$defs/sourceFile" },
+    "dependency_lock": {
+      "type": "object", "additionalProperties": false,
+      "required": ["strategy", "transitive_resolution_complete", "native_dll_inventory_complete", "closure_status"],
+      "properties": {
+        "strategy": { "const": "uv_hash_pinned_wheel_lock" },
+        "transitive_resolution_complete": { "type": "boolean" },
+        "native_dll_inventory_complete": { "type": "boolean" },
+        "closure_status": { "enum": ["open", "closed"] }
+      }
+    },
+    "ffmpeg": { "$ref": "#/$defs/artifact" },
+    "ffprobe": { "$ref": "#/$defs/artifact" },
+    "device_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requested_device", "fallback", "hardware_probe", "runtime_probe_required"],
+      "properties": {
+        "requested_device": { "const": "cuda:0" },
+        "fallback": { "const": "forbidden" },
+        "hardware_probe": { "const": "nvidia-smi" },
+        "runtime_probe_required": { "const": true }
+      }
+    },
+    "closure_status": { "const": "open" },
+    "checkpoint_loading_permitted": { "const": false },
+    "production_approved": { "const": false },
+    "load_authority": { "const": "denied" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "httpsUrl": { "type": "string", "pattern": "^https://" },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository_url", "commit", "tree_sha1", "release_tag", "archive_url", "archive_size", "archive_sha256"],
+      "properties": {
+        "repository_url": { "$ref": "#/$defs/httpsUrl" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "tree_sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "release_tag": { "type": "null" },
+        "archive_url": { "$ref": "#/$defs/httpsUrl" },
+        "archive_size": { "type": "integer", "minimum": 1 },
+        "archive_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "sourceFile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "size", "sha256"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]+$" },
+        "size": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["filename", "version", "source_url", "size", "sha256", "local_present"],
+      "properties": {
+        "filename": { "type": "string", "minLength": 1 },
+        "version": { "type": ["string", "null"] },
+        "source_url": { "$ref": "#/$defs/httpsUrl" },
+        "size": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "local_present": { "type": "boolean" }
+      }
+    },
+    "package": {
+      "type": "object", "additionalProperties": false,
+      "required": ["package", "filename", "version", "source_url", "size", "sha256", "local_present"],
+      "properties": {
+        "package": { "type": "string", "minLength": 1 },
+        "filename": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "source_url": { "$ref": "#/$defs/httpsUrl" },
+        "size": { "type": ["integer", "null"], "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "local_present": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i1-evidence-supersession.schema.json",
+  "title": "Append-only evidence supersession",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "supersession_id", "previous_run_id", "status", "reason",
+    "previous_case_record_sha256", "previous_analysis_record_sha256",
+    "previous_blind_preparation_sha256", "previous_final_gate_sha256",
+    "affected_candidate_ids", "disallowed_uses", "replacement_fixture_record_sha256",
+    "artifact_deletion_required", "valid_evidence_chain_member", "security", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.evidence-supersession/1.0"},
+    "supersession_id": {"$ref": "#/$defs/id"},
+    "previous_run_id": {"const": "phase2i-second-real-case-003"},
+    "status": {"const": "SUPERSEDED_INVALID_INPUT_SEMANTICS"},
+    "reason": {"const": "CASE_A_HINT_MISBOUND_TO_CASE_B_TARGET"},
+    "previous_case_record_sha256": {"const": "94D45AD356DEE4A23CFACFBE11A711C2AFF08E957D45CC6B391EEA0ED56EA931"},
+    "previous_analysis_record_sha256": {"const": "5E14E1C9E390BEEB28B1E75D34AEE915D3E1C5DCE78C9168356949BB60E1A562"},
+    "previous_blind_preparation_sha256": {"const": "7E60CE99A2EDDC1FAA749C74E1B4C63D0C95D72DAF9CE00FC4FE47A4E9D8BE36"},
+    "previous_final_gate_sha256": {"const": "C5CC0344DD690E8AF4F8400B0BD057FB01EFD902A77E951E161B15794F26B835"},
+    "affected_candidate_ids": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"enum": ["candidate_1041f40f8d98ff4820bc3c35b0ec3e18", "candidate_8a1c0572a002bf8123cdef4956bad365", "candidate_1929a94abbeb4701b97f1ef0cc9adb7c"]},
+      "allOf": [
+        {"contains": {"const": "candidate_1041f40f8d98ff4820bc3c35b0ec3e18"}, "minContains": 1, "maxContains": 1},
+        {"contains": {"const": "candidate_8a1c0572a002bf8123cdef4956bad365"}, "minContains": 1, "maxContains": 1},
+        {"contains": {"const": "candidate_1929a94abbeb4701b97f1ef0cc9adb7c"}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "disallowed_uses": {
+      "type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true,
+      "items": {"enum": ["REPAIR_SUCCESS", "HUMAN_PREFERENCE", "REVIEW", "RANKING", "ADOPTION", "BENCHMARK", "CALIBRATION", "THRESHOLD_CALIBRATION"]}
+    },
+    "replacement_fixture_record_sha256": {"$ref": "#/$defs/sha256"},
+    "artifact_deletion_required": {"const": false},
+    "valid_evidence_chain_member": {"const": false},
+    "security": {"$ref": "phase2i1-case-aware-fixture.schema.json#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

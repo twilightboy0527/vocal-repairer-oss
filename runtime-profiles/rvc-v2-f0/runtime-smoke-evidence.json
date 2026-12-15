@@ -1,0 +1,104 @@
+{
+  "schema_version": "vocal-repairer.runtime-smoke-evidence/1.0",
+  "runtime_profile_id": "rvc_upstream_81eed5e_win_py312_cu128",
+  "observed_at_utc": "2026-08-24T16:38:51Z",
+  "installation": {
+    "installed": true,
+    "repository_local_binaries": false,
+    "existing_applio_modified": false,
+    "system_python_modified": false,
+    "base_python_reused": true,
+    "isolation": "venv_outside_repository",
+    "installer_maintenance_incident": true
+  },
+  "source": {
+    "commit": "81eed5e8f68b6bed1789f682fe78cdd324495afc",
+    "archive_sha256": "C0427564FBEB584D1A4805A5E71B5897132A41B9029A0FA9F417497A6DF13E43",
+    "entrypoint_sha256": "8E321CD606BFA1F4756685DB897E90DF2278E77D3E58869BC83D4735FF7B7387",
+    "config_sha256": "F304463184B55898AA256FADEAFD50D640ED0F880DBAE6F89AD54DB358240043",
+    "requirements_sha256": "A91B0DF33BAEB49566446A15C745D8708916962C8E1FB2B9FDEBA163DF1D2494",
+    "release_tag": null,
+    "closure": "closed"
+  },
+  "python": {
+    "version": "3.12.10",
+    "installer_sha256": "67B5635E80EA51072B87941312D00EC8927C4DB9BA18938F7AD2D27B328B95FB",
+    "base_executable_sha256": "4D6F5F81A4BCA11191C4C7C6B43632694D0A4CE74E068619D8FDC161D469859A",
+    "base_dll_sha256": "9A0E3435AAA680D868150F87AB3E388AD2EEBC22F87E036155C7B4EDA8CD2120",
+    "venv_executable_sha256": "0B471133E110CFB53A061CAD528CE8E517D7B9AC41A0A396C39AD795A487FC14"
+  },
+  "dependencies": {
+    "resolver": "uv 0.11.1",
+    "resolved_package_count": 122,
+    "candidate_lock_sha256": "1BA9C5919AEA5B0D582898A6026C2F5A8A4F187E22B725D180B99082AECE80B0",
+    "exact_wheel_lock_sha256": "3054FA2FDA6616CD80E1D9D83B40950749AF086A6641CDDA1130BC22704E9F1A",
+    "package_manifest_sha256": "1F0B85236940F238EA43FAA58C92A39FB7C05901FC585F4C12336D302DA35E8E",
+    "native_manifest_sha256": "BAB83305441482B42B0ADBECD679F84A4F2D17034E2B0F45B57F64C3B07CBE46",
+    "wheelhouse_artifact_count": 122,
+    "wheelhouse_bytes": 3842464839,
+    "offline_reinstall": "pass",
+    "pip_check": "pass",
+    "closure": "closed"
+  },
+  "torch": {
+    "version": "2.7.1+cu128",
+    "wheel_sha256": "2BB8C05D48BA815B316879A18195D53A6472A03E297D971E916753F8E1053D30",
+    "torchaudio_version": "2.7.1+cu128",
+    "torchaudio_wheel_sha256": "4586E3106701B06A4F9377F5C1DA9E1D8555E16BD58FD7D810AA3F6CF50BD713",
+    "cuda_userspace_version": "12.8"
+  },
+  "gpu": {
+    "requested_device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "driver_version": "595.97",
+    "compute_capability": "12.0",
+    "total_memory_mib": 16311,
+    "torch_total_bytes": 17102864384,
+    "free_bytes_before_model_load": 15911092224,
+    "allocated_bytes_before_model_load": 0,
+    "reserved_bytes_before_model_load": 0,
+    "runtime_probe": "pass",
+    "hidden_cuda_probe": "device_unavailable"
+  },
+  "media_tools": {
+    "ffmpeg": {
+      "version": "n4.3.2-160-gfbb9368226",
+      "size": 52925440,
+      "sha256": "B6A4D917A444790F4C06ADA640C1C0C95AECDE2F8953ED8D0DFB19352500BFCD",
+      "smoke": "pass"
+    },
+    "ffprobe": {
+      "version": "2022-04-07-git-607ecc27ed-full_build-www.gyan.dev",
+      "size": 122135040,
+      "sha256": "2DA5B980A9A14A808F423D181C4ED51C2B8AF11B1366699F3F7EAB0609926F8F",
+      "smoke": "pass"
+    },
+    "build_versions_match": false
+  },
+  "smoke": {
+    "cli_help": "pass",
+    "missing_checkpoint_rejected_before_torch_import": true,
+    "dependency_import_count": 11,
+    "dependency_import": "pass",
+    "network_audit_guard": "pass",
+    "preload_gate": "model_loading_blocked",
+    "timeout": "pass",
+    "cancellation": "pass",
+    "windows_job_object": "pass",
+    "probe_sha256": "A1B4F35A774B542EC37C792A6B084FE3233E50A7002251961AC6ADDE53A91E98"
+  },
+  "host": {
+    "os": "Microsoft Windows NT 10.0.26220.0",
+    "architecture": "x86_64"
+  },
+  "approval": {
+    "checkpoint_present_in_runtime": false,
+    "checkpoint_loaded": false,
+    "checkpoint_deserialized": false,
+    "inference": false,
+    "cuda_model_initialization": false,
+    "checkpoint_loading_permitted": false,
+    "production_approved": false,
+    "load_authority": "DENIED"
+  }
+}

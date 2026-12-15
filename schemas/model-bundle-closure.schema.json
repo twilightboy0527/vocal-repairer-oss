@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/model-bundle-closure.schema.json",
+  "title": "Phase 2-A.5 model bundle closure record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "bundle_id", "model_family", "variant", "metadata",
+    "assets", "index_profile", "external_control_profile", "closure_status",
+    "blockers", "checkpoint_loading_permitted", "production_approved", "load_authority"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.model-bundle-closure/1.0" },
+    "bundle_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" },
+    "model_family": { "const": "RVC v2 F0" },
+    "variant": { "const": "01 つくよみちゃん公式RVCモデル 通常1.pth" },
+    "metadata": {
+      "type": "object", "additionalProperties": false,
+      "required": ["if_f0", "sample_rate", "architecture", "version", "feature_dimension"],
+      "properties": {
+        "if_f0": { "$ref": "#/$defs/qualifiedValue" },
+        "sample_rate": { "$ref": "#/$defs/qualifiedValue" },
+        "architecture": { "$ref": "#/$defs/qualifiedValue" },
+        "version": { "$ref": "#/$defs/qualifiedValue" },
+        "feature_dimension": { "$ref": "#/$defs/qualifiedValue" }
+      }
+    },
+    "assets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/asset" } },
+    "index_profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "index_rate", "auto_discovery", "index_present"],
+      "properties": {
+        "mode": { "const": "disabled" },
+        "index_rate": { "const": 0 },
+        "auto_discovery": { "const": false },
+        "index_present": { "const": false }
+      }
+    },
+    "external_control_profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["original_f0", "vuv", "rms", "raw_cli_support"],
+      "properties": {
+        "original_f0": { "const": "required_by_vocal_repairer_contract" },
+        "vuv": { "const": "required_by_vocal_repairer_contract" },
+        "rms": { "const": "required_by_vocal_repairer_contract" },
+        "raw_cli_support": { "const": false }
+      }
+    },
+    "closure_status": { "const": "open" },
+    "blockers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "checkpoint_loading_permitted": { "const": false },
+    "production_approved": { "const": false },
+    "load_authority": { "const": "denied" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "qualifiedValue": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "value"],
+      "properties": {
+        "status": { "enum": ["confirmed", "derived", "unknown"] },
+        "value": {}
+      }
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "logical_name", "publisher", "source_url", "filename", "size", "sha256",
+        "license", "role", "required", "provenance_status", "local_present", "approval_status"
+      ],
+      "properties": {
+        "logical_name": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$" },
+        "publisher": { "type": "string", "minLength": 1 },
+        "source_url": { "type": "string", "pattern": "^https://" },
+        "filename": { "type": "string", "minLength": 1 },
+        "size": { "type": ["integer", "null"], "minimum": 1 },
+        "sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "license": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" },
+        "provenance_status": { "enum": ["confirmed", "derived", "unknown"] },
+        "local_present": { "type": "boolean" },
+        "approval_status": { "enum": ["denied", "pending_user_approval", "approved"] }
+      }
+    }
+  }
+}

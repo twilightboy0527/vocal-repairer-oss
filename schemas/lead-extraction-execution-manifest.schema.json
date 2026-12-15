@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/lead-extraction-execution-manifest.schema.json",
+  "title": "LeadExtractionExecutionManifest 1.0",
+  "$comment": "Schema 1.0 permits static preflight or Fake Fixture evidence only. Checkpoint loading, network access, auto-download, and production eligibility are always false.",
+  "type": "object",
+  "required": [
+    "schema_version", "execution_id", "request_id", "job_id", "project_id", "request_sha256",
+    "task", "routing_decision_sha256", "model_id", "model_sha256", "runtime_profile_id",
+    "runtime_profile_sha256", "runtime_version", "render_span", "input_sha256",
+    "input_parent_execution_sha256", "outputs",
+    "sample_rate", "channels", "latency_samples", "gain_applied_db", "provenance",
+    "execution_mode", "status", "production_eligible", "failure_code", "started_at", "finished_at",
+    "checkpoint_loaded", "network_accessed", "auto_downloaded"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.lead-extraction-execution/1.0" },
+    "execution_id": { "$ref": "#/$defs/id" },
+    "request_id": { "$ref": "#/$defs/id" },
+    "job_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "request_sha256": { "$ref": "#/$defs/sha256" },
+    "task": { "enum": ["general_vocal_instrumental", "conditional_lead_extraction"] },
+    "routing_decision_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+    "model_id": { "$ref": "#/$defs/id" },
+    "model_sha256": { "$ref": "#/$defs/sha256" },
+    "runtime_profile_id": { "$ref": "#/$defs/id" },
+    "runtime_profile_sha256": { "$ref": "#/$defs/sha256" },
+    "runtime_version": { "type": "string", "minLength": 1 },
+    "render_span": { "$ref": "#/$defs/span" },
+    "input_sha256": { "$ref": "#/$defs/sha256" },
+    "input_parent_execution_sha256": { "$ref": "#/$defs/sha256" },
+    "outputs": { "type": "array", "maxItems": 2, "items": { "$ref": "#/$defs/output" } },
+    "sample_rate": { "enum": [44100, 48000] },
+    "channels": { "enum": [1, 2] },
+    "latency_samples": { "type": "integer", "minimum": 0 },
+    "gain_applied_db": { "type": "number", "minimum": -120, "maximum": 120 },
+    "provenance": { "type": "object" },
+    "execution_mode": { "enum": ["static_preflight", "fake_fixture"] },
+    "status": { "enum": ["preflight_passed", "blocked", "succeeded", "failed", "cancelled"] },
+    "production_eligible": { "const": false },
+    "failure_code": {
+      "enum": [
+        null, "BUNDLE_NOT_APPROVED", "RUNTIME_NOT_READY", "DEVICE_UNAVAILABLE", "INVALID_REQUEST",
+        "INVALID_SPAN", "INPUT_ARTIFACT_MISSING", "ASSET_MISSING", "SEPARATION_BACKEND_UNAVAILABLE",
+        "OUTPUT_ARTIFACT_INVALID", "RUNNER_TIMEOUT", "RUNNER_CANCELLED", "RUNNER_CRASH",
+        "VERIFY_FAILED", "PUBLISH_FAILED", "MODEL_LOADING_BLOCKED", "WORKER_PROTOCOL_ERROR"
+      ]
+    },
+    "started_at": { "type": "string", "minLength": 1 },
+    "finished_at": { "type": "string", "minLength": 1 },
+    "checkpoint_loaded": { "const": false },
+    "network_accessed": { "const": false },
+    "auto_downloaded": { "const": false }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "task": { "const": "conditional_lead_extraction" } },
+        "required": ["task"]
+      },
+      "then": { "properties": { "routing_decision_sha256": { "$ref": "#/$defs/sha256" } } },
+      "else": { "properties": { "routing_decision_sha256": { "type": "null" } } }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "succeeded" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "execution_mode": { "const": "fake_fixture" },
+          "failure_code": { "type": "null" },
+          "outputs": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "allOf": [
+                  { "$ref": "#/$defs/output" },
+                  {
+                    "properties": {
+                      "role": { "const": "lead" },
+                      "relative_path": { "pattern": "^verified/[^/\\\\]+\\.wav$" }
+                    }
+                  }
+                ]
+              },
+              {
+                "allOf": [
+                  { "$ref": "#/$defs/output" },
+                  {
+                    "properties": {
+                      "role": { "const": "residual" },
+                      "relative_path": { "pattern": "^verified/[^/\\\\]+\\.wav$" }
+                    }
+                  }
+                ]
+              }
+            ],
+            "items": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "preflight_passed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "execution_mode": { "const": "static_preflight" },
+          "outputs": { "maxItems": 0 },
+          "failure_code": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "enum": ["blocked", "failed", "cancelled"] } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "outputs": { "maxItems": 0 },
+          "failure_code": { "not": { "type": "null" } }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "blocked" } },
+        "required": ["status"]
+      },
+      "then": { "properties": { "execution_mode": { "const": "static_preflight" } } }
+    },
+    {
+      "if": {
+        "properties": { "execution_mode": { "const": "static_preflight" } },
+        "required": ["execution_mode"]
+      },
+      "then": { "properties": { "outputs": { "maxItems": 0 } } }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "span": {
+      "type": "object",
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "type": "integer", "minimum": 0 },
+        "end_sample": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "required": ["role", "relative_path", "sha256_digest", "byte_size", "sample_rate", "channels", "sample_count"],
+      "properties": {
+        "role": { "enum": ["lead", "residual"] },
+        "relative_path": { "type": "string", "pattern": "^(staging|quarantine|verified)/[^/\\\\]+\\.wav$" },
+        "sha256_digest": { "$ref": "#/$defs/sha256" },
+        "byte_size": { "type": "integer", "minimum": 1 },
+        "sample_rate": { "enum": [44100, 48000] },
+        "channels": { "enum": [1, 2] },
+        "sample_count": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

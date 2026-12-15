@@ -1,0 +1,17 @@
+.venv/
+.uv-cache/
+.local-data/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+dist/
+work/
+outputs/ui-screenshots/*.tmp.png
+*.pth
+*.index
+*.ckpt
+*.safetensors

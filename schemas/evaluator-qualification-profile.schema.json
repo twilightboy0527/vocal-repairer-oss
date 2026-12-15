@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/evaluator-qualification-profile.schema.json",
+  "title": "Non-loading evaluator qualification profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "profile_id", "profile_version", "evaluator_id", "evaluator_version",
+    "kind", "capability_status", "domain", "domain_qualification", "singing_qualification",
+    "model_identity", "runtime_identity", "reference_requirements", "required_observations",
+    "provenance_requirements", "output_schema", "calibration_status", "production_ready",
+    "blocker_codes", "profile_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.evaluator-qualification-profile/1.0"},
+    "profile_id": {"type": "string", "minLength": 1},
+    "profile_version": {"type": "string", "minLength": 1},
+    "evaluator_id": {"type": "string", "minLength": 1},
+    "evaluator_version": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["PHONEME", "F0", "SINGER_SIMILARITY", "BACKING_PRESERVATION", "BOUNDARY"]},
+    "capability_status": {"enum": ["AVAILABLE", "UNAVAILABLE", "EXPERIMENTAL", "BLOCKED", "UNCALIBRATED"]},
+    "domain": {"type": "string", "minLength": 1},
+    "domain_qualification": {"type": "string", "minLength": 1},
+    "singing_qualification": {"enum": ["NOT_APPLICABLE", "UNQUALIFIED", "BLOCKED", "QUALIFIED"]},
+    "model_identity": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+    "runtime_identity": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+    "reference_requirements": {"$ref": "#/$defs/nonemptyStrings"},
+    "required_observations": {"$ref": "#/$defs/nonemptyStrings"},
+    "provenance_requirements": {"$ref": "#/$defs/nonemptyStrings"},
+    "output_schema": {"type": "string", "minLength": 1},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "production_ready": {"const": false},
+    "blocker_codes": {"$ref": "#/$defs/nonemptyStrings"},
+    "profile_sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  },
+  "$defs": {
+    "nonemptyStrings": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

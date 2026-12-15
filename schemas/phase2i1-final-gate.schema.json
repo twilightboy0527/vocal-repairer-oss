@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i1-final-gate.schema.json",
+  "title": "Phase 2-I.1 final gate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "fixture_record_sha256", "supersession_record_sha256",
+    "localization_record_sha256", "case_a_status", "case_b_status",
+    "target_localization_status",
+    "old_phase2i_status", "candidate_generation_permitted", "repair_success",
+    "security", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.phase2i1-final-gate/1.0"},
+    "fixture_record_sha256": {"$ref": "#/$defs/sha256"},
+    "supersession_record_sha256": {"$ref": "#/$defs/sha256"},
+    "localization_record_sha256": {"$ref": "#/$defs/sha256"},
+    "case_a_status": {"const": "PREPARED_HUMAN_HINT_BOUND_NO_CANDIDATE"},
+    "case_b_status": {"const": "PENDING_TARGET_LOCALIZATION"},
+    "target_localization_status": {"const": "MODEL_FREE_PROPOSALS_ONLY_PENDING_HUMAN_CONFIRMATION"},
+    "old_phase2i_status": {"const": "SUPERSEDED_INVALID_INPUT_SEMANTICS"},
+    "candidate_generation_permitted": {"const": false},
+    "repair_success": {"const": "NOT_EVALUATED_NO_VALID_CANDIDATE"},
+    "security": {"$ref": "phase2i1-case-aware-fixture.schema.json#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {"sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}}
+}

@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/problem-span-candidate-evidence.schema.json",
+  "title": "Pair-bound human hint and uncalibrated model-free localization proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "localization_id", "fixture_candidate_id", "pair_record_sha256",
+    "source_identity", "timeline", "human_hint", "method", "edge_estimates",
+    "candidates", "phoneme_claims", "qualification", "security", "created_at",
+    "evidence_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.problem-span-candidate-evidence/1.0"},
+    "localization_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "fixture_candidate_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "pair_record_sha256": {"$ref": "#/$defs/sha256"},
+    "source_identity": {"$ref": "#/$defs/sourceIdentity"},
+    "timeline": {"$ref": "#/$defs/timeline"},
+    "human_hint": {"$ref": "#/$defs/humanHint"},
+    "method": {"$ref": "#/$defs/method"},
+    "edge_estimates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["aperiodic_intrusion_onset", "stable_periodic_return"],
+      "properties": {
+        "aperiodic_intrusion_onset": {"$ref": "#/$defs/edgeEstimate"},
+        "stable_periodic_return": {"$ref": "#/$defs/edgeEstimate"}
+      }
+    },
+    "candidates": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "semantic_span_candidate", "coarse_phone_span_candidate",
+        "acoustic_contamination_span_candidate", "stable_left_anchor_candidate",
+        "stable_right_anchor_candidate", "proposed_blend_span"
+      ],
+      "properties": {
+        "semantic_span_candidate": {"$ref": "#/$defs/spanCandidate"},
+        "coarse_phone_span_candidate": {"$ref": "#/$defs/spanCandidate"},
+        "acoustic_contamination_span_candidate": {"$ref": "#/$defs/spanCandidate"},
+        "stable_left_anchor_candidate": {"$ref": "#/$defs/spanCandidate"},
+        "stable_right_anchor_candidate": {"$ref": "#/$defs/spanCandidate"},
+        "proposed_blend_span": {"$ref": "#/$defs/spanCandidate"}
+      }
+    },
+    "phoneme_claims": {"$ref": "#/$defs/phonemeClaims"},
+    "qualification": {"$ref": "#/$defs/qualification"},
+    "security": {"$ref": "#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "evidence_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "sourceIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "original_source_file_sha256", "current_corrupted_file_sha256",
+        "original_derived_pcm_receipt_sha256", "current_derived_pcm_receipt_sha256",
+        "alignment_observation_sha256"
+      ],
+      "properties": {
+        "original_source_file_sha256": {"$ref": "#/$defs/sha256"},
+        "current_corrupted_file_sha256": {"$ref": "#/$defs/sha256"},
+        "original_derived_pcm_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "current_derived_pcm_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "alignment_observation_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "timeline": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "role", "sample_rate", "sample_count", "current_corrupted_delay_samples",
+        "comparison_mapping", "human_hint_original_comparison_sample",
+        "comparison_mapping_is_ground_truth"
+      ],
+      "properties": {
+        "role": {"const": "CURRENT_CORRUPTED"},
+        "sample_rate": {"const": 48000},
+        "sample_count": {"type": "integer", "minimum": 1},
+        "current_corrupted_delay_samples": {"type": "integer", "minimum": 0},
+        "comparison_mapping": {"const": "original_sample=current_sample-current_corrupted_delay_samples"},
+        "human_hint_original_comparison_sample": {"type": "integer", "minimum": 0},
+        "comparison_mapping_is_ground_truth": {"const": false}
+      }
+    },
+    "humanHint": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "timeline_role", "authority", "observation_method", "semantics",
+        "seconds_decimal", "nominal_sample", "sample_rate", "sample_conversion",
+        "approximate", "exact_acoustic_boundary_claim", "coarse_phone_boundary_claim",
+        "acoustic_contamination_boundary_claim", "blend_boundary_claim",
+        "human_end_status", "human_end_sample"
+      ],
+      "properties": {
+        "timeline_role": {"const": "CURRENT_CORRUPTED"},
+        "authority": {"const": "USER_EXPLICIT_CONFIRMATION"},
+        "observation_method": {"const": "HUMAN_EAR_AND_AUDACITY_DISPLAY"},
+        "semantics": {"const": "APPROXIMATE_SEMANTIC_START_HINT"},
+        "seconds_decimal": {"type": "string", "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$"},
+        "nominal_sample": {"type": "integer", "minimum": 0},
+        "sample_rate": {"const": 48000},
+        "sample_conversion": {"const": "EXACT_DECIMAL_MULTIPLICATION"},
+        "approximate": {"const": true},
+        "exact_acoustic_boundary_claim": {"const": false},
+        "coarse_phone_boundary_claim": {"const": false},
+        "acoustic_contamination_boundary_claim": {"const": false},
+        "blend_boundary_claim": {"const": false},
+        "human_end_status": {"const": "NOT_PROVIDED_PENDING"},
+        "human_end_sample": {"type": "null"}
+      }
+    },
+    "sampleSpan": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "timeline_role", "sample_rate", "start_sample", "end_sample", "end_exclusive",
+        "duration_samples", "start_seconds_decimal", "end_seconds_decimal"
+      ],
+      "properties": {
+        "timeline_role": {"const": "CURRENT_CORRUPTED"},
+        "sample_rate": {"const": 48000},
+        "start_sample": {"type": "integer", "minimum": 0},
+        "end_sample": {"type": "integer", "minimum": 1},
+        "end_exclusive": {"const": true},
+        "duration_samples": {"type": "integer", "minimum": 1},
+        "start_seconds_decimal": {"type": "string", "minLength": 1},
+        "end_seconds_decimal": {"type": "string", "minLength": 1}
+      }
+    },
+    "edgeEstimate": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "edge_kind", "acoustic_label", "status", "point_sample",
+        "point_seconds_decimal", "trial_center_samples", "ensemble_support",
+        "support_semantics"
+      ],
+      "properties": {
+        "edge_kind": {"enum": ["APERIODIC_INTRUSION_ONSET", "STABLE_PERIODIC_RETURN"]},
+        "acoustic_label": {"enum": [
+          "APERIODIC_HIGH_FREQUENCY_INTRUSION_CANDIDATE",
+          "RETURN_TO_STABLE_PERIODIC_VOWEL_LIKE_REGION_CANDIDATE"
+        ]},
+        "status": {"const": "PROPOSED_MODEL_FREE_UNCALIBRATED"},
+        "point_sample": {"type": "integer", "minimum": 0},
+        "point_seconds_decimal": {"type": "string", "minLength": 1},
+        "trial_center_samples": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "ensemble_support": {"$ref": "#/$defs/sampleSpan"},
+        "support_semantics": {"const": "TRIAL_MIN_TO_MAX_PLUS_ONE_HOP_NOT_CONFIDENCE_INTERVAL"}
+      }
+    },
+    "spanCandidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_kind", "status", "confidence", "span", "basis", "finalized", "ground_truth"],
+      "properties": {
+        "candidate_kind": {"enum": [
+          "SEMANTIC_SPAN_CANDIDATE", "COARSE_PHONE_SPAN_CANDIDATE",
+          "ACOUSTIC_CONTAMINATION_SPAN_CANDIDATE", "STABLE_LEFT_ANCHOR_CANDIDATE",
+          "STABLE_RIGHT_ANCHOR_CANDIDATE", "PROPOSED_BLEND_SPAN"
+        ]},
+        "status": {"const": "PROPOSED_MODEL_FREE_UNCALIBRATED"},
+        "confidence": {"const": "UNCALIBRATED"},
+        "span": {"$ref": "#/$defs/sampleSpan"},
+        "basis": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "finalized": {"const": false},
+        "ground_truth": {"const": false}
+      }
+    },
+    "method": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "method_id", "runtime_sha256", "runtime_identity_semantics",
+        "parameters_sha256", "parameters", "model_required",
+        "threshold_fitting_executed"
+      ],
+      "properties": {
+        "method_id": {"const": "vocal-repairer.model-free-localization.multires-periodicity-zcr-diff/1.0"},
+        "runtime_sha256": {"$ref": "#/$defs/sha256"},
+        "runtime_identity_semantics": {"const": "DECLARATIVE_IDENTITY_HASH_NOT_CODE_DIGEST"},
+        "parameters_sha256": {"$ref": "#/$defs/sha256"},
+        "parameters": {"$ref": "#/$defs/methodParameters"},
+        "model_required": {"const": false},
+        "threshold_fitting_executed": {"const": false}
+      }
+    },
+    "methodParameters": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "timeline_role", "sample_rate", "analysis_window", "onset_search_window",
+        "frame_hop_samples", "short_window_samples", "periodicity_window_samples",
+        "periodicity_lag_samples", "features", "onset_rule", "return_rule",
+        "edge_point_estimator", "edge_support_estimator", "threshold_semantics"
+      ],
+      "properties": {
+        "timeline_role": {"const": "CURRENT_CORRUPTED"},
+        "sample_rate": {"const": 48000},
+        "analysis_window": {"$ref": "#/$defs/window"},
+        "onset_search_window": {"$ref": "#/$defs/window"},
+        "frame_hop_samples": {"const": 240},
+        "short_window_samples": {"const": [720, 960, 1200]},
+        "periodicity_window_samples": {"const": [1440, 1920, 2400]},
+        "periodicity_lag_samples": {
+          "type": "object", "additionalProperties": false,
+          "required": ["minimum", "maximum", "step"],
+          "properties": {"minimum": {"const": 60}, "maximum": {"const": 600}, "step": {"const": 4}}
+        },
+        "features": {"const": [
+          "ZERO_CROSSING_RATE", "NORMALIZED_FIRST_DIFFERENCE_ENERGY",
+          "NORMALIZED_AUTOCORRELATION_PERIODICITY"
+        ]},
+        "onset_rule": {"$ref": "#/$defs/onsetRule"},
+        "return_rule": {"$ref": "#/$defs/returnRule"},
+        "edge_point_estimator": {"const": "MEDIAN_TRIAL_CENTER_SAMPLE"},
+        "edge_support_estimator": {"const": "TRIAL_MIN_TO_MAX_PLUS_ONE_HOP"},
+        "threshold_semantics": {"const": "FIXED_UNFITTED_DESCRIPTIVE_RULES_NOT_QUALITY_THRESHOLDS"}
+      }
+    },
+    "window": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_sample", "end_sample", "end_exclusive"],
+      "properties": {
+        "start_sample": {"type": "integer", "minimum": 0},
+        "end_sample": {"type": "integer", "minimum": 1},
+        "end_exclusive": {"const": true}
+      }
+    },
+    "onsetRule": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "consecutive_frames", "minimum_zero_crossing_rate",
+        "minimum_normalized_first_difference_energy", "maximum_periodicity"
+      ],
+      "properties": {
+        "consecutive_frames": {"const": 3},
+        "minimum_zero_crossing_rate": {"const": 0.15},
+        "minimum_normalized_first_difference_energy": {"const": 0.25},
+        "maximum_periodicity": {"const": 0.6}
+      }
+    },
+    "returnRule": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "consecutive_frames", "maximum_zero_crossing_rate",
+        "maximum_normalized_first_difference_energy", "minimum_periodicity"
+      ],
+      "properties": {
+        "consecutive_frames": {"const": 6},
+        "maximum_zero_crossing_rate": {"const": 0.15},
+        "maximum_normalized_first_difference_energy": {"const": 0.25},
+        "minimum_periodicity": {"const": 0.8}
+      }
+    },
+    "phonemeClaims": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "user_reported_abnormal_surface", "user_reported_expected_surface",
+        "acoustic_identity_status", "onset_interpretation", "return_interpretation"
+      ],
+      "properties": {
+        "user_reported_abnormal_surface": {"const": "じ"},
+        "user_reported_expected_surface": {"const": "い"},
+        "acoustic_identity_status": {"const": "NOT_VERIFIED_MODEL_FREE_ONLY"},
+        "onset_interpretation": {"const": "APERIODIC_INTRUSION_CANDIDATE_NOT_CONFIRMED_PHONEME_IDENTITY"},
+        "return_interpretation": {"const": "STABLE_PERIODIC_VOWEL_LIKE_REGION_CANDIDATE_NOT_CONFIRMED_I"}
+      }
+    },
+    "qualification": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "status", "confidence", "finalized", "ground_truth", "pass_claim",
+        "formal_annotation_updated", "human_end_hint_status", "boundary_evaluator_status",
+        "calibration_evidence_count_increment", "threshold_fitting", "production_eligible"
+      ],
+      "properties": {
+        "status": {"const": "PROPOSED_MODEL_FREE_UNCALIBRATED"},
+        "confidence": {"const": "UNCALIBRATED"},
+        "finalized": {"const": false},
+        "ground_truth": {"const": false},
+        "pass_claim": {"const": "NONE"},
+        "formal_annotation_updated": {"const": false},
+        "human_end_hint_status": {"const": "NOT_PROVIDED_PENDING"},
+        "boundary_evaluator_status": {"const": "NOT_EVALUATED"},
+        "calibration_evidence_count_increment": {"const": 0},
+        "threshold_fitting": {"const": "NOT_EXECUTED"},
+        "production_eligible": {"const": false}
+      }
+    },
+    "security": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "checkpoint_load", "checkpoint_deserialize", "rvc_inference", "content_encoder_load",
+        "cuda_model_initialization", "model_download", "dependency_install", "applio_modified",
+        "private_audio_persisted", "detailed_feature_trajectory_persisted",
+        "checkpoint_loading_permitted", "production_approved", "load_authority",
+        "network_isolation", "phase_2a10_blocker"
+      ],
+      "properties": {
+        "checkpoint_load": {"const": false},
+        "checkpoint_deserialize": {"const": false},
+        "rvc_inference": {"const": false},
+        "content_encoder_load": {"const": false},
+        "cuda_model_initialization": {"const": false},
+        "model_download": {"const": false},
+        "dependency_install": {"const": false},
+        "applio_modified": {"const": false},
+        "private_audio_persisted": {"const": false},
+        "detailed_feature_trajectory_persisted": {"const": false},
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"},
+        "network_isolation": {"const": "PARTIAL_BLOCKED"},
+        "phase_2a10_blocker": {"const": "PHASE_2A10_BLOCKER_NETWORK_ISOLATION"}
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i-blind-audition.schema.json",
+  "title": "Phase 2-I nested four-item blind-audition preparation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate_order", "blind_labels", "no_op_candidate_id",
+    "target_baseline_pcm_sha256", "randomization_seed_sha256",
+    "duplicate_control_group", "duplicate_control_semantics",
+    "four_item_protocol", "primary_question", "secondary_axes",
+    "review_status", "selected_candidate_id",
+    "automatic_adoption_permitted", "created_at", "preparation_sha256"
+  ],
+  "properties": {
+    "candidate_order": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/candidateId"}
+    },
+    "blind_labels": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["candidate_id", "label"],
+        "properties": {
+          "candidate_id": {"$ref": "#/$defs/candidateId"},
+          "label": {"enum": ["A", "B", "C"]}
+        }
+      }
+    },
+    "no_op_candidate_id": {"$ref": "#/$defs/candidateId"},
+    "target_baseline_pcm_sha256": {"$ref": "#/$defs/sha256"},
+    "randomization_seed_sha256": {"$ref": "#/$defs/sha256"},
+    "duplicate_control_group": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "duplicate_control_semantics": {
+      "const": "IDENTICAL_PCM_INTENTIONAL_DO_NOT_TREAT_AS_DISTINCT_SIGNAL"
+    },
+    "four_item_protocol": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "items", "item_count", "target_baseline_is_separate_audition_item"],
+      "properties": {
+        "status": {"const": "PREPARED_NOT_COMPLETED"},
+        "items": {
+          "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["blind_label", "item_identity"],
+            "properties": {
+              "blind_label": {"enum": ["A", "B", "C", "D"]},
+              "item_identity": {
+                "anyOf": [
+                  {"$ref": "#/$defs/candidateId"},
+                  {"const": "TARGET_CONVERTED_BASELINE"}
+                ]
+              }
+            }
+          }
+        },
+        "item_count": {"const": 4},
+        "target_baseline_is_separate_audition_item": {"const": true}
+      }
+    },
+    "primary_question": {"type": "string", "minLength": 1},
+    "secondary_axes": {
+      "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true,
+      "items": {"enum": ["pronunciation", "timing", "naturalness", "singer_preservation"]}
+    },
+    "review_status": {"const": "PENDING"},
+    "selected_candidate_id": {"type": "null"},
+    "automatic_adoption_permitted": {"const": false},
+    "created_at": {"type": "string", "format": "date-time"},
+    "preparation_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "candidateId": {"type": "string", "pattern": "^candidate_[0-9a-f]{32}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}

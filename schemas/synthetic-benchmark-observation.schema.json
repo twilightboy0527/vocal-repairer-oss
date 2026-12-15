@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/synthetic-benchmark-observation.schema.json",
+  "title": "Synthetic benchmark execution or prepared-fixture observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_type", "schema_version", "case_id", "hashes_verified", "corruption_localized",
+    "locality_report", "recipe_id", "recipe_version", "executor_id", "executor_version",
+    "generated_output_hash", "statistical_claim"
+  ],
+  "properties": {
+    "artifact_type": { "const": "SYNTHETIC_BENCHMARK_OBSERVATION" },
+    "schema_version": { "const": "vocal-repairer.synthetic-benchmark/1.0" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "hashes_verified": { "type": "boolean" },
+    "corruption_localized": { "type": "boolean" },
+    "locality_report": { "$ref": "candidate-quality-report.schema.json#/$defs/locality" },
+    "recipe_id": { "type": "string", "minLength": 1 },
+    "recipe_version": { "type": "string", "minLength": 1 },
+    "executor_id": { "type": "string", "minLength": 1 },
+    "executor_version": { "type": "string", "minLength": 1 },
+    "generated_output_hash": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "statistical_claim": { "const": "NONE_CASE_COUNT_UNCALIBRATED" }
+  }
+}

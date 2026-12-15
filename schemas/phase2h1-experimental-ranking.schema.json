@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2h1-experimental-ranking.schema.json",
+  "title": "Phase 2-H.1 uncalibrated experimental ranking",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "ranking_id", "created_at", "status", "weight_profile_status",
+    "calibration_status", "selected_candidate_id", "human_review_affects_score",
+    "automatic_adoption_permitted", "threshold_fitting", "candidates", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.phase2h1-experimental-ranking/1.0"},
+    "ranking_id": {"const": "ranking_phase2h1_experimental_001"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "status": {"const": "UNCALIBRATED_EXPERIMENTAL"},
+    "weight_profile_status": {"const": "EXPERIMENTAL"},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "selected_candidate_id": {"type": "null"},
+    "human_review_affects_score": {"const": false},
+    "automatic_adoption_permitted": {"const": false},
+    "threshold_fitting": {"const": "NOT_EXECUTED"},
+    "candidates": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/candidate"},
+      "contains": {
+        "properties": {
+          "candidate_type": {"const": "NO_OP"},
+          "hard_gate_eligible": {"const": true},
+          "ranking_eligible": {"const": true},
+          "evidence_completeness": {"const": "NO_OP_BASELINE_COMPLETE"}
+        },
+        "required": ["candidate_type", "hard_gate_eligible", "ranking_eligible", "evidence_completeness"]
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "candidateId": {"type": "string", "pattern": "^candidate_[0-9a-f]{32}$"},
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "candidate_id", "candidate_type", "full_preview_pcm_sha256", "score", "score_status",
+        "hard_gate_eligible", "ranking_eligible", "evidence_completeness", "human_review_affects_score"
+      ],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "candidate_type": {"enum": ["GENERATED", "NO_OP"]},
+        "full_preview_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "score": {"type": "null"},
+        "score_status": {"const": "NOT_EVALUATED_UNCALIBRATED"},
+        "hard_gate_eligible": {"type": "boolean"},
+        "ranking_eligible": {"type": "boolean"},
+        "evidence_completeness": {"enum": ["EVIDENCE_INCOMPLETE", "NO_OP_BASELINE_COMPLETE"]},
+        "human_review_affects_score": {"const": false}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"candidate_type": {"const": "GENERATED"}}, "required": ["candidate_type"]},
+          "then": {
+            "properties": {
+              "hard_gate_eligible": {"const": false},
+              "ranking_eligible": {"const": false},
+              "evidence_completeness": {"const": "EVIDENCE_INCOMPLETE"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

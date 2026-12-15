@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2h1-self-donor-forensics.schema.json",
+  "title": "Phase 2-H.1 model-free A/B/NO_OP forensic comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "evaluator_id", "evaluator_version", "run_id", "created_at",
+    "source_phase2h_record_sha256", "current", "span_plan", "span_plan_sha256",
+    "analysis_profile", "comparison_status", "calibration_status", "interpretation",
+    "clean_target_status", "phoneme_status", "candidates", "ranking", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.phase2h1-self-donor-forensics/1.0"},
+    "evaluator_id": {"const": "vocal-repairer.forensics.self-donor-current-reference"},
+    "evaluator_version": {"const": "1.0.0"},
+    "run_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "source_phase2h_record_sha256": {"$ref": "#/$defs/sha256"},
+    "current": {"$ref": "#/$defs/current"},
+    "span_plan": {"$ref": "#/$defs/spanPlan"},
+    "span_plan_sha256": {"$ref": "#/$defs/sha256"},
+    "analysis_profile": {"$ref": "#/$defs/analysisProfile"},
+    "comparison_status": {"const": "MEASURED_UNCALIBRATED_DESCRIPTIVE_ONLY"},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "interpretation": {"const": "CHANGE_FROM_CURRENT_ONLY_NOT_CORRECTION_OR_QUALITY"},
+    "clean_target_status": {"const": "NOT_PROVIDED"},
+    "phoneme_status": {"const": "NOT_EVALUATED"},
+    "candidates": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "prefixItems": [
+        {"allOf": [{"$ref": "#/$defs/candidate"}, {"properties": {"strategy": {"const": "SELF_DONOR_MICRO_REPAIR_SUPPRESSION"}}}]},
+        {"allOf": [{"$ref": "#/$defs/candidate"}, {"properties": {"strategy": {"const": "SELF_DONOR_MICRO_REPAIR_BRIDGE"}}}]},
+        {"allOf": [{"$ref": "#/$defs/candidate"}, {"properties": {"strategy": {"const": "NO_OP"}}}]}
+      ],
+      "items": false
+    },
+    "ranking": {"$ref": "#/$defs/ranking"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "candidateId": {"type": "string", "pattern": "^candidate_[0-9a-f]{32}$"},
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": {"type": "integer", "minimum": 0},
+        "end_sample": {"type": "integer", "minimum": 1}
+      }
+    },
+    "current": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pcm_sha256", "sample_rate", "channel_count", "sample_count", "role"],
+      "properties": {
+        "pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "sample_rate": {"const": 48000},
+        "channel_count": {"const": 1},
+        "sample_count": {"const": 388509},
+        "role": {"const": "CURRENT_CORRUPTED"}
+      }
+    },
+    "spanPlan": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "semantic_span", "render_span", "blend_span", "contamination_span", "coarse_phone_span",
+        "onset_support", "core_span", "return_support", "stable_left_anchor", "stable_right_anchor", "sample_rate"
+      ],
+      "properties": {
+        "semantic_span": {"$ref": "#/$defs/span"},
+        "render_span": {"$ref": "#/$defs/span"},
+        "blend_span": {"$ref": "#/$defs/span"},
+        "contamination_span": {"$ref": "#/$defs/span"},
+        "coarse_phone_span": {"$ref": "#/$defs/span"},
+        "onset_support": {"$ref": "#/$defs/span"},
+        "core_span": {"$ref": "#/$defs/span"},
+        "return_support": {"$ref": "#/$defs/span"},
+        "stable_left_anchor": {"$ref": "#/$defs/span"},
+        "stable_right_anchor": {"$ref": "#/$defs/span"},
+        "sample_rate": {"const": 48000}
+      }
+    },
+    "analysisProfile": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "profile_id", "reference_role", "pcm_scale", "frame_length_samples", "hop_length_samples",
+        "fft_size", "window", "boundary_half_window_samples", "high_band_start_hz", "high_band_end_hz",
+        "high_band_semantics", "harmonicity_proxy_min_lag_samples", "harmonicity_proxy_max_lag_samples",
+        "log_magnitude_floor", "log_floor_semantics", "scope_policy", "calibration_status", "profile_sha256"
+      ],
+      "properties": {
+        "profile_id": {"const": "vocal-repairer.self-donor-forensics.pcm48k/1.0.0"},
+        "reference_role": {"const": "CURRENT_CORRUPTED"},
+        "pcm_scale": {"const": 32768.0},
+        "frame_length_samples": {"const": 960},
+        "hop_length_samples": {"const": 240},
+        "fft_size": {"const": 1024},
+        "window": {"const": "PERIODIC_HANN"},
+        "boundary_half_window_samples": {"const": 480},
+        "high_band_start_hz": {"const": 4000},
+        "high_band_end_hz": {"const": 24000},
+        "high_band_semantics": {"const": "MEASUREMENT_PARTITION_NOT_ACCEPTANCE_THRESHOLD"},
+        "harmonicity_proxy_min_lag_samples": {"const": 60},
+        "harmonicity_proxy_max_lag_samples": {"const": 600},
+        "log_magnitude_floor": {"type": "number", "exclusiveMinimum": 0},
+        "log_floor_semantics": {"const": "NUMERICAL_STABILIZATION_NOT_QUALITY_THRESHOLD"},
+        "scope_policy": {"const": "COMMON_PLAN_SPANS_FOR_COMPARISON_ACTUAL_EDIT_FOR_LOCALITY_ONLY"},
+        "calibration_status": {"const": "UNCALIBRATED"},
+        "profile_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "technical": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "status", "sample_rate", "channel_count", "sample_count", "duration_seconds",
+        "invalid_or_nonfinite_sample_count", "changed_sample_count", "new_clipping_count", "observed_actual_edit_span"
+      ],
+      "properties": {
+        "status": {"const": "PASS_EXACT_INVARIANTS"},
+        "sample_rate": {"const": 48000},
+        "channel_count": {"const": 1},
+        "sample_count": {"const": 388509},
+        "duration_seconds": {"const": 8.0939375},
+        "invalid_or_nonfinite_sample_count": {"const": 0},
+        "changed_sample_count": {"type": "integer", "minimum": 0},
+        "new_clipping_count": {"const": 0},
+        "observed_actual_edit_span": {"oneOf": [{"$ref": "#/$defs/span"}, {"type": "null"}]}
+      }
+    },
+    "locality": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "status", "outside_blend_sample_equal", "outside_blend_samples_compared",
+        "max_abs_error_outside_blend", "rms_error_outside_blend",
+        "outside_actual_edit_sample_equal", "outside_actual_edit_samples_compared",
+        "max_abs_error_outside_actual_edit", "rms_error_outside_actual_edit", "actual_edit_within_contamination"
+      ],
+      "properties": {
+        "status": {"const": "PASS_EXACT_PCM_EQUALITY"},
+        "outside_blend_sample_equal": {"const": true},
+        "outside_blend_samples_compared": {"type": "integer", "minimum": 1},
+        "max_abs_error_outside_blend": {"const": 0},
+        "rms_error_outside_blend": {"const": 0.0},
+        "outside_actual_edit_sample_equal": {"const": true},
+        "outside_actual_edit_samples_compared": {"type": "integer", "minimum": 1},
+        "max_abs_error_outside_actual_edit": {"const": 0},
+        "rms_error_outside_actual_edit": {"const": 0.0},
+        "actual_edit_within_contamination": {"const": true}
+      }
+    },
+    "f0": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "applicability_status", "binding_status", "evaluator_id", "evaluator_version", "evidence_sha256",
+        "measurement_scope", "shared_voiced_frame_fraction", "mean_absolute_error_cents",
+        "contour_similarity", "vuv_mismatch_rate", "calibration_status", "interpretation", "unavailable_reason"
+      ],
+      "properties": {
+        "applicability_status": {"type": "string", "minLength": 1},
+        "binding_status": {"type": "string", "minLength": 1},
+        "evaluator_id": {"type": ["string", "null"]},
+        "evaluator_version": {"type": ["string", "null"]},
+        "evidence_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "measurement_scope": {"const": "ACOUSTIC_CONTAMINATION_SPAN_ONLY"},
+        "shared_voiced_frame_fraction": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "mean_absolute_error_cents": {"type": ["number", "null"]},
+        "contour_similarity": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "vuv_mismatch_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "calibration_status": {"const": "UNCALIBRATED"},
+        "interpretation": {"const": "CURRENT_REFERENCE_PRESERVATION_ONLY_NO_PHONEME_OR_TARGET_CLAIM"},
+        "unavailable_reason": {"type": ["string", "null"]}
+      }
+    },
+    "metric": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "metric_id", "scope", "statistic", "status", "current_value", "candidate_value", "delta",
+        "unit", "measurement_count", "calibration_status", "interpretation", "unavailable_reason"
+      ],
+      "properties": {
+        "metric_id": {"type": "string", "minLength": 1},
+        "scope": {"type": "string", "minLength": 1},
+        "statistic": {"type": "string", "minLength": 1},
+        "status": {"enum": ["MEASURED", "NOT_APPLICABLE", "NOT_EVALUATED"]},
+        "current_value": {"type": ["number", "null"]},
+        "candidate_value": {"type": ["number", "null"]},
+        "delta": {"type": ["number", "null"]},
+        "unit": {"type": "string", "minLength": 1},
+        "measurement_count": {"type": "integer", "minimum": 0},
+        "calibration_status": {"const": "UNCALIBRATED"},
+        "interpretation": {"type": "string", "minLength": 1},
+        "unavailable_reason": {"type": ["string", "null"]}
+      }
+    },
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "candidate_id", "strategy", "generation_receipt_sha256", "preview_pcm_sha256",
+        "declared_actual_edit_span", "technical", "locality", "difference", "f0", "acoustic_metrics",
+        "quality_claim", "phoneme_claim", "evidence_sha256"
+      ],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "strategy": {"enum": ["SELF_DONOR_MICRO_REPAIR_SUPPRESSION", "SELF_DONOR_MICRO_REPAIR_BRIDGE", "NO_OP"]},
+        "generation_receipt_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "preview_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "declared_actual_edit_span": {"oneOf": [{"$ref": "#/$defs/span"}, {"type": "null"}]},
+        "technical": {"$ref": "#/$defs/technical"},
+        "locality": {"$ref": "#/$defs/locality"},
+        "difference": {"$ref": "#/$defs/difference"},
+        "f0": {"$ref": "#/$defs/f0"},
+        "acoustic_metrics": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/metric"}},
+        "quality_claim": {"const": "NONE_DESCRIPTIVE_UNCALIBRATED"},
+        "phoneme_claim": {"const": "NONE"},
+        "evidence_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "difference": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "scope", "difference_encoding", "difference_payload_sha256", "changed_sample_count",
+        "changed_sample_fraction_in_contamination", "affected_analysis_frame_count",
+        "analysis_frame_length_samples", "analysis_hop_length_samples", "peak_abs_difference_pcm",
+        "rms_difference_pcm_in_contamination", "difference_energy_pcm_squared",
+        "reference_energy_pcm_squared", "difference_to_reference_energy_db", "objective_change_detected",
+        "objective_improvement_status", "calibration_status"
+      ],
+      "properties": {
+        "scope": {"const": "FULL_TIMELINE_HASH_AND_ACOUSTIC_CONTAMINATION_AGGREGATES"},
+        "difference_encoding": {"const": "SIGNED_PCM_DELTA_S32LE_FULL_TIMELINE"},
+        "difference_payload_sha256": {"$ref": "#/$defs/sha256"},
+        "changed_sample_count": {"type": "integer", "minimum": 0},
+        "changed_sample_fraction_in_contamination": {"type": "number", "minimum": 0, "maximum": 1},
+        "affected_analysis_frame_count": {"type": "integer", "minimum": 0},
+        "analysis_frame_length_samples": {"const": 960},
+        "analysis_hop_length_samples": {"const": 240},
+        "peak_abs_difference_pcm": {"type": "integer", "minimum": 0},
+        "rms_difference_pcm_in_contamination": {"type": "number", "minimum": 0},
+        "difference_energy_pcm_squared": {"type": "integer", "minimum": 0},
+        "reference_energy_pcm_squared": {"type": "integer", "minimum": 0},
+        "difference_to_reference_energy_db": {"type": ["number", "null"]},
+        "objective_change_detected": {"type": "boolean"},
+        "objective_improvement_status": {"const": "UNCONFIRMED"},
+        "calibration_status": {"const": "UNCALIBRATED"}
+      }
+    },
+    "ranking": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "selected_candidate_id", "automatic_adoption", "fail_closed_pre_review"],
+      "properties": {
+        "status": {"const": "NOT_RANKED_UNCALIBRATED"},
+        "selected_candidate_id": {"type": "null"},
+        "automatic_adoption": {"const": false},
+        "fail_closed_pre_review": {"const": "NO_OP_REMAINS_AVAILABLE"}
+      }
+    }
+  }
+}

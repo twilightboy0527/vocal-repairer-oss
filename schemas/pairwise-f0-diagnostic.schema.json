@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/pairwise-f0-diagnostic.schema.json",
+  "title": "Redacted aggregate F0 diagnostic for Original Source vs Current Corrupted",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "diagnostic_id", "fixture_candidate_id", "pair_record_sha256",
+    "comparison_kind", "reference_role", "observed_role", "repair_candidate", "clean_target",
+    "ground_truth", "status", "calibration_status", "pass_claim", "production_eligible",
+    "source_identity", "observation_window", "private_detail_policy", "aggregation", "observations", "runtime",
+    "created_at", "evidence_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.pairwise-f0-diagnostic/1.0"},
+    "diagnostic_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "fixture_candidate_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "pair_record_sha256": {"$ref": "#/$defs/sha256"},
+    "comparison_kind": {"const": "ORIGINAL_SOURCE_VS_CURRENT_CORRUPTED_PRE_REPAIR_DIAGNOSTIC"},
+    "reference_role": {"const": "ORIGINAL_SOURCE"},
+    "observed_role": {"const": "CURRENT_CORRUPTED"},
+    "repair_candidate": {"const": false},
+    "clean_target": {"const": false},
+    "ground_truth": {"const": false},
+    "status": {"const": "MEASURED"},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "pass_claim": {"const": "NONE"},
+    "production_eligible": {"const": false},
+    "source_identity": {"$ref": "#/$defs/sourceIdentity"},
+    "observation_window": {"$ref": "#/$defs/observationWindow"},
+    "private_detail_policy": {"$ref": "#/$defs/privateDetailPolicy"},
+    "aggregation": {"$ref": "#/$defs/aggregation"},
+    "observations": {"$ref": "#/$defs/observations"},
+    "runtime": {"$ref": "#/$defs/runtime"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "evidence_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "nullableNonnegativeNumber": {"oneOf": [{"type": "null"}, {"type": "number", "minimum": 0}]},
+    "sourceIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "original_source_file_sha256", "current_corrupted_file_sha256",
+        "original_derived_pcm_receipt_sha256", "current_derived_pcm_receipt_sha256",
+        "alignment_observation_sha256"
+      ],
+      "properties": {
+        "original_source_file_sha256": {"$ref": "#/$defs/sha256"},
+        "current_corrupted_file_sha256": {"$ref": "#/$defs/sha256"},
+        "original_derived_pcm_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "current_derived_pcm_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "alignment_observation_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "observationWindow": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sample_rate", "reference_start_sample", "observed_start_sample", "overlap_sample_count"],
+      "properties": {
+        "sample_rate": {"enum": [44100, 48000]},
+        "reference_start_sample": {"type": "integer", "minimum": 0},
+        "observed_start_sample": {"type": "integer", "minimum": 0},
+        "overlap_sample_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "privateDetailPolicy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["detailed_vectors_persisted", "storage", "repository_contains_aggregate_and_payload_hashes_only"],
+      "properties": {
+        "detailed_vectors_persisted": {"const": false},
+        "storage": {"const": "PRIVATE_EPHEMERAL_NOT_PERSISTED"},
+        "repository_contains_aggregate_and_payload_hashes_only": {"const": true}
+      }
+    },
+    "aggregation": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "parameters_sha256", "frame_alignment", "shared_voiced_frames",
+        "shared_voiced_coverage", "mean_absolute_error_cents", "contour_similarity",
+        "vuv_mismatch_rate", "invalid_frame_count"
+      ],
+      "properties": {
+        "parameters_sha256": {"$ref": "#/$defs/sha256"},
+        "frame_alignment": {"const": "INDEX_ALIGNED_AFTER_COARSE_SAMPLE_DELAY_CROP"},
+        "shared_voiced_frames": {"const": "BOTH_VUV_VALUES_EQUAL_ONE"},
+        "shared_voiced_coverage": {"const": "SHARED_VOICED_COUNT_DIVIDED_BY_ALL_FRAME_COUNT"},
+        "mean_absolute_error_cents": {"const": "MEAN_ABS_1200_LOG2_OBSERVED_OVER_REFERENCE_ON_SHARED_VOICED_FRAMES"},
+        "contour_similarity": {"const": "PEARSON_LOG2_F0_ON_SHARED_VOICED_FRAMES"},
+        "vuv_mismatch_rate": {"const": "UNEQUAL_VUV_COUNT_DIVIDED_BY_ALL_FRAME_COUNT"},
+        "invalid_frame_count": {"const": "NONFINITE_OR_NONPOSITIVE_SHARED_VOICED_F0_COUNT"}
+      }
+    },
+    "observations": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "frame_count", "original_f0_payload_sha256", "current_f0_payload_sha256",
+        "original_vuv_payload_sha256", "current_vuv_payload_sha256",
+        "original_voiced_frame_count", "current_voiced_frame_count", "shared_voiced_frame_count",
+        "shared_voiced_coverage", "mean_absolute_error_cents", "contour_similarity",
+        "invalid_frame_count", "vuv_mismatch_rate"
+      ],
+      "properties": {
+        "frame_count": {"type": "integer", "minimum": 1},
+        "original_f0_payload_sha256": {"$ref": "#/$defs/sha256"},
+        "current_f0_payload_sha256": {"$ref": "#/$defs/sha256"},
+        "original_vuv_payload_sha256": {"$ref": "#/$defs/sha256"},
+        "current_vuv_payload_sha256": {"$ref": "#/$defs/sha256"},
+        "original_voiced_frame_count": {"type": "integer", "minimum": 0},
+        "current_voiced_frame_count": {"type": "integer", "minimum": 0},
+        "shared_voiced_frame_count": {"type": "integer", "minimum": 0},
+        "shared_voiced_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "mean_absolute_error_cents": {"$ref": "#/$defs/nullableNonnegativeNumber"},
+        "contour_similarity": {"oneOf": [{"type": "null"}, {"type": "number", "minimum": -1, "maximum": 1}]},
+        "invalid_frame_count": {"type": "integer", "minimum": 0},
+        "vuv_mismatch_rate": {"oneOf": [{"type": "null"}, {"type": "number", "minimum": 0, "maximum": 1}]}
+      }
+    },
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["extractor_id", "extractor_version", "runtime_sha256", "runtime_identity_semantics", "parameters_sha256", "parameters", "model_required"],
+      "properties": {
+        "extractor_id": {"type": "string", "minLength": 1},
+        "extractor_version": {"type": "string", "minLength": 1},
+        "runtime_sha256": {"$ref": "#/$defs/sha256"},
+        "runtime_identity_semantics": {"const": "DECLARATIVE_IDENTITY_HASH_NOT_CODE_DIGEST"},
+        "parameters_sha256": {"$ref": "#/$defs/sha256"},
+        "parameters": {
+          "type": "object", "additionalProperties": false,
+          "required": ["hop_milliseconds", "window_milliseconds", "voiced_rms_threshold", "minimum_f0_hz", "maximum_f0_hz", "algorithm", "final_window"],
+          "properties": {
+            "hop_milliseconds": {"const": 10},
+            "window_milliseconds": {"const": 40},
+            "voiced_rms_threshold": {"const": 0.005},
+            "minimum_f0_hz": {"const": 50.0},
+            "maximum_f0_hz": {"const": 1200.0},
+            "algorithm": {"const": "positive_zero_crossing_median_period"},
+            "final_window": {"const": "clip_to_render_span_no_padding"}
+          }
+        },
+        "model_required": {"const": false}
+      }
+    }
+  }
+}

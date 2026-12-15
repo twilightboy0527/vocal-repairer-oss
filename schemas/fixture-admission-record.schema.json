@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/fixture-admission-record.schema.json",
+  "title": "Append-only private fixture admission state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "record_id", "admission_id", "fixture_id", "fixture_version",
+    "status", "previous_record_sha256", "manifest_sha256", "fixture_receipt_sha256",
+    "fixture_identity_sha256", "canonical_pcm_identity_sha256",
+    "source_provenance_verification_sha256", "rights_verification_sha256",
+    "annotation_hashes", "annotation_finalization_hashes", "created_at", "reason_codes",
+    "evaluation_permitted", "model_inference_permitted", "checkpoint_loading_permitted",
+    "production_approved", "load_authority", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.fixture-admission-record/1.0"},
+    "record_id": {"type": "string", "minLength": 1},
+    "admission_id": {"type": "string", "minLength": 1},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "fixture_version": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "MISSING_AUDIO", "RECEIVED", "IDENTITY_VERIFIED", "RIGHTS_VERIFIED",
+        "ANNOTATION_PENDING", "QUALIFIED_FOR_EVALUATION", "BLOCKED"
+      ]
+    },
+    "previous_record_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "manifest_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "fixture_receipt_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "fixture_identity_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "canonical_pcm_identity_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "source_provenance_verification_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "rights_verification_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "annotation_hashes": {"$ref": "#/$defs/hashArray"},
+    "annotation_finalization_hashes": {"$ref": "#/$defs/hashArray"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "reason_codes": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "evaluation_permitted": {"type": "boolean"},
+    "model_inference_permitted": {"const": false},
+    "checkpoint_loading_permitted": {"const": false},
+    "production_approved": {"const": false},
+    "load_authority": {"const": "DENIED"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "MISSING_AUDIO"}}, "required": ["status"]},
+      "then": {"$ref": "#/$defs/missingState"}
+    },
+    {
+      "if": {"properties": {"status": {"const": "RECEIVED"}}, "required": ["status"]},
+      "then": {"$ref": "#/$defs/receivedState"}
+    },
+    {
+      "if": {"properties": {"status": {"const": "IDENTITY_VERIFIED"}}, "required": ["status"]},
+      "then": {"$ref": "#/$defs/identityState"}
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["RIGHTS_VERIFIED", "ANNOTATION_PENDING"]}}, "required": ["status"]},
+      "then": {"$ref": "#/$defs/rightsState"}
+    },
+    {
+      "if": {"properties": {"status": {"const": "QUALIFIED_FOR_EVALUATION"}}, "required": ["status"]},
+      "then": {"$ref": "#/$defs/qualifiedState"}
+    },
+    {
+      "if": {"properties": {"status": {"const": "BLOCKED"}}, "required": ["status"]},
+      "then": {
+        "allOf": [
+          {"$ref": "#/$defs/emptyAnnotations"},
+          {"properties": {"evaluation_permitted": {"const": false}}}
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "nullableSha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "hashArray": {
+      "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/sha256"}
+    },
+    "emptyAnnotations": {
+      "properties": {
+        "annotation_hashes": {"maxItems": 0},
+        "annotation_finalization_hashes": {"maxItems": 0}
+      }
+    },
+    "closedIdentity": {
+      "properties": {
+        "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "fixture_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "fixture_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "canonical_pcm_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "source_provenance_verification_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "missingState": {
+      "allOf": [
+        {"$ref": "#/$defs/emptyAnnotations"},
+        {"properties": {
+          "manifest_sha256": {"type": "null"}, "fixture_receipt_sha256": {"type": "null"},
+          "fixture_identity_sha256": {"type": "null"}, "canonical_pcm_identity_sha256": {"type": "null"},
+          "source_provenance_verification_sha256": {"type": "null"},
+          "rights_verification_sha256": {"type": "null"}, "evaluation_permitted": {"const": false}
+        }}
+      ]
+    },
+    "receivedState": {
+      "allOf": [
+        {"$ref": "#/$defs/emptyAnnotations"},
+        {"properties": {
+          "manifest_sha256": {"$ref": "#/$defs/sha256"}, "fixture_receipt_sha256": {"type": "null"},
+          "fixture_identity_sha256": {"type": "null"}, "canonical_pcm_identity_sha256": {"type": "null"},
+          "source_provenance_verification_sha256": {"type": "null"},
+          "rights_verification_sha256": {"type": "null"}, "evaluation_permitted": {"const": false}
+        }}
+      ]
+    },
+    "identityState": {
+      "allOf": [
+        {"$ref": "#/$defs/closedIdentity"}, {"$ref": "#/$defs/emptyAnnotations"},
+        {"properties": {"rights_verification_sha256": {"type": "null"}, "evaluation_permitted": {"const": false}}}
+      ]
+    },
+    "rightsState": {
+      "allOf": [
+        {"$ref": "#/$defs/closedIdentity"}, {"$ref": "#/$defs/emptyAnnotations"},
+        {"properties": {"rights_verification_sha256": {"$ref": "#/$defs/sha256"}, "evaluation_permitted": {"const": false}}}
+      ]
+    },
+    "qualifiedState": {
+      "allOf": [
+        {"$ref": "#/$defs/closedIdentity"},
+        {"properties": {
+          "rights_verification_sha256": {"$ref": "#/$defs/sha256"},
+          "annotation_hashes": {"minItems": 1},
+          "annotation_finalization_hashes": {"minItems": 1},
+          "evaluation_permitted": {"const": true}
+        }}
+      ]
+    }
+  }
+}

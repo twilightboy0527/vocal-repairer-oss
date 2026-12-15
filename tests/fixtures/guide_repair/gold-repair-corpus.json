@@ -1,0 +1,237 @@
+{
+  "schema_version": "vocal-repairer.gold-repair-corpus/1.0",
+  "corpus_id": "phase2a_guide_repair_gold_v1",
+  "language": "ja",
+  "representative_repair": {
+    "correct": "いーいー",
+    "corrupted": "いーじー",
+    "current": "いーじー",
+    "target": "いーいー",
+    "operation": "いーじー → いーいー"
+  },
+  "decision_policy": {
+    "winner_rule": "multi_metric_plus_human_ab",
+    "sdr_role": "diagnostic_only_not_a_winner_rule",
+    "human_ab_required": true
+  },
+  "metrics": [
+    { "metric_id": "f0_deviation", "evaluation_kind": "objective", "direction": "lower_is_better", "required": true },
+    { "metric_id": "vuv_error", "evaluation_kind": "objective", "direction": "lower_is_better", "required": true },
+    { "metric_id": "phoneme_alignment", "evaluation_kind": "hybrid", "direction": "higher_is_better", "required": true },
+    { "metric_id": "speaker_identity", "evaluation_kind": "hybrid", "direction": "higher_is_better", "required": true },
+    { "metric_id": "bgv_leakage_after_vc", "evaluation_kind": "hybrid", "direction": "lower_is_better", "required": true },
+    { "metric_id": "transient_preservation", "evaluation_kind": "hybrid", "direction": "higher_is_better", "required": true },
+    { "metric_id": "robotic_artifacts", "evaluation_kind": "perceptual", "direction": "lower_is_better", "required": true },
+    { "metric_id": "timing_shift", "evaluation_kind": "objective", "direction": "lower_is_better", "required": true },
+    { "metric_id": "human_ab", "evaluation_kind": "perceptual", "direction": "human_preference", "required": true }
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "gold_01_clean_lead",
+      "category": "clean_lead",
+      "display_name": "Clean lead / Stage 2 bypass control",
+      "lead_content": "いーいー",
+      "current_content": "いーじー",
+      "target_content": "いーいー",
+      "backing_severity": "none",
+      "singer_relationship": "none",
+      "stage2_default_route": "bypass",
+      "forced_comparison_required": true,
+      "experimental": false,
+      "control_pair": { "control_pair_id": "easy_clean_v1", "positive_guide": "いーいー", "negative_guide": "いーじー" },
+      "audio_assets": {
+        "corrected_guide": { "status": "synthetic_pending", "artifact_sha256": null, "rights_status": "not_applicable_synthetic" },
+        "corrupted_current": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" },
+        "target_timbre_reference": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" }
+      },
+      "closure": {
+        "closure_status": "planned_placeholder",
+        "canonical_sample_rate": 48000,
+        "spans": {
+          "semantic_span": { "start_sample": 12000, "end_sample": 15000 },
+          "render_span": { "start_sample": 1000, "end_sample": 26000 },
+          "blend_span": { "start_sample": 11500, "end_sample": 15500 }
+        },
+        "time_map": { "status": "planned_unresolved", "interpolation": null, "knots": null },
+        "artifacts": {
+          "mixture": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_backing": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "stage1_output": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "estimated_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "repaired_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "f0": { "media_kind": "f0_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "vuv": { "media_kind": "vuv_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "rms": { "media_kind": "rms_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null }
+        }
+      },
+      "evaluation_metric_ids": ["f0_deviation", "vuv_error", "phoneme_alignment", "speaker_identity", "bgv_leakage_after_vc", "transient_preservation", "robotic_artifacts", "timing_shift", "human_ab"]
+    },
+    {
+      "fixture_id": "gold_02_mild_backing",
+      "category": "lead_mild_backing",
+      "display_name": "Lead with mild backing",
+      "lead_content": "いーいー",
+      "current_content": "いーじー",
+      "target_content": "いーいー",
+      "backing_severity": "mild",
+      "singer_relationship": "different_singer",
+      "stage2_default_route": "bypass",
+      "forced_comparison_required": true,
+      "experimental": false,
+      "control_pair": { "control_pair_id": "easy_mild_v1", "positive_guide": "いーいー", "negative_guide": "いーじー" },
+      "audio_assets": {
+        "corrected_guide": { "status": "synthetic_pending", "artifact_sha256": null, "rights_status": "not_applicable_synthetic" },
+        "corrupted_current": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" },
+        "target_timbre_reference": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" }
+      },
+      "closure": {
+        "closure_status": "planned_placeholder",
+        "canonical_sample_rate": 48000,
+        "spans": {
+          "semantic_span": { "start_sample": 12000, "end_sample": 15000 },
+          "render_span": { "start_sample": 1000, "end_sample": 26000 },
+          "blend_span": { "start_sample": 11500, "end_sample": 15500 }
+        },
+        "time_map": { "status": "planned_unresolved", "interpolation": null, "knots": null },
+        "artifacts": {
+          "mixture": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_backing": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "stage1_output": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "estimated_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "repaired_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "f0": { "media_kind": "f0_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "vuv": { "media_kind": "vuv_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "rms": { "media_kind": "rms_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null }
+        }
+      },
+      "evaluation_metric_ids": ["f0_deviation", "vuv_error", "phoneme_alignment", "speaker_identity", "bgv_leakage_after_vc", "transient_preservation", "robotic_artifacts", "timing_shift", "human_ab"]
+    },
+    {
+      "fixture_id": "gold_03_heavy_backing",
+      "category": "lead_heavy_backing",
+      "display_name": "Lead with heavy backing / conditional Stage 2",
+      "lead_content": "いーいー",
+      "current_content": "いーじー",
+      "target_content": "いーいー",
+      "backing_severity": "heavy",
+      "singer_relationship": "different_singer",
+      "stage2_default_route": "lead_extraction",
+      "forced_comparison_required": true,
+      "experimental": false,
+      "control_pair": { "control_pair_id": "easy_heavy_v1", "positive_guide": "いーいー", "negative_guide": "いーじー" },
+      "audio_assets": {
+        "corrected_guide": { "status": "synthetic_pending", "artifact_sha256": null, "rights_status": "not_applicable_synthetic" },
+        "corrupted_current": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" },
+        "target_timbre_reference": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" }
+      },
+      "closure": {
+        "closure_status": "planned_placeholder",
+        "canonical_sample_rate": 48000,
+        "spans": {
+          "semantic_span": { "start_sample": 12000, "end_sample": 15000 },
+          "render_span": { "start_sample": 1000, "end_sample": 26000 },
+          "blend_span": { "start_sample": 11500, "end_sample": 15500 }
+        },
+        "time_map": { "status": "planned_unresolved", "interpolation": null, "knots": null },
+        "artifacts": {
+          "mixture": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_backing": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "stage1_output": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "estimated_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "repaired_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "f0": { "media_kind": "f0_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "vuv": { "media_kind": "vuv_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "rms": { "media_kind": "rms_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null }
+        }
+      },
+      "evaluation_metric_ids": ["f0_deviation", "vuv_error", "phoneme_alignment", "speaker_identity", "bgv_leakage_after_vc", "transient_preservation", "robotic_artifacts", "timing_shift", "human_ab"]
+    },
+    {
+      "fixture_id": "gold_04_same_singer_backing",
+      "category": "lead_same_singer_backing",
+      "display_name": "Lead plus same-singer backing / experimental ambiguity",
+      "lead_content": "いーいー",
+      "current_content": "いーじー",
+      "target_content": "いーいー",
+      "backing_severity": "heavy",
+      "singer_relationship": "same_singer",
+      "stage2_default_route": "lead_extraction",
+      "forced_comparison_required": true,
+      "experimental": true,
+      "control_pair": { "control_pair_id": "easy_same_singer_v1", "positive_guide": "いーいー", "negative_guide": "いーじー" },
+      "audio_assets": {
+        "corrected_guide": { "status": "synthetic_pending", "artifact_sha256": null, "rights_status": "not_applicable_synthetic" },
+        "corrupted_current": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" },
+        "target_timbre_reference": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" }
+      },
+      "closure": {
+        "closure_status": "planned_placeholder",
+        "canonical_sample_rate": 48000,
+        "spans": {
+          "semantic_span": { "start_sample": 12000, "end_sample": 15000 },
+          "render_span": { "start_sample": 1000, "end_sample": 26000 },
+          "blend_span": { "start_sample": 11500, "end_sample": 15500 }
+        },
+        "time_map": { "status": "planned_unresolved", "interpolation": null, "knots": null },
+        "artifacts": {
+          "mixture": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_backing": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "stage1_output": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "estimated_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "repaired_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "f0": { "media_kind": "f0_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "vuv": { "media_kind": "vuv_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "rms": { "media_kind": "rms_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null }
+        }
+      },
+      "evaluation_metric_ids": ["f0_deviation", "vuv_error", "phoneme_alignment", "speaker_identity", "bgv_leakage_after_vc", "transient_preservation", "robotic_artifacts", "timing_shift", "human_ab"]
+    },
+    {
+      "fixture_id": "gold_05_different_singer_backing",
+      "category": "lead_different_singer_backing",
+      "display_name": "Lead plus different-singer backing",
+      "lead_content": "いーいー",
+      "current_content": "いーじー",
+      "target_content": "いーいー",
+      "backing_severity": "heavy",
+      "singer_relationship": "different_singer",
+      "stage2_default_route": "lead_extraction",
+      "forced_comparison_required": true,
+      "experimental": false,
+      "control_pair": { "control_pair_id": "easy_different_singer_v1", "positive_guide": "いーいー", "negative_guide": "いーじー" },
+      "audio_assets": {
+        "corrected_guide": { "status": "synthetic_pending", "artifact_sha256": null, "rights_status": "not_applicable_synthetic" },
+        "corrupted_current": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" },
+        "target_timbre_reference": { "status": "user_authorized_pending_hash", "artifact_sha256": null, "rights_status": "pending_user_confirmation" }
+      },
+      "closure": {
+        "closure_status": "planned_placeholder",
+        "canonical_sample_rate": 48000,
+        "spans": {
+          "semantic_span": { "start_sample": 12000, "end_sample": 15000 },
+          "render_span": { "start_sample": 1000, "end_sample": 26000 },
+          "blend_span": { "start_sample": 11500, "end_sample": 15500 }
+        },
+        "time_map": { "status": "planned_unresolved", "interpolation": null, "knots": null },
+        "artifacts": {
+          "mixture": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "ground_truth_backing": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "stage1_output": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "estimated_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "repaired_lead": { "media_kind": "audio", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "f0": { "media_kind": "f0_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "vuv": { "media_kind": "vuv_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null },
+          "rms": { "media_kind": "rms_control", "status": "planned_not_materialized", "artifact_id": null, "artifact_sha256": null, "hash_status": "unavailable", "rights_status": "pending_user_confirmation", "provenance_status": "planned_unresolved", "sample_rate": null, "channels": null, "sample_count": null }
+        }
+      },
+      "evaluation_metric_ids": ["f0_deviation", "vuv_error", "phoneme_alignment", "speaker_identity", "bgv_leakage_after_vc", "transient_preservation", "robotic_artifacts", "timing_shift", "human_ab"]
+    }
+  ],
+  "checkpoint_loading_permitted": false,
+  "production_approved": false
+}

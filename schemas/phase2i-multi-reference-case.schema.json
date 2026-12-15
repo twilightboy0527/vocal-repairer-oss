@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2i-multi-reference-case.schema.json",
+  "title": "Phase 2-I sanitized multi-reference second real case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "run_id", "asset_scope", "authorized_assets",
+    "derived_assets", "analysis_record_sha256", "human_problem_span",
+    "span_plan", "alignments", "analysis_summary", "candidates",
+    "human_audition", "result", "security", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.multi-reference-case/1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "asset_scope": {"const": "EXACTLY_FOUR_USER_AUTHORIZED_FILES_NO_FOLDER_SCAN"},
+    "authorized_assets": {
+      "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/authorizedAsset"},
+      "allOf": [
+        {"contains": {"properties": {"role": {"const": "ORIGINAL_REFERENCE"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "ORIGINAL_CONVERTED"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "GUIDE_REFERENCE"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "TARGET_CONVERTED"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "derived_assets": {
+      "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/derivedAsset"},
+      "allOf": [
+        {"contains": {"properties": {"role": {"const": "ORIGINAL_REFERENCE"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "ORIGINAL_CONVERTED"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "GUIDE_REFERENCE"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "TARGET_CONVERTED"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "analysis_record_sha256": {"$ref": "#/$defs/sha256"},
+    "human_problem_span": {"$ref": "#/$defs/humanHint"},
+    "span_plan": {"$ref": "#/$defs/spanPlan"},
+    "alignments": {
+      "type": "array", "minItems": 5, "items": {"$ref": "#/$defs/alignment"}
+    },
+    "analysis_summary": {"type": "object", "minProperties": 1},
+    "candidates": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {
+        "anyOf": [
+          {"$ref": "#/$defs/generatedCandidate"},
+          {"$ref": "#/$defs/noOpCandidate"}
+        ]
+      },
+      "allOf": [
+        {"contains": {"properties": {"strategy": {"const": "LOCAL_TIMING_VOWEL_ALLOCATION_REPAIR"}}, "required": ["strategy"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"strategy": {"const": "REFERENCE_GUIDED_TARGET_GRAIN_REMAP"}}, "required": ["strategy"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"candidate_type": {"const": "NO_OP"}}, "required": ["candidate_type"]}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "human_audition": {"$ref": "phase2i-blind-audition.schema.json"},
+    "result": {"$ref": "#/$defs/result"},
+    "security": {"$ref": "#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "candidateId": {"type": "string", "pattern": "^candidate_[0-9a-f]{32}$"},
+    "role": {"enum": ["ORIGINAL_REFERENCE", "ORIGINAL_CONVERTED", "GUIDE_REFERENCE", "TARGET_CONVERTED"]},
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": {"type": "integer", "minimum": 0},
+        "end_sample": {"type": "integer", "minimum": 1}
+      }
+    },
+    "authorizedAsset": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "role", "file_sha256", "filename", "byte_size", "format",
+        "sample_rate", "channels", "sample_count", "duration_seconds",
+        "authorization_scope", "use_semantics"
+      ],
+      "properties": {
+        "role": {"$ref": "#/$defs/role"},
+        "file_sha256": {"$ref": "#/$defs/sha256"},
+        "filename": {"type": "string", "minLength": 1, "pattern": "^[^/\\\\]+$"},
+        "byte_size": {"type": "integer", "minimum": 1},
+        "format": {"const": "FLAC"},
+        "sample_rate": {"enum": [44100, 48000]},
+        "channels": {"enum": [1, 2]},
+        "sample_count": {"type": "integer", "minimum": 1},
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "authorization_scope": {"const": "EXPLICIT_USER_PROVIDED_FILE_ONLY"},
+        "use_semantics": {
+          "enum": [
+            "REFERENCE_ONLY_LINGUISTIC_MUSICAL_TIMING_NO_PATCH",
+            "REFERENCE_ONLY_RVC_FAILURE_COMPARISON_NO_PATCH",
+            "REFERENCE_ONLY_SAME_PERFORMANCE_TIMING_NO_GROUND_TRUTH_NO_PATCH",
+            "SOLE_REPAIR_TARGET"
+          ]
+        }
+      }
+    },
+    "derivedAsset": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "role", "source_file_sha256", "pcm_sha256", "sample_rate",
+        "channels", "sample_count", "transform", "persisted_in_repository"
+      ],
+      "properties": {
+        "role": {"$ref": "#/$defs/role"},
+        "source_file_sha256": {"$ref": "#/$defs/sha256"},
+        "pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "sample_rate": {"const": 44100},
+        "channels": {"const": 1},
+        "sample_count": {"type": "integer", "minimum": 1},
+        "transform": {"type": "string", "minLength": 1},
+        "persisted_in_repository": {"const": false}
+      }
+    },
+    "humanHint": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "start_seconds", "end_seconds", "sample_rate", "span", "status",
+        "exact_acoustic_boundary", "phoneme_ground_truth", "blend_boundary_authority"
+      ],
+      "properties": {
+        "start_seconds": {"const": "5.135"},
+        "end_seconds": {"const": "5.454"},
+        "sample_rate": {"const": 44100},
+        "span": {
+          "allOf": [
+            {"$ref": "#/$defs/span"},
+            {"properties": {"start_sample": {"const": 226454}, "end_sample": {"const": 240521}}}
+          ]
+        },
+        "status": {"const": "HUMAN_SEMANTIC_HINT"},
+        "exact_acoustic_boundary": {"const": false},
+        "phoneme_ground_truth": {"const": false},
+        "blend_boundary_authority": {"const": false}
+      }
+    },
+    "spanPlan": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "semantic_span", "render_span", "blend_span", "timing_deviation_span",
+        "acoustic_contamination_span", "stable_left_anchor", "stable_right_anchor",
+        "coarse_phone_span", "coarse_phone_status", "sample_rate"
+      ],
+      "properties": {
+        "semantic_span": {"$ref": "#/$defs/span"},
+        "render_span": {"$ref": "#/$defs/span"},
+        "blend_span": {"$ref": "#/$defs/span"},
+        "timing_deviation_span": {"$ref": "#/$defs/span"},
+        "acoustic_contamination_span": {"$ref": "#/$defs/span"},
+        "stable_left_anchor": {"$ref": "#/$defs/span"},
+        "stable_right_anchor": {"$ref": "#/$defs/span"},
+        "coarse_phone_span": {"type": "null"},
+        "coarse_phone_status": {"const": "NOT_EVALUATED"},
+        "sample_rate": {"const": 44100}
+      }
+    },
+    "alignment": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "reference_role", "observed_role", "method_id", "method_version",
+        "parameters_sha256", "reference_pcm_sha256", "observed_pcm_sha256",
+        "status", "correlation", "lag_samples", "lag_seconds",
+        "zero_lag_correlation", "reference_span", "observed_span",
+        "local_warp_median_samples", "ground_truth", "calibration_status",
+        "repair_boundary_authority"
+      ],
+      "properties": {
+        "reference_role": {"enum": ["ORIGINAL_REFERENCE", "GUIDE_REFERENCE"]},
+        "observed_role": {"enum": ["ORIGINAL_CONVERTED", "TARGET_CONVERTED"]},
+        "method_id": {"type": "string", "minLength": 1},
+        "method_version": {"type": "string", "minLength": 1},
+        "parameters_sha256": {"$ref": "#/$defs/sha256"},
+        "reference_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "observed_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "status": {"enum": ["COARSE_ALGORITHMIC_ESTIMATE", "LOCAL_DTW_ESTIMATE_UNCALIBRATED"]},
+        "correlation": {"type": "number", "minimum": -1, "maximum": 1},
+        "lag_samples": {"type": "integer"},
+        "lag_seconds": {"type": "number"},
+        "zero_lag_correlation": {"type": ["number", "null"]},
+        "reference_span": {"anyOf": [{"$ref": "#/$defs/span"}, {"type": "null"}]},
+        "observed_span": {"anyOf": [{"$ref": "#/$defs/span"}, {"type": "null"}]},
+        "local_warp_median_samples": {"type": ["integer", "null"]},
+        "ground_truth": {"const": false},
+        "calibration_status": {"const": "UNCALIBRATED"},
+        "repair_boundary_authority": {"const": "NONE"}
+      }
+    },
+    "roleFileHash": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "file_sha256"],
+      "properties": {"role": {"$ref": "#/$defs/role"}, "file_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "rolePcmHash": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "pcm_sha256"],
+      "properties": {"role": {"$ref": "#/$defs/role"}, "pcm_sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "timeKnot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["output_sample", "source_sample"],
+      "properties": {
+        "output_sample": {"type": "integer", "minimum": 0},
+        "source_sample": {"type": "integer", "minimum": 0}
+      }
+    },
+    "generatedCandidate": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "schema_version", "candidate_id", "execution_id", "repair_id",
+        "repair_revision_sha256", "strategy", "base_current_cover_artifact_id",
+        "base_current_cover_artifact_sha256", "base_current_cover_pcm_sha256",
+        "authorized_asset_hashes", "derived_asset_pcm_hashes",
+        "analysis_record_sha256", "spans", "actual_edit_span", "time_mapping",
+        "candidate_render_wav_sha256", "candidate_render_pcm_sha256",
+        "full_preview_pcm_sha256", "algorithm_id", "algorithm_version",
+        "parameter_sha256", "generation_receipt_sha256", "reference_role",
+        "target_waveform_only", "direct_reference_pcm_used", "clean_target_audio",
+        "phoneme_correctness", "singer_identity", "repair_success",
+        "automatic_adoption_permitted", "checkpoint_loading_permitted",
+        "production_approved", "load_authority", "network_isolation",
+        "phase_2a10_blocker", "created_at", "publication_sha256"
+      ],
+      "properties": {
+        "schema_version": {"const": "vocal-repairer.multi-reference-publication/1.0"},
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "execution_id": {"type": "string", "minLength": 1},
+        "repair_id": {"type": "string", "minLength": 1},
+        "repair_revision_sha256": {"$ref": "#/$defs/sha256"},
+        "strategy": {"enum": ["LOCAL_TIMING_VOWEL_ALLOCATION_REPAIR", "REFERENCE_GUIDED_TARGET_GRAIN_REMAP"]},
+        "base_current_cover_artifact_id": {"type": "string", "minLength": 1},
+        "base_current_cover_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "base_current_cover_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "authorized_asset_hashes": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/roleFileHash"}},
+        "derived_asset_pcm_hashes": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/rolePcmHash"}},
+        "analysis_record_sha256": {"$ref": "#/$defs/sha256"},
+        "spans": {"$ref": "#/$defs/spanPlan"},
+        "actual_edit_span": {"$ref": "#/$defs/span"},
+        "time_mapping": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/timeKnot"}},
+        "candidate_render_wav_sha256": {"$ref": "#/$defs/sha256"},
+        "candidate_render_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "full_preview_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "algorithm_id": {"type": "string", "minLength": 1},
+        "algorithm_version": {"const": "vocal-repairer.target-granular-remap/1.0.0"},
+        "parameter_sha256": {"$ref": "#/$defs/sha256"},
+        "generation_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "reference_role": {"enum": ["ORIGINAL_REFERENCE", "GUIDE_REFERENCE"]},
+        "target_waveform_only": {"const": true},
+        "direct_reference_pcm_used": {"const": false},
+        "clean_target_audio": {"const": "NOT_PROVIDED"},
+        "phoneme_correctness": {"const": "NOT_EVALUATED"},
+        "singer_identity": {"const": "BLOCKED_NO_QUALIFIED_EVALUATOR"},
+        "repair_success": {"const": "UNCONFIRMED_PENDING_HUMAN_REVIEW"},
+        "automatic_adoption_permitted": {"const": false},
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"},
+        "network_isolation": {"const": "PARTIAL_BLOCKED"},
+        "phase_2a10_blocker": {"const": "PHASE_2A10_BLOCKER_NETWORK_ISOLATION"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "publication_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "noOpCandidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "candidate_type", "pcm_identity", "repair_claim", "automatic_adoption_permitted"],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "candidate_type": {"const": "NO_OP"},
+        "pcm_identity": {"const": "EXACT_TARGET_CONVERTED"},
+        "repair_claim": {"const": "NONE"},
+        "automatic_adoption_permitted": {"const": false}
+      }
+    },
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "technical_candidate_generation", "locality", "phoneme_correctness", "singer_identity", "repair_success"],
+      "properties": {
+        "status": {"const": "PARTIAL"},
+        "technical_candidate_generation": {"const": "SUCCESS"},
+        "locality": {"const": "CONFIRMED_SAMPLE_EXACT_OUTSIDE_BLEND"},
+        "phoneme_correctness": {"const": "NOT_EVALUATED"},
+        "singer_identity": {"const": "BLOCKED_NO_QUALIFIED_EVALUATOR"},
+        "repair_success": {"const": "UNCONFIRMED_PENDING_HUMAN_REVIEW"}
+      }
+    },
+    "security": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "checkpoint_load", "deserialize", "rvc_inference", "seed_vc_inference",
+        "singer_inference", "cuda_model_init", "model_download",
+        "dependency_install", "applio_modified", "firewall_modified",
+        "appcontainer_modified", "private_audio_committed",
+        "checkpoint_loading_permitted", "production_approved", "load_authority",
+        "network_isolation", "phase_2a10_blocker"
+      ],
+      "properties": {
+        "checkpoint_load": {"const": false},
+        "deserialize": {"const": false},
+        "rvc_inference": {"const": false},
+        "seed_vc_inference": {"const": false},
+        "singer_inference": {"const": false},
+        "cuda_model_init": {"const": false},
+        "model_download": {"const": false},
+        "dependency_install": {"const": false},
+        "applio_modified": {"const": false},
+        "firewall_modified": {"const": false},
+        "appcontainer_modified": {"const": false},
+        "private_audio_committed": {"const": false},
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"},
+        "network_isolation": {"const": "PARTIAL_BLOCKED"},
+        "phase_2a10_blocker": {"const": "PHASE_2A10_BLOCKER_NETWORK_ISOLATION"}
+      }
+    }
+  }
+}

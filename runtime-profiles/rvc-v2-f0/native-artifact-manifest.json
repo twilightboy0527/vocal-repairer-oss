@@ -1,0 +1,3769 @@
+{
+  "schema_version": "vocal-repairer.native-artifact-manifest/1.0",
+  "platform": "Windows-11-10.0.26220-SP0",
+  "artifact_count": 537,
+  "cuda_artifact_count": 26,
+  "bundled_native_inventory_complete": true,
+  "os_runtime_components_external": true,
+  "artifacts": [
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/_cffi_backend.cp312-win_amd64.pyd",
+      "size": 181248,
+      "sha256": "9AF5E4F68A41F26B726F2E9424F9D58A4F5666189F6A48BE95F406B257102AEC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/_sounddevice_data/portaudio-binaries/libportaudio32bit-asio.dll",
+      "size": 280576,
+      "sha256": "B96D817DEBE1747D8CA3A5E5B57D1021BF0207EBBD907242331357B97C65E6D7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/_sounddevice_data/portaudio-binaries/libportaudio32bit.dll",
+      "size": 260608,
+      "sha256": "3D27383A00397DAE64B266189791AC20F84A19820778724E05705C2F6012DFD9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/_sounddevice_data/portaudio-binaries/libportaudio64bit-asio.dll",
+      "size": 343040,
+      "sha256": "E38618A0CB83A0287BEE3B8BD68A710AE0D34178217EF4FA21ED56F765111943",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/_sounddevice_data/portaudio-binaries/libportaudio64bit.dll",
+      "size": 307712,
+      "sha256": "EC080194F01E4095C7FB43DBD7ED05AF922C5B34295056A9FF56782741D65481",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/_sounddevice_data/portaudio-binaries/libportaudioarm64-asio.dll",
+      "size": 316416,
+      "sha256": "57B7826FD3883DAABBB8951814655A4EC253ACB822C0FF6CE4002DA9463064F5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/_sounddevice_data/portaudio-binaries/libportaudioarm64.dll",
+      "size": 293888,
+      "sha256": "E39E95E95C0CB262C70CA4E676E440CF34BE5643FE5A31CDFE23E8AB6F1422CB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/_soundfile_data/libsndfile_x64.dll",
+      "size": 2364416,
+      "sha256": "22518C16F9D13EDA5AE5ADF999C4740D7D16CC2D6B178B36DD4AC2F759A38559",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/aiohttp/_http_parser.cp312-win_amd64.pyd",
+      "size": 260608,
+      "sha256": "2851A840224D139CC3C73534597B1C29B1EE6094661E27DEF04B3CD66D4199C8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/aiohttp/_http_writer.cp312-win_amd64.pyd",
+      "size": 44544,
+      "sha256": "4831AAF297DE92C195335564E4B13D3DF50E3E88F25B22532C5B576ECB3A3A1E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/aiohttp/_websocket/mask.cp312-win_amd64.pyd",
+      "size": 34816,
+      "sha256": "F3FAD377929BFCB8AFD9C4CEB31A81DA2A8562E4D16BF97820C4983ADFC984D4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/aiohttp/_websocket/reader_c.cp312-win_amd64.pyd",
+      "size": 138752,
+      "sha256": "F6635DDD3D2B1D1606DF0744A71433A84930D619B82FF10630761913F972A540",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/avcodec-61-1306a7df8fab62262dd7797a8fb9f1cc.dll",
+      "size": 15509504,
+      "sha256": "86B100542EE64B8809704C0229CC2680C785102DFE1ACCE48FDDB6216EBD4DD3",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/avdevice-61-e0c82e5e3858696da14be9b630536084.dll",
+      "size": 152576,
+      "sha256": "18B38B33CFCA2C355BC4CCDFC9F6F32A26F8171D9D066BB0918B2ED809675608",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/avfilter-10-5bb04f06744e3b5f87175efe782a982e.dll",
+      "size": 4411392,
+      "sha256": "E4FEE3ED637EDF3F6CCBBEE6D3E7F59FF69BA05DE42BD91F6FFDBC131C6A2B5E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/avformat-61-acf30bd58e2953bb891c8d1e8a95ef10.dll",
+      "size": 2638848,
+      "sha256": "4F119F37D8D7EC410CB238BC26E05BA1B292A46B7C305CC42412238ED7EE2BE7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/avutil-59-7a7ccc29eb93e5eb7c701b6318a81c68.dll",
+      "size": 1089536,
+      "sha256": "DC671467A8BF479B5A55456FAC81FA2FF482C21DA82E069FF14B8FF989CA5744",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libaom-3eb6ee5517cb25c16760e09ff393fc8b.dll",
+      "size": 9858048,
+      "sha256": "FE0A933086B338EC16D58D340E48F2246179E099779D5094B8BFBE1A7D4F34E6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libcrypto-1_1-x64-13071dc72a97cf3c84fa754714c99f3b.dll",
+      "size": 3412992,
+      "sha256": "13071DC72A97CF3C84FA754714C99F3B91F3AA784393994401BEC0A7869CDB51",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libdav1d-8a1c3beb8c296f08a529f90731d74ae4.dll",
+      "size": 2119168,
+      "sha256": "8A1C3BEB8C296F08A529F90731D74AE4D8719DE025ED7985C1DF4702AD084B30",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libgcc_s_seh-1-9186455abf97eb258e0c2030ddaf75aa.dll",
+      "size": 148480,
+      "sha256": "D549714A10901860A50BB638A243559903584748DBF16B5B3AE30DB6B8F6DF7D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libgmp-10-806571db4872ca938b198e9f3a6367cb.dll",
+      "size": 539136,
+      "sha256": "806571DB4872CA938B198E9F3A6367CBD018749AB1FFE0BFC4E06F0ED585785A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libiconv-2-45604fc85208c9544116f9d43732aba7.dll",
+      "size": 1134592,
+      "sha256": "45604FC85208C9544116F9D43732ABA77834C261B1D44F9AACE3807B2F1D32BE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libmp3lame-0-2bf7481fe3401a40e0c16c53b5f38cba.dll",
+      "size": 425472,
+      "sha256": "2BF7481FE3401A40E0C16C53B5F38CBA1943B96CD0310911229220DEA00C5727",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libogg-0-6e0c43b144a0aae2475b032e13228752.dll",
+      "size": 32768,
+      "sha256": "6E0C43B144A0AAE2475B032E13228752BEA1BDB3F00B97693F4CA9C9F0AE07DC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libopencore-amrnb-0-c2c0c86dac8215cd5994c652b95a2b4d.dll",
+      "size": 179712,
+      "sha256": "C2C0C86DAC8215CD5994C652B95A2B4D5BC0AB55BA56B7ECAD888DC0509E539A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libopencore-amrwb-0-fe8d9e29d2d9f81aa827023e29db9e3c.dll",
+      "size": 97280,
+      "sha256": "FE8D9E29D2D9F81AA827023E29DB9E3C0829039AED5601C58BC797ADC8195326",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libopenh264-7-0f4b01e6cf589ec8bc9700c5729dfec1.dll",
+      "size": 888832,
+      "sha256": "385A9AEF75428C4408875F4D8F45AC1DEBCD91946E90BC109CCA90D91F4704A3",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libopus-0-cba63f2777463cf684b0fd6ce516ad98.dll",
+      "size": 451584,
+      "sha256": "CBA63F2777463CF684B0FD6CE516AD980F2BC28C67603973F7393218019A9176",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libsharpyuv-d13501f44c3296fb1293b1874dc552c7.dll",
+      "size": 51200,
+      "sha256": "D13501F44C3296FB1293B1874DC552C7ECCE4E82D27ACC6D39C50876781205A1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libspeex-1-52074b2dfe340b5e6bc001871a71efab.dll",
+      "size": 151040,
+      "sha256": "52074B2DFE340B5E6BC001871A71EFABFDEA653AAAC547C0AD2D5F9F748BA5C7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libsrt-a2ce18cab652cb0e90384319ce35531a.dll",
+      "size": 830464,
+      "sha256": "95E2B7F8207920F17AC20560340CD1C7C6C95AEB21DB2960842EC0272A03C1FF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libstdc++-6-80678611a3e193ca0061529fe1c8146e.dll",
+      "size": 2421760,
+      "sha256": "2ED1BED2E9A13AD50E60232639FD13D96AB3515D2FD81C9E6CB345A04967B196",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libSvtAv1Enc-394f6afe6160db125c1e274b6d7d88f3.dll",
+      "size": 8344064,
+      "sha256": "394F6AFE6160DB125C1E274B6D7D88F37E3B9127E5E90CF41164B4B2D857ED40",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libtwolame-0-bca3565920e3daab2d06d663b26e314c.dll",
+      "size": 167936,
+      "sha256": "BCA3565920E3DAAB2D06D663B26E314C1DE7D7E3B32387B4BD15F06ECDC9C2C1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libvorbis-0-69a48db879c965888d420425bf77b120.dll",
+      "size": 261632,
+      "sha256": "64138B04757D53F282BAF49F7367015E83F3E130960A98687D62B0A39085E2FA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libvorbisenc-2-fb276969be2382e583c1c87402b3ea36.dll",
+      "size": 583168,
+      "sha256": "B983429FD81807081F805DAE0AA622BC06EE4F792AF9305724751CCACC996636",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libvpx-1-84ba5a1e648b31f78a412ebf6dfe0c17.dll",
+      "size": 2610688,
+      "sha256": "003DD537C78165E959617E36E0E0F50A99A37976B49A279BC34DD011F0F4F50F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libwebp-403278ae07d03bce8ea1269128f80bb3.dll",
+      "size": 728576,
+      "sha256": "E2D2186C133DF7D4838530BA7E81D7EB77DABFCE3666E2DA73372DBDA90E50CE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libwebpmux-3b18b8887c66e8841e05ad76dc36b110.dll",
+      "size": 77824,
+      "sha256": "849C4CCBCBC42C78EF18FC0B6A701D42A89D1E9452D166447F0FD29287DF9A28",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libwinpthread-1-a03a7e892d1eec8c40808ba696b25e91.dll",
+      "size": 60928,
+      "sha256": "A03A7E892D1EEC8C40808BA696B25E917F45AD32D41925E25CD2BBCA605FD8DB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libx264-165-61acd10b62783aea048e2d39227c2895.dll",
+      "size": 2376192,
+      "sha256": "61ACD10B62783AEA048E2D39227C2895DEF27B5B3A3B2D8FBF071F87BE805611",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/libx265-9e24aa06f62577bd43f0ac3911a2841c.dll",
+      "size": 22054400,
+      "sha256": "C09A295B2204F6954288DACD6B6A8CAF5E449C584D7E5392653B2EBA6C60E14E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/swresample-5-bbeb9e2dd6ddd813d957e3c146229694.dll",
+      "size": 125952,
+      "sha256": "FB892075110831E1D4551B3D3E2CE7DA1C4C0181641F76402AF7F83247B395EC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/swscale-8-116e15521dab35ea4f71b8893caad3ac.dll",
+      "size": 671232,
+      "sha256": "74F0D8627A144BBEF5AC91DD521BBDFE1909625BDDE4F08C948229C105E0DC03",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av.libs/zlib1-70985e2a335c7b83165a1a125b8ce8e2.dll",
+      "size": 118784,
+      "sha256": "70985E2A335C7B83165A1A125B8CE8E2AA52B0BB736392DC79AE072B83A53887",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/_core.cp312-win_amd64.pyd",
+      "size": 29696,
+      "sha256": "293E782B684939E20A006EA79F22A5B4FD82CF79D1CC327401E9A5941A8C326B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/audio/codeccontext.cp312-win_amd64.pyd",
+      "size": 43008,
+      "sha256": "FD39DA3438E0CDD1A67AA82CDE90E37B2595842A10CAC6A4C2D8588A415EF004",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/audio/fifo.cp312-win_amd64.pyd",
+      "size": 55296,
+      "sha256": "E12CA05505CD3316C026EF7A5548EA9374311825DE2D52D244357EE335AAC3A5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/audio/format.cp312-win_amd64.pyd",
+      "size": 39936,
+      "sha256": "50A812D07CAC215E635BD204A5B5C279AC532FC50F991818626CEDD09D041C45",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/audio/frame.cp312-win_amd64.pyd",
+      "size": 65536,
+      "sha256": "66477F987BA9FDA150B16337F82ACF74E8971855AD6DA34A3F06A4E9D948567C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/audio/layout.cp312-win_amd64.pyd",
+      "size": 56832,
+      "sha256": "E56F532EE301D487BCAD683DBA2776EA206FEA576A0854DAD5F5B7E8BEF5F732",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/audio/plane.cp312-win_amd64.pyd",
+      "size": 35328,
+      "sha256": "E34F75F84FF11737B53672C602379A3A387F2E8AB47F0E7CA610ED1B8A8D69CF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/audio/resampler.cp312-win_amd64.pyd",
+      "size": 56832,
+      "sha256": "A3BED8DA5CA3499A5F51D71BD722F30073E64E1FDAD4C4D298239E22E39E785A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/audio/stream.cp312-win_amd64.pyd",
+      "size": 41984,
+      "sha256": "BAC48A2EF619DDDEBA6F705F4336B179696F7A6370257A2D4177A5CC3B79A76A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/bitstream.cp312-win_amd64.pyd",
+      "size": 41472,
+      "sha256": "08A168303AEA4D145B989DB90B7A0D5A66D85145342197255395D324903C8754",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/buffer.cp312-win_amd64.pyd",
+      "size": 41472,
+      "sha256": "872F27A6C5306761BD837DC5CC91DB412B978FCC4A1C2C7844BF4BC563D931E4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/bytesource.cp312-win_amd64.pyd",
+      "size": 31232,
+      "sha256": "7BC99C7DEAAEE39565979779337B5C8B507F04ED3D8E8089114B03DC7EAC1449",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/codec/codec.cp312-win_amd64.pyd",
+      "size": 76288,
+      "sha256": "4DFB1E216680D319DD2506A7306FF98DE1BD52004538CC038696F78C5031610C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/codec/context.cp312-win_amd64.pyd",
+      "size": 120320,
+      "sha256": "A28E5AA0C11FFC43548FC15E2C5CA8CDE5196EF79E86F6837E5A0DDE9D77EF58",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/codec/hwaccel.cp312-win_amd64.pyd",
+      "size": 64512,
+      "sha256": "E57C51923A1F906913141BE525FC008E568B87D2F75C388019B60B71E2AB6619",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/container/core.cp312-win_amd64.pyd",
+      "size": 105984,
+      "sha256": "40877D9DB92CCD8F26324B3F0295CFAEDDBA9F61E9A01E2CF407F086CE4ECB6C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/container/input.cp312-win_amd64.pyd",
+      "size": 78848,
+      "sha256": "0A898706E8C58D0E2A6171558BEC25BF92080F1E666843A64CBA282779D45EFC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/container/output.cp312-win_amd64.pyd",
+      "size": 76800,
+      "sha256": "47810AEF8AD218B0F521EFBEFAC533CFB5897963684EBABFC6F91CABAD1B1523",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/container/pyio.cp312-win_amd64.pyd",
+      "size": 46080,
+      "sha256": "242DECA5F3FC73AC7D47A4F706C210BBA805753665AD3F6A89C59B1D135A4F8C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/container/streams.cp312-win_amd64.pyd",
+      "size": 70656,
+      "sha256": "81DD9E4F10802A99C8A8F7B2A14A5DB44BC79DE60E0AF87B86F994B61FF06872",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/descriptor.cp312-win_amd64.pyd",
+      "size": 35840,
+      "sha256": "E846204DF4F8187CD612D2DD07B5DC7A4E18AE6495CDD2F8CADF58F1BC80C7EC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/dictionary.cp312-win_amd64.pyd",
+      "size": 56320,
+      "sha256": "B47F240E0775B525B7A471F83E7853DC9C1C42E5AB65E0C97CD2E185AC63A101",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/error.cp312-win_amd64.pyd",
+      "size": 130560,
+      "sha256": "D4302821F744F102369726B69218A80B6675733A61FB335D024AE63D4F5CE833",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/filter/context.cp312-win_amd64.pyd",
+      "size": 60928,
+      "sha256": "24AE328DA8555F341793F43481DF1387DA9B57515F0DBAA8857B21F65F216F77",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/filter/filter.cp312-win_amd64.pyd",
+      "size": 36864,
+      "sha256": "9F4CC7334785715B6283167926ED3B7ED5ACCE9734E53A2726D01D9E64F0D47B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/filter/graph.cp312-win_amd64.pyd",
+      "size": 80896,
+      "sha256": "3091222FFC3DAFD0388845FE316219DE562AB85DB7E60D4454F5D02D238045AE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/filter/link.cp312-win_amd64.pyd",
+      "size": 51712,
+      "sha256": "DD1C1F2580752D5838CD5816D7C18D1CCFD1A4779B51866A6105CF287D2E0170",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/filter/loudnorm.cp312-win_amd64.pyd",
+      "size": 38400,
+      "sha256": "74D3369BD3FAA3BF797E817106E50F583F15BB5159937AD925E3A8A1118AC2CA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/format.cp312-win_amd64.pyd",
+      "size": 49664,
+      "sha256": "9F35F0043701FD82286E4893973691E84F2F2F0E99A2EA0496B877ECF56E97CA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/frame.cp312-win_amd64.pyd",
+      "size": 46592,
+      "sha256": "9C0AF7D9596B80972C6189E7F15204D4BCCF84EDA867A426A02F496655DC5916",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/logging.cp312-win_amd64.pyd",
+      "size": 69632,
+      "sha256": "8700F17A8492BD8650A5CFBFF40F53B1BF227D834ACFD3CD1A09FEC804D64AB5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/opaque.cp312-win_amd64.pyd",
+      "size": 32768,
+      "sha256": "EE27BF82DC3F526FABE588DE38E2BA320C80FE477755B2206F8C46BAD69D611B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/option.cp312-win_amd64.pyd",
+      "size": 54784,
+      "sha256": "048B906A45411536BA4338723F1C8F27741AC012EC4D70EE8FBBF3A5B6D7D610",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/packet.cp312-win_amd64.pyd",
+      "size": 52224,
+      "sha256": "FF7206E9B44F7200A82ADB77B934BA6FE0F970BFCAD04F3499C83AD9511740AB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/plane.cp312-win_amd64.pyd",
+      "size": 38400,
+      "sha256": "951B7CF400CD019258592AA3477E6131811A39F8C0C03C0F001BB3F0AB90EBF3",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/sidedata/motionvectors.cp312-win_amd64.pyd",
+      "size": 55808,
+      "sha256": "FB13336DAA0AE71A3C473C7849E2AA4FFA22B5FD39C3ADFA57B0013F4A5F1CE8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/sidedata/sidedata.cp312-win_amd64.pyd",
+      "size": 65024,
+      "sha256": "4BA2531A50D5973CC368FC442C774E8A8889185FCF2DB330E3E66F0D54AB1B68",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/stream.cp312-win_amd64.pyd",
+      "size": 63488,
+      "sha256": "E40F6C5CA2D91D7E021DEAACF60A88E7CE949E0055933C59A8097F3180C808D0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/subtitles/codeccontext.cp312-win_amd64.pyd",
+      "size": 37888,
+      "sha256": "88408688B7EA30F5B54D47627326F47FAA2B6972703104C1C70F65661C27DEE3",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/subtitles/stream.cp312-win_amd64.pyd",
+      "size": 36352,
+      "sha256": "7667B4925D12A3F08D26BCCB9A2F0B4EE31F9B59F9DA5D5B81D10EA2CA7829BC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/subtitles/subtitle.cp312-win_amd64.pyd",
+      "size": 88576,
+      "sha256": "3679E5D0ECFE21BCCFA7B3FFD8DF7EF30752DFFF24F6892B694F053528B03E45",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/utils.cp312-win_amd64.pyd",
+      "size": 32768,
+      "sha256": "DD0BAB48EB9C14AC6FB3AA890C25D6AA4BDCBC1F86B5B420C87E1FF2F9F095FC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/video/codeccontext.cp312-win_amd64.pyd",
+      "size": 60416,
+      "sha256": "D90E2618450C27A0DF5FAEA99D75C752251C7FDAB69837AAF8E4DC87CA0708F8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/video/format.cp312-win_amd64.pyd",
+      "size": 72192,
+      "sha256": "0FD9253A9E720CB6A0580CA6B4ECDADE88941F34B106D21E7E23F38FC19855A8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/video/frame.cp312-win_amd64.pyd",
+      "size": 269312,
+      "sha256": "D71ECEFF9E3DAD3D7EF86813B302F53BDBC99AC168B1420F6B61E3F3DAB34A55",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/video/plane.cp312-win_amd64.pyd",
+      "size": 41472,
+      "sha256": "CF6A26FC27394327E23749CC79CED0A9BF6520C94D9B26EE32CD4442B8175C6E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/video/reformatter.cp312-win_amd64.pyd",
+      "size": 59392,
+      "sha256": "69DDB64F5ADB3A70BCC383BE0CBAF750AF458B08C9D7D48D09BF362D91779B6E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/av/video/stream.cp312-win_amd64.pyd",
+      "size": 49152,
+      "sha256": "A39ECF5104DAC2F109ADA9BA80B3C3DC5014C68CE397A4DD87675B339C9C1688",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/charset_normalizer/cd.cp312-win_amd64.pyd",
+      "size": 117248,
+      "sha256": "71FFB046452B819770538CB59FD25694C0A8E9B08AF4B8B71F26DAC85DCFF062",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/charset_normalizer/md.cp312-win_amd64.pyd",
+      "size": 193536,
+      "sha256": "C53A0A481BBCEF6A88492BD113B6293997900F4A17A1A5055776D76256D720F9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/contourpy/_contourpy.cp312-win_amd64.pyd",
+      "size": 458752,
+      "sha256": "A7BA2300A3725397C4D410FAE5849A76CB829E461F3C55D985ED6DF910AC5C26",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_ARC4.pyd",
+      "size": 10752,
+      "sha256": "F6538C0C003F317F88720B230581E950D1DA11307CB9F322C7282C14BC720CA1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_chacha20.pyd",
+      "size": 13312,
+      "sha256": "EF063EB3AED160477551236D25F8DADE24387AD4FFF812814F2099D35E74416C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_pkcs1_decode.pyd",
+      "size": 13312,
+      "sha256": "320CA46655BAE21C964515726183AB86069D55262671798287072D9FF6BD54BC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_aes.pyd",
+      "size": 35328,
+      "sha256": "520B343E44B5633BBC4FDCECC705A7F2EB6E55D082A1F3E4723ADA9D7E5EA97D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_aesni.pyd",
+      "size": 15360,
+      "sha256": "3818873F50418CBECDE58150E9BFFFF7372D2C2067FC0B96FFAC9482DFDDD603",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_arc2.pyd",
+      "size": 14848,
+      "sha256": "1FAA4C424BB33C9AFF778A74FFC9468D281290D510E0EF44EAE3730785EFC1C9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_blowfish.pyd",
+      "size": 19456,
+      "sha256": "6F6F3D25DAD7D864AC3DFB54177ED6978C3ACD36810AF90E8874100317737706",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_cast.pyd",
+      "size": 24064,
+      "sha256": "7BCD3C30C7F9CAAF4FA1D78DE079D74278EF8B5C857F4243B8EE7FDAA6A20E4D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_cbc.pyd",
+      "size": 11776,
+      "sha256": "A5C300A4BDA97236F9F8FFA57F9DB0E5C0A0F1D8A5699389AA03DBF1AEBD77FC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_cfb.pyd",
+      "size": 12288,
+      "sha256": "CC2B5CEC4B408492921F872AA7D6F6452FAB6B1A6E561305865C6E709B784ACA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_ctr.pyd",
+      "size": 14848,
+      "sha256": "AEB1F2943A921684BD1EDF752A6355E38DE46466F56B3003F5B295FC30053732",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_des.pyd",
+      "size": 52736,
+      "sha256": "0F2B26D1CC382FECEB879761CA3629EA2E3B84518D965FC196AE6DF06BC0DBBB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_des3.pyd",
+      "size": 52736,
+      "sha256": "B60CE99EBCB7946FA9B66660CE7BBA919571E0F1A97FB4C7E8A385D86CFA5C58",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_ecb.pyd",
+      "size": 10240,
+      "sha256": "98F59F221F102DB198C0D7425E8C93CDFA91CE5683D4CADD3F541E1DAE0F79A2",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_eksblowfish.pyd",
+      "size": 20480,
+      "sha256": "29E1B1394C14C56253AB880730A1E11732C45EF40D90EC4EE1C5D3E614CC9504",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_ocb.pyd",
+      "size": 17920,
+      "sha256": "C8A77501CDC9304D919C16D41BA28C86C766DE84EE463A0EFD68C5CC3829AF1D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_raw_ofb.pyd",
+      "size": 11776,
+      "sha256": "1F08AF90B5854C58207CFBAED6F68DBEC87BD30F1ED7DA065AD46073E3761073",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Cipher/_Salsa20.pyd",
+      "size": 13824,
+      "sha256": "9DF33C5EE086899C69BD4F3D776B85A493B72E1316C3F8772AC1215D70068A28",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_BLAKE2b.pyd",
+      "size": 14336,
+      "sha256": "1890D90F46BFA13588DD07EEAA230E68186E3ED929E4C1FE7221C8FEA89E5683",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_BLAKE2s.pyd",
+      "size": 13824,
+      "sha256": "D1ED1CA3C6802954CD8CA6F5E419C54A357B4A04BB802BAB876B04B942A4B862",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_ghash_clmul.pyd",
+      "size": 12800,
+      "sha256": "63D9BBDAC4E8E2C95B1A41EB7A2B42047B6A0C8D36447165E32167D3C7A57AEE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_ghash_portable.pyd",
+      "size": 12288,
+      "sha256": "CA4C4E24AF0D7F879F9CB73DF6E27F83441071DD466C366A4F4B467101E50E21",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_keccak.pyd",
+      "size": 15360,
+      "sha256": "393C54D090197D55D87619E99528D2E774C9157632115A07FCF35EE50681E78F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_MD2.pyd",
+      "size": 14336,
+      "sha256": "804C60219443C2EA969E1B3A717EAEEA09C91742D9BE78D614136A4431FF590F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_MD4.pyd",
+      "size": 13824,
+      "sha256": "38FFF9037ABDB579F9847A6718B8643C31C3C7AD91FEE29A778B60C444C91A7C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_MD5.pyd",
+      "size": 15360,
+      "sha256": "EE469AB6D4DBDAC22EEA7BC40F3E2872442C649E03778D8D6B94A112DA1E31AA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_poly1305.pyd",
+      "size": 13824,
+      "sha256": "2559F954DBD0082FF1E95C1F38936078866B6BC14006E3F64F0BA9FB6657D5C1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_RIPEMD160.pyd",
+      "size": 13824,
+      "sha256": "CCF7C7182ECFC7A3215D7913FEEEE8F8C35A6DB71FFA2895F9BD7DE3084C26AD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_SHA1.pyd",
+      "size": 17920,
+      "sha256": "8F80524247C830D9BB590D025E15EC34D7D337A16E5C4422E2DA0448D06C88A6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_SHA224.pyd",
+      "size": 21504,
+      "sha256": "773FAC9A1A65B31D22F79A5E4F035DDC00301B741873D334EE9902DB1D1BEBFD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_SHA256.pyd",
+      "size": 21504,
+      "sha256": "2D57ABC0274265D2AB891FBA840C05A34831F61AB5C21D0540FC43BD28CC5AE3",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_SHA384.pyd",
+      "size": 26112,
+      "sha256": "38086FC4E0C53F5153571073995610AC91C454C6AA161588B651286A585526EC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Hash/_SHA512.pyd",
+      "size": 26112,
+      "sha256": "ADAB3A8EF9DAA73B1E9CA83D66A726C8AD256EED119AB2D7D3FCEE10F8F013D1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Math/_modexp.pyd",
+      "size": 30720,
+      "sha256": "FC122C8E0A1C236C2A0B20009ED710602545577BA34A9FAFED71EB84E56A2E76",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Protocol/_scrypt.pyd",
+      "size": 12288,
+      "sha256": "00C9B6915DFB9ED91E8D40C78F6B536C5CCDABD2760FCF9501D0522E97E2D600",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/PublicKey/_curve25519.pyd",
+      "size": 19456,
+      "sha256": "265E86937759418AE394671ECE28FDE8099206CC5F1946CC4F9EFCEF4B140E8E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/PublicKey/_curve448.pyd",
+      "size": 58880,
+      "sha256": "F7A7F91AB11A78D21F948F53C41C3F4B4B778DC3B34C1B2C1D9035B663569757",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/PublicKey/_ec_ws.pyd",
+      "size": 755200,
+      "sha256": "93BFB0675B855EF94FE14AA5CB33A41A8B95C737F8774B015A31F32F9F3EAC8E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/PublicKey/_ed25519.pyd",
+      "size": 23552,
+      "sha256": "1F0D1A616875D430879BD7467296C1632C02B9266001781F7E59AA19B0E66CBA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/PublicKey/_ed448.pyd",
+      "size": 74752,
+      "sha256": "20FE0B35808C110762E5E4302AA8D926BF42211209E6BF8E438E914E42A58C09",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Util/_cpuid_c.pyd",
+      "size": 10240,
+      "sha256": "2AF984819D9B1F95132520901B355EB85AA24D5EFC6FC5AE9E77252ED03B7F4B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/Crypto/Util/_strxor.pyd",
+      "size": 10240,
+      "sha256": "C77F18F1F7A377BC388DE0104ABF4868D6F0C2EF7EF2B97B34D875CFC3040AAC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/cv2/cv2.pyd",
+      "size": 74698752,
+      "sha256": "CB94FB2B0224B1EA1DFFEF2E69ED56467DF2C57F00B8CE88C89FF76A08B39D00",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/cv2/opencv_videoio_ffmpeg4110_64.dll",
+      "size": 27954688,
+      "sha256": "F0460320AC08C074BDF6D5A19F5C13D204E585E85030FDD40E20A3C0B3ADEB67",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/faiss/_swigfaiss.pyd",
+      "size": 5622272,
+      "sha256": "DCFD5CDCBA99B29F81AA031B06C6AAB4A71E7169A7AA6AF8035741D9CF97A8B5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/faiss/faiss.dll",
+      "size": 7428608,
+      "sha256": "8E66822C0F89284D2FF80A00357E4C73EC79494D5F8DA0AFD3A09691A1C454FF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/faiss_cpu.libs/libopenblas.dll",
+      "size": 51076488,
+      "sha256": "E824CF9FC22E5949807CE995A32E413A345FB97E63E6D10CFBF41AA86382193C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/faiss_cpu.libs/msvcp140.dll",
+      "size": 575056,
+      "sha256": "A4C2229BDC2A2A630ACDC095B4D86008E5C3E3BC7773174354F3DA4F5BEB9CDE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/faiss_cpu.libs/vcomp140.dll",
+      "size": 213072,
+      "sha256": "F96F3A14D88D8846F31F3AB38A490304CE7D6E4F70FAE4304C63E59C7AEA2D30",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/fontTools/cu2qu/cu2qu.cp312-win_amd64.pyd",
+      "size": 99328,
+      "sha256": "3E0F35521892EFB00F6C6276BA10DAF62424DE98D1F58B5B64A0D44BF3287DFB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/fontTools/feaLib/lexer.cp312-win_amd64.pyd",
+      "size": 113152,
+      "sha256": "2E339F45F5ECFF9B6C8A201E88E1BD7D6937B2389338F6FD842259746836F474",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/fontTools/misc/bezierTools.cp312-win_amd64.pyd",
+      "size": 315904,
+      "sha256": "D249A3B02E286D643BC41E4DE041922C05EF68235AF620D40433D2780590512B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/fontTools/pens/momentsPen.cp312-win_amd64.pyd",
+      "size": 82432,
+      "sha256": "D2B2A14EED6A5A2C21FC35E31E64790087D050FACB3935AAE69EBE8414915C17",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/fontTools/qu2cu/qu2cu.cp312-win_amd64.pyd",
+      "size": 110592,
+      "sha256": "74B2CEAD5D7C608E0C87415FEB6116D4D7AB53CF3A07AD33FF1FDA1C6B8C2642",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/fontTools/varLib/iup.cp312-win_amd64.pyd",
+      "size": 130048,
+      "sha256": "B91D96F979AB39CE1B600BC789CBEBDB980944A56847555F8D8F9A843C60F978",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/frozenlist/_frozenlist.cp312-win_amd64.pyd",
+      "size": 69632,
+      "sha256": "AC03CE4D67B103AF56EFA5A436954C6C5E4DA0EAFEC878A31298F2B8CE9C6F96",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/functorch/_C.cp312-win_amd64.pyd",
+      "size": 184320,
+      "sha256": "F7E42842236701782039AF7C04EA11A976FAC9218DA9047694A6707CB6E76947",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/google/_upb/_message.pyd",
+      "size": 745134,
+      "sha256": "E05EC368A9FE4D2B723128C8A6BA7B68B7CBBFB140ECF1AB0F68BA6B11CC60CA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/grpc/_cython/cygrpc.cp312-win_amd64.pyd",
+      "size": 11173376,
+      "sha256": "94E5AB6AF08BCAA235A287A559D8FB618E82433A0E1934D12E6479731332ED40",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/hf_xet/hf_xet.pyd",
+      "size": 9499136,
+      "sha256": "EA8F5DDB1AE42ADF5E4D376EC27B7F1EA1FE843E15F5D7A9E45FE1298CA4FD4C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/kiwisolver/_cext.cp312-win_amd64.pyd",
+      "size": 160256,
+      "sha256": "1FC2BC22A0390EF900F1E08CB5590853C318BCD1688227D5F0945480CD4D759F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/llvmlite.libs/msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll",
+      "size": 557648,
+      "sha256": "8F141B4454FA78DB34BC1F28C571B4DA0E00CD2C43F7AD0E282F313036826AAE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/llvmlite/binding/llvmlite.dll",
+      "size": 120369664,
+      "sha256": "900C79BF1E07D530F853523F3F2DFFD608098CB6BBEA7703F31BE52FB89E1423",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/markupsafe/_speedups.cp312-win_amd64.pyd",
+      "size": 13312,
+      "sha256": "6107CD12E027357194947A9E4881AECF468790D2CB6EF4DD6EC77F5736232098",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/matplotlib/_c_internal_utils.cp312-win_amd64.pyd",
+      "size": 179200,
+      "sha256": "558095B2171409F848077BC96E3B8B3CB5142EC76CE6C825A816FDFBA2AAC966",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/matplotlib/_image.cp312-win_amd64.pyd",
+      "size": 445952,
+      "sha256": "98CBFCB4316BFD364AA40B2F146AA727022B364A33C80F02F833672677F723B7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/matplotlib/_path.cp312-win_amd64.pyd",
+      "size": 337408,
+      "sha256": "907169FDF1F3FD061AE948CB3739918793976BDC15E962DD8105A4DBBE431B1E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/matplotlib/_qhull.cp312-win_amd64.pyd",
+      "size": 615936,
+      "sha256": "C88307177B9B0F0154A9AECB88A80337A9F0C1248A5ACFCAE58631C9A3C402FB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/matplotlib/_tri.cp312-win_amd64.pyd",
+      "size": 333312,
+      "sha256": "8BFC6E847945172DD9805FA99F53559EC1FD28F01C9E2DC214919EFAE44EF341",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/matplotlib/backends/_backend_agg.cp312-win_amd64.pyd",
+      "size": 482304,
+      "sha256": "4A18E96513FDD52D633CDBD1F320FC09A49050B5CA7615B53708AF0174B95754",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/matplotlib/backends/_tkagg.cp312-win_amd64.pyd",
+      "size": 198144,
+      "sha256": "197A9FA85D7DD31110FFD14834A938AC1C9704D5B72DB142001977259CAB1E20",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/matplotlib/ft2font.cp312-win_amd64.pyd",
+      "size": 2317312,
+      "sha256": "B65A839290A644136BFEAC8226496CB1E325D9AA9CB8374D1E5B1E816F39D112",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/msgpack/_cmsgpack.cp312-win_amd64.pyd",
+      "size": 125440,
+      "sha256": "F420C86362C601E6A3C1542B92B2BEF766C3D7389E45DD8C7B51947462F4372A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/multidict/_multidict.cp312-win_amd64.pyd",
+      "size": 80896,
+      "sha256": "A7411FADF931B119427B537FCC6467F63179A7A7C29C603B89B1BC8BE0733F8F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/_devicearray.cp312-win_amd64.pyd",
+      "size": 12288,
+      "sha256": "C7483DC403A105490011F60957785D6561D4E935636074B38DFECC118FBC5938",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/_dispatcher.cp312-win_amd64.pyd",
+      "size": 41472,
+      "sha256": "06167C9BFA01007A2EFDC97B04709FEBE83E87F575820AC566564715098FBF70",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/_dynfunc.cp312-win_amd64.pyd",
+      "size": 16896,
+      "sha256": "FA38FF877880CF66A6556D5C54F6F39941B951A6D047A2AD60617A97897ECBC7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/_helperlib.cp312-win_amd64.pyd",
+      "size": 203776,
+      "sha256": "1B797925F0423B0668686653E35639E0010BF3B2910DC6752A13B71E642DB0B6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/core/runtime/_nrt_python.cp312-win_amd64.pyd",
+      "size": 25088,
+      "sha256": "4D758CE1B9EE519DEB7D994A6215EC1C52AB63153313FDEEDAFC249A26AF3EF8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/core/typeconv/_typeconv.cp312-win_amd64.pyd",
+      "size": 20480,
+      "sha256": "76CD586965EFBDDF9D36DC7A35E8BF322634EA390FEAFED999001130BA5DA754",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/cuda/cudadrv/_extras.cp312-win_amd64.pyd",
+      "size": 10752,
+      "sha256": "D025C6E21DAE08A77AA16A928A9173ECEC180B3FCC50A30C427E87539007BF0C",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/experimental/jitclass/_box.cp312-win_amd64.pyd",
+      "size": 12800,
+      "sha256": "076AEECE9F019F5D29690CE175F95DFD17A264B83CB30E1BC8CE3DA2926892A6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/mviewbuf.cp312-win_amd64.pyd",
+      "size": 14848,
+      "sha256": "957A8A3D6DB6E473E8FFE48739C65896B4F58BCB6995549BA8306602B81F725C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/np/ufunc/_internal.cp312-win_amd64.pyd",
+      "size": 23552,
+      "sha256": "174739C6642F3C298F34A7DB300265A20208C72EEB5A80AF1D3681471BE9D4A8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/np/ufunc/_num_threads.cp312-win_amd64.pyd",
+      "size": 10752,
+      "sha256": "437A29EAAB32D903F1E63F4099200871A681C4E73C28FE6390ED1C3824E82D67",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/np/ufunc/omppool.cp312-win_amd64.pyd",
+      "size": 36352,
+      "sha256": "D4014F6CAFC2BB6E9C8D663D2CBE49BF08EEE0019B8152FA9863259FCA0D9A4B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/np/ufunc/tbbpool.cp312-win_amd64.pyd",
+      "size": 46592,
+      "sha256": "A01B3AC30E5CFEAB7026349EC771D3BF8C6B17DA2B8882DEA43A29B28481E55C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numba/np/ufunc/workqueue.cp312-win_amd64.pyd",
+      "size": 38400,
+      "sha256": "F3C1D6989718354E6ADBA47F1FF25F649BE3627F9959EB021D5FA3A681226259",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy.libs/libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+      "size": 38168576,
+      "sha256": "57B87772BF676B5C2D718C79DDDC9F039D79EC3319FEE1398CC305ADFF7B69E5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/core/_multiarray_tests.cp312-win_amd64.pyd",
+      "size": 66048,
+      "sha256": "D9017D99E0B6CAD2F02462420793551FE9E6B836F3A800228CAAEED144A32B75",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/core/_multiarray_umath.cp312-win_amd64.pyd",
+      "size": 2842624,
+      "sha256": "5D4F44389D1B4E9AA62AF63B716A0D4266DBB56FEFA9BF27831F85B695994DA5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/core/_operand_flag_tests.cp312-win_amd64.pyd",
+      "size": 11264,
+      "sha256": "6B2A6D51C423411BAE8FECC5E739D2251ABB7F82521125C68A1734E58C7AD92D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/core/_rational_tests.cp312-win_amd64.pyd",
+      "size": 40448,
+      "sha256": "2BB8E20EF34ACDB42105DAAF1FB4246493F46D49B84D614AB6FEFBD4E4E428AD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/core/_simd.cp312-win_amd64.pyd",
+      "size": 2236928,
+      "sha256": "9D7BFEF85379008C0C28469EEA756EE3D1A52983801B76D35F80E91317CB5431",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/core/_struct_ufunc_tests.cp312-win_amd64.pyd",
+      "size": 13824,
+      "sha256": "310D34EFDD848E7E0E1165C8C67914C0D3F066A5DBAE7C91A27CBA41E05CA53A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/core/_umath_tests.cp312-win_amd64.pyd",
+      "size": 32768,
+      "sha256": "8407002FF967C7E7E514388A6FC1CBD51B375586EF774030361094F8B357D216",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/fft/_pocketfft_internal.cp312-win_amd64.pyd",
+      "size": 110080,
+      "sha256": "F0A4DF58721CB85CA35F5F3B8C47538C53D57BBCCA4FC5C07A6C06AC4C5EF421",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/linalg/_umath_linalg.cp312-win_amd64.pyd",
+      "size": 106496,
+      "sha256": "7652E82C6C53249B911DDE9822B71A7ECBECBC699C79475862E779A51D7F1D0F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/linalg/lapack_lite.cp312-win_amd64.pyd",
+      "size": 17920,
+      "sha256": "4A4DB19ED6CB68529FE3ED22CBBDBD90B30B6DC1EBB2817D19BBA65759C173C0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/_bounded_integers.cp312-win_amd64.pyd",
+      "size": 231936,
+      "sha256": "0C19EC0B3129F12DF51982AACE8478F8274A5B0D6A2206BE1D0E1EE0227C36A4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/_common.cp312-win_amd64.pyd",
+      "size": 166400,
+      "sha256": "774BF3E20E2B1CA9797DEB1DACCB88A776A70C8555A501454D8D900A14585134",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/_generator.cp312-win_amd64.pyd",
+      "size": 689152,
+      "sha256": "8979528423FAFFA32D4D6EDDDC0B3591B8FD465C7549263267C4B249E2F1D03B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/_mt19937.cp312-win_amd64.pyd",
+      "size": 75776,
+      "sha256": "592238B7A62FB033724CFD745BE6036700F584D6C4EE8BAF83CB77788320AA49",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/_pcg64.cp312-win_amd64.pyd",
+      "size": 81920,
+      "sha256": "D9A1618BA4515EB6C41DCAC7B99400D07E22CD56AD4F3BA94CB84DD231CF73A8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/_philox.cp312-win_amd64.pyd",
+      "size": 68608,
+      "sha256": "34363ADD569504B32533FA65B6933FEB2BA2BCF0FE10BE47C55FBDAD2E223DF8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/_sfc64.cp312-win_amd64.pyd",
+      "size": 50688,
+      "sha256": "A241DFD9D3ABAEFF3028BA98BD8C573D4F8C7D2990119634B4A280FC3FD33DE9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/bit_generator.cp312-win_amd64.pyd",
+      "size": 160768,
+      "sha256": "D335D1443E324A7A89582CC3E85BD850198EB3133C3DD38C7F55C6F609B0CFD8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/numpy/random/mtrand.cp312-win_amd64.pyd",
+      "size": 582656,
+      "sha256": "2DF309F3CC66116966484FCC466CEF200AFF8D2A4C8EA482D3530B5CCCB89394",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/onnxruntime/capi/onnxruntime.dll",
+      "size": 13715488,
+      "sha256": "306EAEBE71B0153003428139773642282A5611737B6F92640E37C0CCA0C65A93",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/onnxruntime/capi/onnxruntime_providers_cuda.dll",
+      "size": 607436832,
+      "sha256": "EE06EDA5F3EB485D0C845389AA4E432D321B59359F867D3C54EE05B52C0805C3",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/onnxruntime/capi/onnxruntime_providers_shared.dll",
+      "size": 21952,
+      "sha256": "87637C5F016AA9DB241A831E37888B9DB817384778AC21B00C956DCBBDA07406",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/onnxruntime/capi/onnxruntime_providers_tensorrt.dll",
+      "size": 776736,
+      "sha256": "4D515B5672E4D5FAE56E3702B4D07A6697D4ED193874904CD06BE263F606E6EA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.pyd",
+      "size": 15832624,
+      "sha256": "4A9151D4FAECA010019AB1DDB44C08424D9B8A3ED79EE80E8791A4442F99EAFE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/orjson/orjson.cp312-win_amd64.pyd",
+      "size": 224768,
+      "sha256": "CE1F204FF6CDBDE5B12BCF775755E78C8905FC47530B04AB918D3ECAEC660841",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "size": 575056,
+      "sha256": "A4C2229BDC2A2A630ACDC095B4D86008E5C3E3BC7773174354F3DA4F5BEB9CDE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/_cyutility.cp312-win_amd64.pyd",
+      "size": 127488,
+      "sha256": "5FF657844A96D111C39D182E0D8A58445DCD03037BE189E5A1BC8A9B50721935",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/algos.cp312-win_amd64.pyd",
+      "size": 1391104,
+      "sha256": "480DFCF858262DDD99CF19D54040F7CB3297A61860A2225245B955CFFC20ACEF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/arrays.cp312-win_amd64.pyd",
+      "size": 82944,
+      "sha256": "3BD3CEA5E18D4435BDB4B3CCB3EB94F4CAEE6BCD5D4F63F6B90D7E1CE41492E8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/byteswap.cp312-win_amd64.pyd",
+      "size": 40960,
+      "sha256": "293650C37BDCC0D0F0465FCA7B5DC26BE3E64EE6C96EF15C32819B8BC70FB3E0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/groupby.cp312-win_amd64.pyd",
+      "size": 1705472,
+      "sha256": "CA6576240C072BB46FF1A5574A9438567400986AD6A81D80A75EFD6F8B78286F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/hashing.cp312-win_amd64.pyd",
+      "size": 68608,
+      "sha256": "AB1C5B853175FED7E772CFF247F507806B2B9C9204D09266919584B241E016A7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/hashtable.cp312-win_amd64.pyd",
+      "size": 1541120,
+      "sha256": "5EE8880601289F74CF1D6796B9AA0CE42F716A8485B18B85CD46CFF85E3BDD5C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/index.cp312-win_amd64.pyd",
+      "size": 521216,
+      "sha256": "E45156615A68C8282AEE10C89D7830519DAA922F6E27075A1D0405A130F4DC37",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/indexing.cp312-win_amd64.pyd",
+      "size": 47616,
+      "sha256": "3696C8DFB43BFA2AD32FAF10473EE3B7C2086DB3E6B354AE34A85B6778372DA2",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/internals.cp312-win_amd64.pyd",
+      "size": 206336,
+      "sha256": "76965D8C040CDF564DB7A269D60D3245E3BA463FF959ADBD56A478B670713FA7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/interval.cp312-win_amd64.pyd",
+      "size": 749056,
+      "sha256": "E04C377EAE3301D38B9254D8F2B46BC371732514428F6D31E6BAAFDD4A09AB64",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/join.cp312-win_amd64.pyd",
+      "size": 751616,
+      "sha256": "808184D90EBD9229E66C6088768AB77EDDB8CED5C91C4CA15236DC816305BCB9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/json.cp312-win_amd64.pyd",
+      "size": 51712,
+      "sha256": "59B98FE28F000645F2DD183B481203561D4ADA3ABB907BA99117B882716B67CC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/lib.cp312-win_amd64.pyd",
+      "size": 441856,
+      "sha256": "8ABF28D9AB1B0225D2123B1AA61B207EFDC3D05CB473519CAE35B0B0C29C5CD4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/missing.cp312-win_amd64.pyd",
+      "size": 139776,
+      "sha256": "EA4E02A9856C36698EB2174BF146D12B71A630D38861E161B14B9BFB638B060A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/ops.cp312-win_amd64.pyd",
+      "size": 97792,
+      "sha256": "287E5809354C169D913EE1B2F6A9E55795778E97F3B716794C009E3FB2E54189",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/ops_dispatch.cp312-win_amd64.pyd",
+      "size": 45056,
+      "sha256": "560C3AA24C9866C3116B606EE20442A3CF538675D63FAB50258A043FB40BFFE8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/pandas_datetime.cp312-win_amd64.pyd",
+      "size": 35840,
+      "sha256": "CBA633A62514978CB498BC22B4C012FAA366A471410B1E86250C646F0535A287",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/pandas_parser.cp312-win_amd64.pyd",
+      "size": 30208,
+      "sha256": "555E7F90F8D6C12439E018F2E6C138CF6EB55B902CE0B54EB446454E735CB988",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/parsers.cp312-win_amd64.pyd",
+      "size": 268288,
+      "sha256": "C9B6BA5C640315C0B96F4B8564A9AE7AA8A9AD4210F030671F28D604E071B8C7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/properties.cp312-win_amd64.pyd",
+      "size": 57856,
+      "sha256": "4E974ABA99B297943F025A7F53F2B1C330F894EE285088C66AC13CD8B3A53121",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/reshape.cp312-win_amd64.pyd",
+      "size": 131584,
+      "sha256": "BD237626ACDB93F8F6FFBFF057888616AB65DBED0FC257ED6534C450307F67C1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/sas.cp312-win_amd64.pyd",
+      "size": 89088,
+      "sha256": "DE4E5C96ACC588AA94536AE9F6FD4166453B2DDFAB9A5B4ED3D589A5F6FA4126",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/sparse.cp312-win_amd64.pyd",
+      "size": 582144,
+      "sha256": "732FADC11712EEFCEC6A1E935312AEEFD67488C180833481E2319BA344B97AC2",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/testing.cp312-win_amd64.pyd",
+      "size": 72704,
+      "sha256": "311B957F4C542D81B789182A4D5FB96811FE1B58DD1C23D5A2C91A8FA51A7182",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslib.cp312-win_amd64.pyd",
+      "size": 109056,
+      "sha256": "37BAFB9092996E612C04C2C0B90B8962F3CBA784736412253DB9F29853CE829A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/base.cp312-win_amd64.pyd",
+      "size": 45568,
+      "sha256": "CACFACB3EF6F2D9E700A16EFC0E09FE96D766173B9D76350B288E743530633BD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/ccalendar.cp312-win_amd64.pyd",
+      "size": 59392,
+      "sha256": "F9192911AC13E5F55AC8B7F30F346639CF547499ED5DDCEF6EBB23549390B8AB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/conversion.cp312-win_amd64.pyd",
+      "size": 127488,
+      "sha256": "7CA137F69C0DD0941A88E842053A0A7FAA5EA4DA190FCA211891F0BED537FCE3",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/dtypes.cp312-win_amd64.pyd",
+      "size": 115200,
+      "sha256": "3EFDBBD0FD8EAB4084FFE447C5235C744394080364D447AF1EC34C93E310B606",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/fields.cp312-win_amd64.pyd",
+      "size": 151040,
+      "sha256": "B3B1E821E26FF34B34BBEE523AC7B36B4AF822C6AE90D30BE3E529418EAAACDA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/nattype.cp312-win_amd64.pyd",
+      "size": 150016,
+      "sha256": "2630FE96E180ECD5F94809D37BBCA49E115057CA9AC0AD620FB02B04846F8D23",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/np_datetime.cp312-win_amd64.pyd",
+      "size": 95232,
+      "sha256": "D05C2431C48129961853C7ACA1A961E5A381604121018D5EE2AC59BC81165EB4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/offsets.cp312-win_amd64.pyd",
+      "size": 753664,
+      "sha256": "B256A5C3C924121BAF02223BD8A9FB66C3A9355D33F7DA4C5A3F122FC1CAFC91",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/parsing.cp312-win_amd64.pyd",
+      "size": 161792,
+      "sha256": "C0A0A70D4AF42D1B1AF65FB92C716AE251C0C5F3D7FE817091F2EB0B041CDA1D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/period.cp312-win_amd64.pyd",
+      "size": 270336,
+      "sha256": "F266B612A4A95718310AADDF449E88C387DF35E23EDD863F4641FE4F73AC3C90",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/strptime.cp312-win_amd64.pyd",
+      "size": 159232,
+      "sha256": "C06E493E62BA81AB2D724935E8270FEB9C9FD55F3473021BA082C05D2F1E98FE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/timedeltas.cp312-win_amd64.pyd",
+      "size": 341504,
+      "sha256": "D90B9ECA82301EDA835570F8F44FB1F81D4D983D67E5F45FDEB3C077803435D0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/timestamps.cp312-win_amd64.pyd",
+      "size": 370176,
+      "sha256": "644A10167A11836B48FE30A1BB447B07A86885C05F8C9234602353FD7E899C51",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/timezones.cp312-win_amd64.pyd",
+      "size": 114176,
+      "sha256": "468071120F5ACC394A0C37B9457AAC28E20E29F6AFA595C3EEAF7A5FBC2493E3",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/tzconversion.cp312-win_amd64.pyd",
+      "size": 138240,
+      "sha256": "D92F57AA0F6C151B0A75E366F3CE35E1AFE61955BAD9CDBD6510702564A4CB23",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/tslibs/vectorized.cp312-win_amd64.pyd",
+      "size": 79360,
+      "sha256": "968131C887600B029E4CDA35EABC3B44B5ECA3DF44B68DFB015B08C81139B581",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/window/aggregations.cp312-win_amd64.pyd",
+      "size": 333824,
+      "sha256": "95120AAEE71923B3DFC5FA18D26910DF29AE26362BCA6E320B1D18E73DC519B6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/window/indexers.cp312-win_amd64.pyd",
+      "size": 146944,
+      "sha256": "6FEA9AA77F848C0E2C3B0368BCE283C8216C8525E0BFB2A6F7C50165FFB20EB1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pandas/_libs/writers.cp312-win_amd64.pyd",
+      "size": 90624,
+      "sha256": "5C8EE6EC00DB81BC012AE3FE8A123200A41C8C818390F31C59F4DA27D5E8A601",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/parselmouth.cp312-win_amd64.pyd",
+      "size": 33086976,
+      "sha256": "9A78F932269DFF3B03467EECC46C36C2864BE287A0D2F3D14DB754EF805C9A0A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/PIL/_avif.cp312-win_amd64.pyd",
+      "size": 7893504,
+      "sha256": "6731DCE52BAAB0B96B0EEB3C664844B5B42C2168EA8668AF2430E2FBDD2DFBD8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/PIL/_imaging.cp312-win_amd64.pyd",
+      "size": 2632704,
+      "sha256": "C8C519EC72BF75B2945B4FC4AFA854AF2FCA8B970A403134F9DDDA3E164D85E9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/PIL/_imagingcms.cp312-win_amd64.pyd",
+      "size": 272384,
+      "sha256": "C89C633AE1BF3F26A327D14FF688DB66628E19C9866AB925479F27DCB60A2D6F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/PIL/_imagingft.cp312-win_amd64.pyd",
+      "size": 2174976,
+      "sha256": "77C6D37DE41733DF40FB36D9AF47644989AC17DA036515E759303969EDB22C48",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/PIL/_imagingmath.cp312-win_amd64.pyd",
+      "size": 21504,
+      "sha256": "82AC45C41A008854D05F67DEDA298B65A7BED850D0D79A3AF861ED583F6E7D62",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/PIL/_imagingmorph.cp312-win_amd64.pyd",
+      "size": 12288,
+      "sha256": "B8523BBCE8B322B4B931863C61B8107156B3F23FE1BBBFE0BC3FA318EA662FB0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/PIL/_imagingtk.cp312-win_amd64.pyd",
+      "size": 14848,
+      "sha256": "690CC1CAE4A2DC8594A342B9241E691DCC89D81DAD4CDDCEFDF285275365A2B1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/PIL/_webp.cp312-win_amd64.pyd",
+      "size": 416256,
+      "sha256": "9823CEBB84F425AF3AC1E7437259BC176E7AD7E25D7FA829B0E1A3E55C11BE70",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/propcache/_helpers_c.cp312-win_amd64.pyd",
+      "size": 62976,
+      "sha256": "C31395D9BC4730221B97E81708658827B7FDF3432152025D32B6A5520959CA1C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/__init__.cp312-win_amd64.pyd",
+      "size": 29184,
+      "sha256": "72E2BEE30BE40FE7AA26E39D48F0E92B404C32649CB706ADC51770A158D86472",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/_hypothesis_plugin.cp312-win_amd64.pyd",
+      "size": 142848,
+      "sha256": "D3C8CDE002C03442C03DEE82CD953EBD09239695366782DB0D41265028B51892",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/annotated_types.cp312-win_amd64.pyd",
+      "size": 70144,
+      "sha256": "837E0F608A217F089DA784C64F3CEF7D73428748C902AB712C78CD0724104282",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/class_validators.cp312-win_amd64.pyd",
+      "size": 172544,
+      "sha256": "15B60859CE0682D9F721A9D8D090B7A6F200DD411912E0D5D18EBC51E2476863",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/color.cp312-win_amd64.pyd",
+      "size": 190976,
+      "sha256": "5D137091EA438B074209E4967FEB32465C719FF11EA1B238EEA898FDB12BB84D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/config.cp312-win_amd64.pyd",
+      "size": 77824,
+      "sha256": "07BC80B3959182F3E431FF3DB77014C8AD0FB587F4E2C7340C373B9F6C7A1B9A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/dataclasses.cp312-win_amd64.pyd",
+      "size": 179712,
+      "sha256": "DB191DCBC3E6BFD3CE274F90FD06CFC50EBFE4E0BCEA334E62B9B02982A86C03",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/datetime_parse.cp312-win_amd64.pyd",
+      "size": 89600,
+      "sha256": "62EB45287EB09A9873CE84F802F4E07815B02C74B05317059DB0C690CC84B763",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/decorator.cp312-win_amd64.pyd",
+      "size": 121344,
+      "sha256": "D1C736495B9F4A9AB26E20BA5701E07E60CD29C19340CFBFE7039917F22F1F20",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/env_settings.cp312-win_amd64.pyd",
+      "size": 155136,
+      "sha256": "E9D0E5BCBCC87586A2E6D34152628B0D06E748ACFB6CE953232A8F121060B295",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/error_wrappers.cp312-win_amd64.pyd",
+      "size": 108032,
+      "sha256": "B85D83C21558800C926E38A8CFF1DC6CC9CC4B769DA62B616D0FC5F21D978FA8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/errors.cp312-win_amd64.pyd",
+      "size": 163328,
+      "sha256": "E89809D24B628A2BBF3936FAEE0DC5FF36392090245FE992A98479A35876093A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/fields.cp312-win_amd64.pyd",
+      "size": 324096,
+      "sha256": "E6B829D86E075890152BAE7FFEEEB7C7F3E61351C43E5BA06260EF362B03FA31",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/json.cp312-win_amd64.pyd",
+      "size": 70144,
+      "sha256": "4AFC7E4BD2A47AB07D88F0FC7C298A3AB2778FD7B3B8CD4F4BC4A1E658D27C1E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/main.cp312-win_amd64.pyd",
+      "size": 318464,
+      "sha256": "C5E5B2BCEA3F2CC267E1F2BF8BA19EE62BB33449CBD6D07755C8D5C3CAEFFE31",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/mypy.cp312-win_amd64.pyd",
+      "size": 269312,
+      "sha256": "9DFDC84D518D4CF086C651FEC65DC09BFE6CDCFB1A026F13C531C3A2BDF9EC5A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/networks.cp312-win_amd64.pyd",
+      "size": 221696,
+      "sha256": "3F9677BFE72493B64C0DA3327166AEFF60EE2B34279F92D973F484ADA4646EDE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/parse.cp312-win_amd64.pyd",
+      "size": 53248,
+      "sha256": "C0D9A86A37E97C63EC6B4C3EADC70F7280C1634EDD5F74ACD6C70A1DF0D3AB3A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/schema.cp312-win_amd64.pyd",
+      "size": 272896,
+      "sha256": "CA57863E318B98CA474BFB5369EC603FDB900E10C30298C57C894D96AD3C1F6E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/tools.cp312-win_amd64.pyd",
+      "size": 65536,
+      "sha256": "780922A9B11CD957585E594573CB1CED33444768C0ACD6D676CF639F2CC85BEB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/types.cp312-win_amd64.pyd",
+      "size": 320512,
+      "sha256": "04D445AB21FC18B5BBF3793516559D023E0F4D385CD30EA2B86BDB25F4797423",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/typing.cp312-win_amd64.pyd",
+      "size": 170496,
+      "sha256": "2447D273AF14BF1765401963970901AA564DAF93B8900F579678C069844C7685",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/utils.cp312-win_amd64.pyd",
+      "size": 262144,
+      "sha256": "5FB6C11D781D5E844864D9C9F6B49BE1DDC0DE560FDFB364E27D87549F8B8B5D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/validators.cp312-win_amd64.pyd",
+      "size": 240640,
+      "sha256": "48B6F0D4574C190D0C3129D81824D7DEA8C3B52A7C66EDCB5BDDD4D17BFF4779",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/pydantic/version.cp312-win_amd64.pyd",
+      "size": 56320,
+      "sha256": "021EA9D50B822CB1C3652C729E501F130E820FD4AC4A704FB7CA32C8467060A1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/regex/_regex.cp312-win_amd64.pyd",
+      "size": 726016,
+      "sha256": "9F936D03FD6B5CD95BCD872BC9D299CA0F7ECEA8608FB2F77DCBCDF4F37C20E9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/rpds/rpds.cp312-win_amd64.pyd",
+      "size": 552960,
+      "sha256": "8B4B68653E93FFC61124C96FA85FCB3C4F9C8E3059A3706DCFC671AF1F0CAA1C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/safetensors/_safetensors_rust.pyd",
+      "size": 734720,
+      "sha256": "80A2B3F7658854ADE855C5FB6192EE38FE2C7FBFD38D1C7C1F4D2C44F67125E4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy.libs/libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+      "size": 20260864,
+      "sha256": "64EDA39E79589AEDB16F58E5547EB599F0B5855505D56B9D40022E2EEE354A0B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/_cyutility.cp312-win_amd64.pyd",
+      "size": 186368,
+      "sha256": "1990A1FBEF9F2F75556DB35B81D7180C903FC54DB3F8FD08C14AC2CBC805C61B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/_lib/_ccallback_c.cp312-win_amd64.pyd",
+      "size": 105472,
+      "sha256": "509D2E681897F4253263C063AD8A2AA0C2459B85CE3D86754B401D42AB26DC9A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/_lib/_fpumode.cp312-win_amd64.pyd",
+      "size": 15872,
+      "sha256": "F00F7A238A65D40EB6939BAC18EF8C407DD345CF26C7E83BB0A185AB03756814",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/_lib/_test_ccallback.cp312-win_amd64.pyd",
+      "size": 52224,
+      "sha256": "57431CA6B0015EC5534F8F8419216CD76F06191A271DDBF5E750D595EAF82FF2",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/_lib/_test_deprecation_call.cp312-win_amd64.pyd",
+      "size": 33792,
+      "sha256": "20F122CD55541A794A8C49308EB545A83A86A01D6A049A1CE9B66D2BA5E76286",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/_lib/_test_deprecation_def.cp312-win_amd64.pyd",
+      "size": 24576,
+      "sha256": "118091BC00E030F12F820975EC605DBEC71EE7A101CD594C6AEC658D6D733487",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/_lib/_uarray/_uarray.cp312-win_amd64.pyd",
+      "size": 235008,
+      "sha256": "2FA9CD0FCA336B35FCA629E2CEEDDE50FDEED9D6D6EA3575A2BC4889222BC2D6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/_lib/messagestream.cp312-win_amd64.pyd",
+      "size": 60416,
+      "sha256": "B4679BC7CC58C3DD7CB29689AE96AB295FFF3412B1724BAA7D2B7C6CF86F6C15",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/cluster/_hierarchy.cp312-win_amd64.pyd",
+      "size": 245760,
+      "sha256": "D0F3ECAF076A4DD76F565FEA77A48902C52C0017F801EBCCA9559BD8BBB41F13",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/cluster/_optimal_leaf_ordering.cp312-win_amd64.pyd",
+      "size": 173056,
+      "sha256": "B04F540816F40CAF0516C1487CAE2ECA92CEC792145F96A4BD38BBCE5D2F597F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/cluster/_vq.cp312-win_amd64.pyd",
+      "size": 110080,
+      "sha256": "3DFE9C54F9B339D73C884907616D8DC63BED2BEA49256C443FB81F0D49769013",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/fft/_pocketfft/pypocketfft.cp312-win_amd64.pyd",
+      "size": 1097216,
+      "sha256": "DD089B853DD1382B4CE73A138076EFA8DDA9391EFA6090EE31FE607E2BDEE313",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/fftpack/convolve.cp312-win_amd64.pyd",
+      "size": 124928,
+      "sha256": "B3C2881A63D1676579F4F398EC68D08F30CC108FCB595A1B91FEB41A75D2994C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/integrate/_dop.cp312-win_amd64.pyd",
+      "size": 95232,
+      "sha256": "CF340C300760F60ABF1F734E30869A4CAF5E975D5355D177A009BFEFC55FB156",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/integrate/_odepack.cp312-win_amd64.pyd",
+      "size": 228352,
+      "sha256": "B87D527753A64E761EA8DE0EA98DA5F9FB37D4749905E07841C75E7F355C8C96",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/integrate/_quadpack.cp312-win_amd64.pyd",
+      "size": 143360,
+      "sha256": "CB28AE63F88E3ECF211BF8F5F27323A9295F30AAA0FF1BFBEB7D62BF434329C2",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/integrate/_test_multivariate.cp312-win_amd64.pyd",
+      "size": 17920,
+      "sha256": "9F13805D7933823250C360616D9AF4C3BD7732088373DCFF43AE5E29009B4749",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/integrate/_vode.cp312-win_amd64.pyd",
+      "size": 278528,
+      "sha256": "9455A7AE1A8E85A8008A4FCD6E4460B583BEA0CD0860253F6309E2806A020814",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/interpolate/_dfitpack.cp312-win_amd64.pyd",
+      "size": 675328,
+      "sha256": "351B13A45D45B01736350911BA9AA10BA4EA236A4B33875DA70F01DF89347288",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/interpolate/_dierckx.cp312-win_amd64.pyd",
+      "size": 1016832,
+      "sha256": "36E8AB8E5AA64F735C68E380E3D17B3F8FEF9C7D871A658D3915F0B7CBE16A0A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/interpolate/_fitpack.cp312-win_amd64.pyd",
+      "size": 420864,
+      "sha256": "E017D57AA95AC206BEFA452FBF1B8E35AFF05F6A22205FCEC96804E8911F1C95",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/interpolate/_interpnd.cp312-win_amd64.pyd",
+      "size": 228864,
+      "sha256": "D7A4AD815DFA5F533354B825783A26B320D2F167F1E142F36D15AA36137BA0BB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/interpolate/_ppoly.cp312-win_amd64.pyd",
+      "size": 231424,
+      "sha256": "CDAC95584E8DD9056BA64B38A13F50FEACDACFB5C0A0A38C2E90175646092391",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/interpolate/_rbfinterp_pythran.cp312-win_amd64.pyd",
+      "size": 1165312,
+      "sha256": "BFEFEA84CA4F6ADF1A5DE7D113360D30E643E0A2B94A99BEAA8ED0BF6E3536C5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/interpolate/_rgi_cython.cp312-win_amd64.pyd",
+      "size": 122880,
+      "sha256": "C3E7E6243A3B7A64AEDC4291852BAD2E3FC64CAA51E611CE866CE68E2991CB2F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/io/_fast_matrix_market/_fmm_core.cp312-win_amd64.pyd",
+      "size": 2846208,
+      "sha256": "3918A898ADE2C78D93DDD302F1447A4442E5BEF7D63107B73655D4D64AA8E814",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/io/matlab/_mio5_utils.cp312-win_amd64.pyd",
+      "size": 178176,
+      "sha256": "AB0536B6D57881314284CC17A90479DBADE9441434643B9FD649B6DDAEDEA637",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/io/matlab/_mio_utils.cp312-win_amd64.pyd",
+      "size": 52736,
+      "sha256": "0EC808B641FAFAAB37322E9835D067EE51A59C739D8836B4106FDC4D8A40469C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/io/matlab/_streams.cp312-win_amd64.pyd",
+      "size": 105984,
+      "sha256": "9FF3B4B033AE5440170646ADE943197F45ED07C6224F943419388E3E54B6BC4A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_batched_linalg.cp312-win_amd64.pyd",
+      "size": 1057792,
+      "sha256": "C6DF23588EBA47A89EDEED4474974D6EA816060D7749A2821A564A857D79A255",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_cythonized_array_utils.cp312-win_amd64.pyd",
+      "size": 312832,
+      "sha256": "5A88E80730755F2577AC1826CCC567B4A524FE2B30052F99C87311F755C8F74E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_decomp_interpolative.cp312-win_amd64.pyd",
+      "size": 749056,
+      "sha256": "3600E8EC1622C6977125638FEE701558609DC2D372DBC118A66BECBEE20C1DB1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_decomp_lu_cython.cp312-win_amd64.pyd",
+      "size": 120832,
+      "sha256": "3005373A7D19051FC61D451F140BF961E0CAAF2F95EA0FB442908C57345BC1A0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_decomp_update.cp312-win_amd64.pyd",
+      "size": 282624,
+      "sha256": "10B7EE93B4A18BEF35182B844EB54457CEAAD866EF9AA76D6FC1E4B9FC71B59D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_fblas.cp312-win_amd64.pyd",
+      "size": 737792,
+      "sha256": "3C6E3904BDFB3849A94DB9E21863B5CE98516D7DF41764AFB8C27BDE7C387E34",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_flapack.cp312-win_amd64.pyd",
+      "size": 2273280,
+      "sha256": "0DE0EB87B20DAAEB54F26ABF23D54A02215CBDC19C8245AADB3FA86E96804328",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_linalg_pythran.cp312-win_amd64.pyd",
+      "size": 1061888,
+      "sha256": "CDF6E618EF2AD73AE92E843600A70D4C87078561EBB4375F26402958B8F714E1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_matfuncs_expm.cp312-win_amd64.pyd",
+      "size": 229376,
+      "sha256": "65E2C40301818E461F81D35B4CD7A282C9502D9BEB0599D4B6A330826A3309BD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_matfuncs_schur_sqrtm.cp312-win_amd64.pyd",
+      "size": 211456,
+      "sha256": "A30C2700D337CEE784C08D4EA7FFF536AB3B881B3F535C0B0B68BABDE2E5C4F0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_matfuncs_sqrtm_triu.cp312-win_amd64.pyd",
+      "size": 103424,
+      "sha256": "539FD829F3F86F20F78838A3D2080C61292C6D0FBD748036751C04B8EB464478",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/_solve_toeplitz.cp312-win_amd64.pyd",
+      "size": 122880,
+      "sha256": "AB6049FE4AE0AE781E6562D78FEE3E9C1715CF3DD4686428FEDBAAF99C4DAB4F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/cython_blas.cp312-win_amd64.pyd",
+      "size": 119296,
+      "sha256": "7CB7D97DA1CDCDBCE9AF4ADB83638EE5185A857918C5E0B7E1696E527C3C0D81",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/linalg/cython_lapack.cp312-win_amd64.pyd",
+      "size": 199168,
+      "sha256": "84CC424FA42D3A2C1ABAAF20107930C327F585599CA47FA4540D4F9A9F5D53A4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/ndimage/_ctest.cp312-win_amd64.pyd",
+      "size": 16896,
+      "sha256": "5209E5AD9816FDF85C3CFBA74D9CDA7A51E27A3340484F2B5EAAC47A61026833",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/ndimage/_cytest.cp312-win_amd64.pyd",
+      "size": 71168,
+      "sha256": "3CEA1263AD1FB73157C4A8B6AD2DC91786E2014159D87BB4F522397F6D2FB674",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/ndimage/_nd_image.cp312-win_amd64.pyd",
+      "size": 177664,
+      "sha256": "7A5BFE894A43B761F2042F2A35C1E799AAA964B60E33B1ACC55BF8062636F191",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/ndimage/_ni_label.cp312-win_amd64.pyd",
+      "size": 205312,
+      "sha256": "B7DD341165D5CA1960FF96B1D6600822CDD50614F1328537D9311E219AE38D12",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/ndimage/_rank_filter_1d.cp312-win_amd64.pyd",
+      "size": 124416,
+      "sha256": "EB419D67EE29FA9615F01D288B43B8C0288DA67043AA494B481C93B24D92B9D9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/odr/__odrpack.cp312-win_amd64.pyd",
+      "size": 689152,
+      "sha256": "9A83361DE5E9A5C41958EFBA5FADD498EA797EBA8BD7E958440FA5191ED01923",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_bglu_dense.cp312-win_amd64.pyd",
+      "size": 173568,
+      "sha256": "3168DF9F9C5A3BA0EF428C1C5CA13A6FCED1A164B4D31CC4D71ACA1BAF58F50F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_direct.cp312-win_amd64.pyd",
+      "size": 70656,
+      "sha256": "6EA9F33C61AA3009EB557DB94BC80C74B8B25947553A9950BF4EF1E4C4CC372E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_group_columns.cp312-win_amd64.pyd",
+      "size": 1033216,
+      "sha256": "A3EE6C6801009F84B3AA8A980C83A0B1983D33FCF944144CDA3CDA691ECCA43B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_highspy/_core.cp312-win_amd64.pyd",
+      "size": 6443520,
+      "sha256": "99D5C437BCA5EE91C8785721FE69B235B6B348CFF9C27A7436501F4CC419BAAD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_highspy/_highs_options.cp312-win_amd64.pyd",
+      "size": 1278464,
+      "sha256": "98ACB3F762673688FC402E893D3313D267733135F0E1C07EF508CBCDB4B2AD8F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_lbfgsb.cp312-win_amd64.pyd",
+      "size": 171520,
+      "sha256": "9D087101AADC47B4AC09332433EDCC3BE64DE36A135ACC7C728F079C3AF9EBEA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_lsap.cp312-win_amd64.pyd",
+      "size": 177664,
+      "sha256": "F8FF7561BD1EA3027C809FC804C8B1316376E589D12AEF3A1EBCB2A6D2C3D18D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_lsq/givens_elimination.cp312-win_amd64.pyd",
+      "size": 70656,
+      "sha256": "22553B97F9E3C32F5FBBC1B8B9C5C4A4E0251F441366472844A824F01AE63021",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_minpack.cp312-win_amd64.pyd",
+      "size": 124928,
+      "sha256": "95B27ADF583CB4C0D660141ADBA5D179B9DF4A42474B2FF230D598673794FAB4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_moduleTNC.cp312-win_amd64.pyd",
+      "size": 145920,
+      "sha256": "0E57C01521068ABF89C818E42693FFB20612FF9319D6942D490C4FD6A48873E2",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_pava_pybind.cp312-win_amd64.pyd",
+      "size": 317952,
+      "sha256": "03CFA01EF5ED5829057E629497CC052E83EB9729A95A244E6FDBEA66EB8DADD0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_slsqplib.cp312-win_amd64.pyd",
+      "size": 172544,
+      "sha256": "0174A3E1849CB4312B17FA6D6FE55DE618A02C94EC9F7D9B12199270C6FAAC75",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_trlib/_trlib.cp312-win_amd64.pyd",
+      "size": 206848,
+      "sha256": "EC5EDBBFA97F3DC4A1F2E155BCF350CA6B25AD238E486BA72DA2FEF46EA42FF1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/_zeros.cp312-win_amd64.pyd",
+      "size": 23040,
+      "sha256": "001213B4192A7427197626C5A7AC86D9E2C1FD7512BE56A495CB192A66BBD4ED",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/optimize/cython_optimize/_zeros.cp312-win_amd64.pyd",
+      "size": 78848,
+      "sha256": "40CC706E7EEC0865E3892E0B669CD99728C4B886F31C46F43085D5D21143753A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/signal/_max_len_seq_inner.cp312-win_amd64.pyd",
+      "size": 1006592,
+      "sha256": "687669B40D0DA549BF08E6313CA075CAB60A4467E0D7AD2CF72CE48D696E14A9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/signal/_peak_finding_utils.cp312-win_amd64.pyd",
+      "size": 148480,
+      "sha256": "8A7A0344794F64468036AF28767F601C9B42421C44DBEA271E885BD752E92F97",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/signal/_sigtools.cp312-win_amd64.pyd",
+      "size": 126976,
+      "sha256": "6A28E8AB89BFBF6D1AD7A53AADAD4F21407B82553F1CC46ADC1994F51A84AFCD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/signal/_sosfilt.cp312-win_amd64.pyd",
+      "size": 106496,
+      "sha256": "E83C7DB9488406099A1E6727DE2F85EEB4AEA67AB00E1A9A998513A5AD067C55",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/signal/_spline.cp312-win_amd64.pyd",
+      "size": 63488,
+      "sha256": "ED3E2C3B7DCAF74539455D432C0200D2F72698D6190671301C83E8E067D716E6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/signal/_upfirdn_apply.cp312-win_amd64.pyd",
+      "size": 199680,
+      "sha256": "6E630A041FE96EDE5C855705B1D56F1A0AA4E35FBC717BCA9D19C003FB3ADE39",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/_csparsetools.cp312-win_amd64.pyd",
+      "size": 483840,
+      "sha256": "356E21967B04D9D9C97FDD602BE3E6B94F208511D6B86FE2CAF5464EA87BDDD8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/_sparsetools.cp312-win_amd64.pyd",
+      "size": 4114944,
+      "sha256": "1D507BE93679E2A8DC12C2B64A3A59A074C140460AB5BA8D40A7B5BDF36202FB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/csgraph/_flow.cp312-win_amd64.pyd",
+      "size": 168960,
+      "sha256": "E512929F71F152921590077EA3F6CB2598FBE68A0D5CEA0F328DA738D1CAC7CE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/csgraph/_matching.cp312-win_amd64.pyd",
+      "size": 175104,
+      "sha256": "D6C4FD5D1C7C31EFAEA8FDF5F72E887DE90BEB8F6B33B2F1AFEC79ABE60436EF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/csgraph/_min_spanning_tree.cp312-win_amd64.pyd",
+      "size": 104448,
+      "sha256": "5E116133BF8CEBF1DE481CB2DCAD3E1C4EAA1483B2C09E8EBF061CD30E988FE9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/csgraph/_reordering.cp312-win_amd64.pyd",
+      "size": 150528,
+      "sha256": "4E3333DF00B90C717C37B1A3EBE14D8C99BCE8826B2B8B3C98F53B2DD8240B79",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/csgraph/_shortest_path.cp312-win_amd64.pyd",
+      "size": 544256,
+      "sha256": "D2D2817F778F160420AB56FF9F727321795BB8DCCE2276FE9AF43DCD51CCEDA2",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/csgraph/_tools.cp312-win_amd64.pyd",
+      "size": 155136,
+      "sha256": "BBE80EA9F718DC39CC4B18654371C6E924FAFAF74C8CBA588BA2723CE30AE9CD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/csgraph/_traversal.cp312-win_amd64.pyd",
+      "size": 344576,
+      "sha256": "1817674C68D6DB6F67B7B0343CAE803FB789B9410D13DB53B3D6B64A1CED6715",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/linalg/_dsolve/_superlu.cp312-win_amd64.pyd",
+      "size": 542208,
+      "sha256": "075D7AB28C49252F4EE5980CE9AE5CA804C6859649F650405813FF8649368E17",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/linalg/_eigen/arpack/_arpacklib.cp312-win_amd64.pyd",
+      "size": 339968,
+      "sha256": "F532CAB33E8EE89EEF19E8A3E2BD31485487C4B172BEAF52446F2BD2AF3B110C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/sparse/linalg/_propack.cp312-win_amd64.pyd",
+      "size": 288768,
+      "sha256": "7F8F73CC897677EF5825214F3A26D56F266C55EFA45FDECEB0C733A1956DB096",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/spatial/_ckdtree.cp312-win_amd64.pyd",
+      "size": 1523200,
+      "sha256": "8894F6D534E6D514926A8272EB3A1088C02502A921E1CD890390865097ED4813",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/spatial/_distance_pybind.cp312-win_amd64.pyd",
+      "size": 1382912,
+      "sha256": "D42A4996F4AA38699D8F148571A5360704801F3C0525FAE4489F6D040A283B51",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/spatial/_distance_wrap.cp312-win_amd64.pyd",
+      "size": 107008,
+      "sha256": "4F46B39F8DA613B30E99174CE294069E8F14F86DF38E6BB2A0C0D5481D92DFBE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/spatial/_hausdorff.cp312-win_amd64.pyd",
+      "size": 95744,
+      "sha256": "F2CD4AB4BDD825A5672A83DF4F0B71FD80CF19954373C692A1E4916622BB14A9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/spatial/_qhull.cp312-win_amd64.pyd",
+      "size": 846336,
+      "sha256": "28F1C8B17398C7066E30EA40C6B035E47EF65039C503EB635307D0337144E333",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/spatial/_voronoi.cp312-win_amd64.pyd",
+      "size": 85504,
+      "sha256": "5609F28D114B61CF12E1613DA4C9072ED5EBBE400D65D38F17C79D8D9B835C1A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/spatial/transform/_rigid_transform_cy.cp312-win_amd64.pyd",
+      "size": 242688,
+      "sha256": "8DE630DFC038D90734A7F027BCEB530BCD4CD41F713CA1A06ECADE83511041AD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/spatial/transform/_rotation_cy.cp312-win_amd64.pyd",
+      "size": 557568,
+      "sha256": "4F68115DAD53DA6A532A54D81E334931F14455E523A3FE78CAF1523F1FEAD01E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/_comb.cp312-win_amd64.pyd",
+      "size": 46080,
+      "sha256": "82ADA506ECA2932774300CC9012EADF31875DA5BA1AD8CD6E096621AC881D16A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/_ellip_harm_2.cp312-win_amd64.pyd",
+      "size": 139264,
+      "sha256": "D543824C8E47D5C0AB9097D590425845099B6CBAE5E293630375D36CE8E286E0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/_gufuncs.cp312-win_amd64.pyd",
+      "size": 1515008,
+      "sha256": "2BA405A2ECD205798BEDC38CDE6245ECEFF1555939D3405C71A5C773A4A76CAA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/_specfun.cp312-win_amd64.pyd",
+      "size": 294400,
+      "sha256": "92F64CC95773EA0B05C570004AB74D85415E513949536F874A4D7B214AD40794",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/_special_ufuncs.cp312-win_amd64.pyd",
+      "size": 2292224,
+      "sha256": "B8AB31CC0EFDC8EDB2B54051344D36EEDDBF45B326A462F20666E33369E626A5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/_test_internal.cp312-win_amd64.pyd",
+      "size": 93696,
+      "sha256": "BA136BEE38B3FCA732CF2DC50649F3535A32670F13C6966CEF2B3D8CF0EE59C9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/_ufuncs.cp312-win_amd64.pyd",
+      "size": 1398784,
+      "sha256": "6ECA0912FDBC826E8779E604C08F19CDFFBB6D6B60F1B198AD31CDC99E58D339",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/_ufuncs_cxx.cp312-win_amd64.pyd",
+      "size": 2404864,
+      "sha256": "F89DA2936994DF638B028977E664F50AAD6A48A999D18AE5F7BF519D5B5A2479",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/special/cython_special.cp312-win_amd64.pyd",
+      "size": 2196480,
+      "sha256": "7708B736984C88478AE991D5A71C649FD93B50F868F793B455B141CD1F2C0976",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_ansari_swilk_statistics.cp312-win_amd64.pyd",
+      "size": 107008,
+      "sha256": "145CFE092095639CF1DBAA516F999DBB04BBD05A997858563BCCE8B9C84BD37E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_biasedurn.cp312-win_amd64.pyd",
+      "size": 349696,
+      "sha256": "EBFDF10213B9D76455807F767D614B9D5DBBE1D2070CDA62A69DF6156959E934",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_levy_stable/levyst.cp312-win_amd64.pyd",
+      "size": 51200,
+      "sha256": "2DE6BCECFEE01E58636C7B081810C25AAC7D8D05933111E90AFDD8B2C4A07B4F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_qmc_cy.cp312-win_amd64.pyd",
+      "size": 278528,
+      "sha256": "1CF44A4B588797FD7D60BBDD51CDD9EDDE76BDC792D6179E6F69CB42490C308E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_qmvnt_cy.cp312-win_amd64.pyd",
+      "size": 128000,
+      "sha256": "555DE14ACBDE9924146C2B20E8DDABDBCB86E88591D7A3CC6A4B3B34310150C0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_rcont/rcont.cp312-win_amd64.pyd",
+      "size": 109568,
+      "sha256": "3F757EF287D8171155CD0557B13AD1E8C9B3F05CC3885B3AACEB9DBDC4A0EF15",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_sobol.cp312-win_amd64.pyd",
+      "size": 192512,
+      "sha256": "EB481E44503E8B1720102539A6D6B93FCC8BBC63E570851DC5A6A08CA3CF0287",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_stats.cp312-win_amd64.pyd",
+      "size": 484352,
+      "sha256": "D32A2011E311B1E269EC5277C14C1E6E8A88A973C9915F8CDEA739E362074BD0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_stats_pythran.cp312-win_amd64.pyd",
+      "size": 1107968,
+      "sha256": "60A27E71341812D0FFA05CBB3B35167B5429D9DB90AC28063F1ABDF76DFE028A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/scipy/stats/_unuran/unuran_wrapper.cp312-win_amd64.pyd",
+      "size": 1262080,
+      "sha256": "DB29ADA784CFE6F9539AA2BF93AA42F489CDAD011B55591DFA503F42CF269AB8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/.libs/msvcp140.dll",
+      "size": 642720,
+      "sha256": "639342EA9A67C0009122238CE070A8257E2E04D367D627509FEC29F8442AFB42",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/.libs/vcomp140.dll",
+      "size": 213072,
+      "sha256": "F96F3A14D88D8846F31F3AB38A490304CE7D6E4F70FAE4304C63E59C7AEA2D30",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/__check_build/_check_build.cp312-win_amd64.pyd",
+      "size": 28672,
+      "sha256": "7150A550E19262F662768B25DA8A255EBE98DB6E7093D86183BE87CD5B862FB0",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/_cyutility.cp312-win_amd64.pyd",
+      "size": 128512,
+      "sha256": "36668A85066F4AA3276B27AB5C7904ACEC024FDA078E296F431D34131F63775B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/_isotonic.cp312-win_amd64.pyd",
+      "size": 90624,
+      "sha256": "A311C0562395FC16E68D617CA96D3C09113304340842A7901642628045107CBF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/_loss/_loss.cp312-win_amd64.pyd",
+      "size": 1312768,
+      "sha256": "BB1BA3CC4889E163F1110FC3E36A455ACC466EA5D004341B5A8484EB3270DFFF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_dbscan_inner.cp312-win_amd64.pyd",
+      "size": 43520,
+      "sha256": "D0D823DBC3223A5FE428081631268015FFEF921C29D5498BF85783AE41A8C9ED",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_hdbscan/_linkage.cp312-win_amd64.pyd",
+      "size": 89600,
+      "sha256": "389F894D712908F39AB15FE93DE63479D34B1FEC0D03BB5C718E20580993DA5D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_hdbscan/_reachability.cp312-win_amd64.pyd",
+      "size": 144896,
+      "sha256": "DA750E7B1D624399317A9A589EF5C500E081A73C2BC65BB5C77E6BBE835C1AFC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_hdbscan/_tree.cp312-win_amd64.pyd",
+      "size": 172032,
+      "sha256": "7F217D88D1BD65CC751642C8195CD496FEEEACF02D170F87014E68DA2A5139DE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_hierarchical_fast.cp312-win_amd64.pyd",
+      "size": 117248,
+      "sha256": "DD4285D0592B3C1F4DB58C98ABE0D75C73D2FFCB3F185343D2CD1090053A1B5A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_k_means_common.cp312-win_amd64.pyd",
+      "size": 195584,
+      "sha256": "0A2CC3827EDA6419E6A8ED68CD82C10A2C83A5CA44CAFC08461F03B7DEDF0C96",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_k_means_elkan.cp312-win_amd64.pyd",
+      "size": 215552,
+      "sha256": "EE13277290EBC01511B922ADDF7E2C2B2F3ACE5726F72C2C04CFC6866F4A8060",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_k_means_lloyd.cp312-win_amd64.pyd",
+      "size": 141824,
+      "sha256": "CE43521D35763B556B967D8A16552928B188178A6405ABFB9E4005E90EC0F4A6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/cluster/_k_means_minibatch.cp312-win_amd64.pyd",
+      "size": 99840,
+      "sha256": "A538997BFC96AC9A39A31F4065C085F1E04F7949B2F62BFCFEBB296330C0E131",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/datasets/_svmlight_format_fast.cp312-win_amd64.pyd",
+      "size": 269312,
+      "sha256": "8E5F0C3B89BBE319A7B635BE76FBFA2C45220D52F333A9A030CFE4D5CBEAB72E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/decomposition/_cdnmf_fast.cp312-win_amd64.pyd",
+      "size": 59904,
+      "sha256": "30F9B8817583E1603B68E72C26F68AD959EDE46DA8598B1936C0D480231644EE",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/decomposition/_online_lda_fast.cp312-win_amd64.pyd",
+      "size": 83968,
+      "sha256": "E2F94CC12476A64594455C9C9C95E58D642509384FF9FCB37E48E9DA4E1B0BB8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/ensemble/_gradient_boosting.cp312-win_amd64.pyd",
+      "size": 72192,
+      "sha256": "BF5578C4FCBDA0EEFDA63CF0E59FE0F63A84953BF6892FE3880512452990BD61",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/_binning.cp312-win_amd64.pyd",
+      "size": 43008,
+      "sha256": "A583C8B6F017E19E8B4DCA031BE7F56A88ED11E0FEBD00F66B0CF5B0953AF759",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/_gradient_boosting.cp312-win_amd64.pyd",
+      "size": 48640,
+      "sha256": "F34A140C4F625FF924542ED17CA55BCF32AF043DB56D4AC8AAD98BEB06A9CE53",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/_predictor.cp312-win_amd64.pyd",
+      "size": 66560,
+      "sha256": "FA524CA7BC41B84AE126D23968C727487F4D0A1718FE4ADBCA6DD996A3AF810C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/common.cp312-win_amd64.pyd",
+      "size": 32256,
+      "sha256": "56A592E612341C2DC8DA76FF976C97D443B06CC3C1173BA51CFF8F637D10CE3E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/histogram.cp312-win_amd64.pyd",
+      "size": 126976,
+      "sha256": "80506C76ED9F4111D7B6D7E6684C7CEEAD1162F59E0F29362BD69F31B1B936AD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/ensemble/_hist_gradient_boosting/splitting.cp312-win_amd64.pyd",
+      "size": 137728,
+      "sha256": "827DEF82A309C3CAF5740893E15562F858AC15536077C77359873375C12D566B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/feature_extraction/_hashing_fast.cp312-win_amd64.pyd",
+      "size": 60416,
+      "sha256": "C63E6FFF3793AF1459F00E2FD46A99B0FAB43BBAE8E7DC8A23CA6ECB82981695",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/linear_model/_cd_fast.cp312-win_amd64.pyd",
+      "size": 309760,
+      "sha256": "F95BDAB8FE77679C062557CB8B427F3A7EDA45796E9D778304DD8B5BB442CD1D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/linear_model/_sag_fast.cp312-win_amd64.pyd",
+      "size": 97280,
+      "sha256": "49D21BC300D5FF1DC95A08FEEC193A8D540AB7C0AF3BBF328BD9AE5C44A459A5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/linear_model/_sgd_fast.cp312-win_amd64.pyd",
+      "size": 139776,
+      "sha256": "A40A93AD43AE8888733BBD171BD321FB2245CB049CD836A93E3559DB00DC3464",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/manifold/_barnes_hut_tsne.cp312-win_amd64.pyd",
+      "size": 64512,
+      "sha256": "E272C5632959D2D0012BADE0A95F711C725E96100B83623D5E01A08C8C6D476C",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/manifold/_utils.cp312-win_amd64.pyd",
+      "size": 47616,
+      "sha256": "D6D7C8D4558432F4DFEA6C58AE3F6764DF30D86D59232635C6B8782402CB5D5D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_dist_metrics.cp312-win_amd64.pyd",
+      "size": 387584,
+      "sha256": "841E0611C4733727F66F8AF31E228B43C397A603E2946AFD4089853A6CE5A2C4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_argkmin.cp312-win_amd64.pyd",
+      "size": 126976,
+      "sha256": "84C040B23D5B22C3683E2606D47B40D6FDA5DA97C13CBA4926098CDE83880B0F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_argkmin_classmode.cp312-win_amd64.pyd",
+      "size": 85504,
+      "sha256": "826F75C253F07171C25E768EB69E68A5DD6EB12528E7B46B663271B469AD6835",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_base.cp312-win_amd64.pyd",
+      "size": 108544,
+      "sha256": "CD5567DD02CC1ED037CC406F18ADB6590C26757664B631535401CD78DF40A595",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_datasets_pair.cp312-win_amd64.pyd",
+      "size": 198656,
+      "sha256": "49EA248C1204DFAAD0646DF3E78B12A89C8B6B6982729DE43730BB989A6DB44B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_middle_term_computer.cp312-win_amd64.pyd",
+      "size": 206848,
+      "sha256": "4455A516DB14499775B26F9EA2A13FE70E50F99297E682BB04C1D7EFE544C8AF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors.cp312-win_amd64.pyd",
+      "size": 158720,
+      "sha256": "2311A7520BAFE5420010C1F45F793736B8296493A1820FF7D39F5D055B09121A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors_classmode.cp312-win_amd64.pyd",
+      "size": 93696,
+      "sha256": "41C84D9AD605D77A041D1579E198826081BAEA73E4EA431431C82780DD53C869",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/_pairwise_fast.cp312-win_amd64.pyd",
+      "size": 84480,
+      "sha256": "7BF407835E0951E98BB4CAC079113B446D5AC77C602701AFCC6E5373413DFE74",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/metrics/cluster/_expected_mutual_info_fast.cp312-win_amd64.pyd",
+      "size": 56320,
+      "sha256": "1A6FAA1789B6DAE2CC2E2ABEDCFB609960E3831E90B1611249102BF7EC681FF6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/neighbors/_ball_tree.cp312-win_amd64.pyd",
+      "size": 378880,
+      "sha256": "D3FE5F5412C5990BC24BF6CCD6B44D176617DD578BEDA1396946299ADD0452CA",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/neighbors/_kd_tree.cp312-win_amd64.pyd",
+      "size": 379392,
+      "sha256": "4E4078DD17163A261C370104717D1D4DDA74321A017581FC137C3898628B5D76",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/neighbors/_partition_nodes.cp312-win_amd64.pyd",
+      "size": 25088,
+      "sha256": "6B6A173C64C6229D2DA65420D6FDD6D24C40D5FC9269C02ECE86E45E44C73BBD",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/neighbors/_quad_tree.cp312-win_amd64.pyd",
+      "size": 111616,
+      "sha256": "065D42A4ED3DC39561D062229089FDD60277B183D4F87699A45005D5AA3CC9B1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/preprocessing/_csr_polynomial_expansion.cp312-win_amd64.pyd",
+      "size": 211456,
+      "sha256": "8274ED987527F143763180F84734079C184817165C1ABD8D47FD14BD4FC820A5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/preprocessing/_target_encoder_fast.cp312-win_amd64.pyd",
+      "size": 253952,
+      "sha256": "2EFE881552594ED9EE2013606DBC06C11B4510C421435A08305FA4AA026DED80",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/svm/_liblinear.cp312-win_amd64.pyd",
+      "size": 114176,
+      "sha256": "547B99771DE350D78BD1B6F03E2C7B9B7B4F79B8A4D3220BCBFEAA786E2C32E5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/svm/_libsvm.cp312-win_amd64.pyd",
+      "size": 246272,
+      "sha256": "41CB6066EB3BC37C69449DFDE75D698F3D1BCBE4F1AC9A4A876273E7BA6A622E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/svm/_libsvm_sparse.cp312-win_amd64.pyd",
+      "size": 199680,
+      "sha256": "7171083403AD80FF23479895FDD3B61BA4F8FEB3C5AA50E5F059A65C4B0479DC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/svm/_newrand.cp312-win_amd64.pyd",
+      "size": 38912,
+      "sha256": "FB328A3AC6D553E5B84EB8BE2F174F71F89D1CF231DC348CC8296FD280D1A1F8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/tree/_criterion.cp312-win_amd64.pyd",
+      "size": 156672,
+      "sha256": "518624B854974BF2D2C63271B5AB99FB784305D9038C56278131E7B830994A8B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/tree/_partitioner.cp312-win_amd64.pyd",
+      "size": 117760,
+      "sha256": "419F2CE9EBBD25CF590D64AE9FDEAEB13CD05E43527C3DA0A6EB4F28F6F62DBB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/tree/_splitter.cp312-win_amd64.pyd",
+      "size": 90624,
+      "sha256": "EAA68085AFFEE187A52551178D0B68E3C843572B2581187E02F9B6EFD9CEC069",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/tree/_tree.cp312-win_amd64.pyd",
+      "size": 285184,
+      "sha256": "7AB19627F18AE6F01432087736022D02D9CD82247BC13BC85C8A3FF3AB90BA9E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/tree/_utils.cp312-win_amd64.pyd",
+      "size": 64512,
+      "sha256": "E05DBB1DA41D1CE6E094ED74B1B9ED90CD280A945350F96C62CF033700BC2BC2",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_bitset.cp312-win_amd64.pyd",
+      "size": 45056,
+      "sha256": "0D6EBFF490D1729DC4F0F0697046D50FD3A6E948C8FD1A1DB59785E9A3D82255",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_cython_blas.cp312-win_amd64.pyd",
+      "size": 148992,
+      "sha256": "F44998E1EC5EC0810B6A88ACA599115533165CE489E839E12248BD95A56E4857",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_fast_dict.cp312-win_amd64.pyd",
+      "size": 91136,
+      "sha256": "D351C53A524B4115E042521D30A468D847DB873387007F45B6D34C0CC094AE2E",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_heap.cp312-win_amd64.pyd",
+      "size": 18432,
+      "sha256": "5AA5523F148682441343577455D2232CEF3E89F1B07A65122D92C4E7442AA583",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_isfinite.cp312-win_amd64.pyd",
+      "size": 58368,
+      "sha256": "BBACE3B364CEB60FEF5533EA148D94A37F1C8D1A43515A306B3B572343A67E18",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_openmp_helpers.cp312-win_amd64.pyd",
+      "size": 43520,
+      "sha256": "2CE9ED438A9A56933BF2905D330D5F8DEEA10F61FA1708079E62C7A0703BFF99",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_random.cp312-win_amd64.pyd",
+      "size": 111616,
+      "sha256": "CB5B19DB12BE7360CB369D705C3AAF1E0F7795A54BB30C1F55C54A64217B5D20",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_seq_dataset.cp312-win_amd64.pyd",
+      "size": 118784,
+      "sha256": "794830C1298BF4CE8DA39CFD89358A9F32154FF77B935F9D2A19533CD57ADDE4",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_sorting.cp312-win_amd64.pyd",
+      "size": 58368,
+      "sha256": "524A6417D0CF8E98C1C745146B6894755390DFF3002AEA76B2A83B2508B5EA03",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_typedefs.cp312-win_amd64.pyd",
+      "size": 75776,
+      "sha256": "B400A6F803FE31B78EF83E2FA95465DAE442DD42021BB8635F66336FE8A519D7",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_vector_sentinel.cp312-win_amd64.pyd",
+      "size": 95744,
+      "sha256": "ED6721B3407C8D10CA9C928B36E7BF976E3F7CC72AEF95336D84C4154D2197C5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/_weight_vector.cp312-win_amd64.pyd",
+      "size": 50688,
+      "sha256": "B8F0917245117C19D73FDF6D9BB77E7CAA816C545EE8EF22BB4EB02C4F73D630",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/arrayfuncs.cp312-win_amd64.pyd",
+      "size": 87552,
+      "sha256": "800B1979161F9A223BCC6880DFAEF441D571A4BEA3A77AC84FB4DF62D558EAB8",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/murmurhash.cp312-win_amd64.pyd",
+      "size": 61440,
+      "sha256": "F6F5B6ABB690A46759867AF23FE0CBDE6414780218CF76A963AA875056F33E8D",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/sklearn/utils/sparsefuncs_fast.cp312-win_amd64.pyd",
+      "size": 485376,
+      "sha256": "4FFAD48859606CFEFE5AEE0B511A93CDC1B753D21CCBFBBC2E7EB66177D44952",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/soxr/soxr_ext.pyd",
+      "size": 354304,
+      "sha256": "17850A2A3AF1C7F317A13AB5065711E9E40AC3A92CA17FEFB6E4BDA58B7AD908",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/tokenizers/tokenizers.pyd",
+      "size": 7095296,
+      "sha256": "4CCC571EE71AEF83F4A7F362213CAD04E309FC8C679B7C4119509D26313FDBF6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/_C.cp312-win_amd64.pyd",
+      "size": 10240,
+      "sha256": "597388DF7A1D6E76ACC2F6C16251F3134FE5BEE6174AF9FF71EE50A860CE9461",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/bin/asmjit.dll",
+      "size": 358912,
+      "sha256": "CFC690CC4684A5E27316E5FA263C86049D7EF9F5545D9FEC27E36ED4079FA6CF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/bin/fbgemm.dll",
+      "size": 4961280,
+      "sha256": "5C5EADB5D247929B860719CD3F1897BC7A7E7FD51516DD4E430BAEAD518ADB18",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/asmjit.dll",
+      "size": 358912,
+      "sha256": "CFC690CC4684A5E27316E5FA263C86049D7EF9F5545D9FEC27E36ED4079FA6CF",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/c10.dll",
+      "size": 1010176,
+      "sha256": "439C5B79F5C9BB403E86C5101F718DB88BBACB4DBB1D18F3669E5F39CC090901",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/c10_cuda.dll",
+      "size": 389120,
+      "sha256": "8D593F29AB150812C88ABBC5D62D0B8788AAE7F18F9D3D60DF02B0E8A0CA8433",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/caffe2_nvrtc.dll",
+      "size": 16384,
+      "sha256": "D935B99ED5A9A18765A46B1A3431E18774A77FB2AB8051FC439D3D0548E8ABDD",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cublas64_12.dll",
+      "size": 113712640,
+      "sha256": "0A60A7ECBF906F7F3842826FECAF412F1587FF6269729339245A1EC224364161",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cublasLt64_12.dll",
+      "size": 692441600,
+      "sha256": "A21DDFC1C9CD090AB07D2C6AAD235AA4F15FE60FE896D5DB28ADF7A279C09EF3",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudart64_12.dll",
+      "size": 573952,
+      "sha256": "9D9B868955149875AC4EF43442AAAA8913D4A7B3E4D6DD60EE871626AA045768",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudnn64_9.dll",
+      "size": 265760,
+      "sha256": "3568726E0B6255A88F8E3D0DD6536BBA7E0E4D7F793A668E5D2165957FBA5387",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudnn_adv64_9.dll",
+      "size": 326072352,
+      "sha256": "063C988638E3C5F935507360013209C448070407A854885A2CDD8E707389CEF0",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudnn_cnn64_9.dll",
+      "size": 4254776,
+      "sha256": "E9217E4EA5060B12E452CC3A27898848C1E6E2879C6082F4D8D1CFE61C6A36FB",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudnn_engines_precompiled64_9.dll",
+      "size": 528766000,
+      "sha256": "9D1FF785535D91D4074448CD19538662C087D7D60AD7B3CDC49C7BA885E34A21",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudnn_engines_runtime_compiled64_9.dll",
+      "size": 24718368,
+      "sha256": "88C87BE6A55902768D6D73F7B40A0077459194FABC064485C1AF7050587DA63D",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudnn_graph64_9.dll",
+      "size": 2199608,
+      "sha256": "8FB2DAD5EF130661CCF464F7D062C1500D4186E54A30217392474A58D1A255C5",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudnn_heuristic64_9.dll",
+      "size": 60222000,
+      "sha256": "9E5507F112CD45BA1CE96EBFE864895EBC00B16E8FDA94055C2DED431C4A7646",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cudnn_ops64_9.dll",
+      "size": 116958752,
+      "sha256": "035C07683B4A5E7C56CE92029CA334F1335C77B4F006F43CBDD193DC4B5A6D99",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cufft64_11.dll",
+      "size": 276121088,
+      "sha256": "619FCB005C8A18FFAD478FF68B7A9CD154FA170E835DCE9D41FF4FC0C0692113",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cufftw64_11.dll",
+      "size": 163328,
+      "sha256": "DD778BC18C2050C937279656CDBBDD2A37623EA5BF38C09EBCF6451771B7FBE3",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cupti64_2025.1.0.dll",
+      "size": 4482632,
+      "sha256": "4E6A6CFE76CF5C56EF6D3C49D41747266AF561F890A6926CB7E2C5FE75D3172B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/curand64_10.dll",
+      "size": 71955456,
+      "sha256": "FEC6EA4051B892C94F450A35D7DD6844D5D59564FED2A174A273862E627DB143",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cusolver64_11.dll",
+      "size": 220286976,
+      "sha256": "AE41C92C426BC0390B25A2F362A66C81A3EF7E1211BCFBCA54ABCD1910DBA948",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cusolverMg64_11.dll",
+      "size": 151604736,
+      "sha256": "419C4D60152069490716532D7ACAA7DB9B06A19D9972DD2CAE1E2DE8905886D7",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/cusparse64_12.dll",
+      "size": 385082880,
+      "sha256": "6D885E2BC6C7F50EED34A649491C4F44CE68EE2BA79CA9B901BDA4795B9811B1",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/fbgemm.dll",
+      "size": 4961280,
+      "sha256": "5C5EADB5D247929B860719CD3F1897BC7A7E7FD51516DD4E430BAEAD518ADB18",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/libiomp5md.dll",
+      "size": 1602416,
+      "sha256": "15E6F874A53CB54A8E266099C8DA92484C6F50301D117F9A5443846E9ECE90B5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/libiompstubs5md.dll",
+      "size": 43888,
+      "sha256": "92BE85F03B359588D69D68B090880551C222E4A3837B1D2DEDEDE767C3B6BE2F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/nvJitLink_120_0.dll",
+      "size": 77834752,
+      "sha256": "4BC81414F0C91119061AA1207D329CEB7F94959A647F865A3C44E23FB27C7907",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/nvrtc-builtins64_128.dll",
+      "size": 6356480,
+      "sha256": "96A28201DBFFD4EFF6DC93F310417B981BF7A141D46F2839036F5DBFD83B33AE",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/nvrtc64_120_0.alt.dll",
+      "size": 86768640,
+      "sha256": "239D04B4263D7E2C50F45D16672F6BBF78EB89E110ADB5AFB36EAB875D126678",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/nvrtc64_120_0.dll",
+      "size": 86702592,
+      "sha256": "EC2A860422B7D0396B45C29A1848FAECC3788041BA52F166F0FC52C1B47E8245",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/nvToolsExt64_1.dll",
+      "size": 48128,
+      "sha256": "0FE54F1B80AD3E44DA2A3D9F0956E7C3903029D6319689CE1C4068F7A20932F3",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/shm.dll",
+      "size": 14848,
+      "sha256": "FFAF0FABC79B697C81DF17577F09E2C8C973B4A066601455900DFF758420B6CB",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/torch.dll",
+      "size": 9728,
+      "sha256": "C53EF9369D2EAF0DF20EB8C2DB1552EEFCF1A77E9822E8E49CCC33A7C33269B9",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/torch_cpu.dll",
+      "size": 252323840,
+      "sha256": "2A41A9813EFE2A343C19822473669C16FB5A33C6546DA9A0AE409B4DC93FC2A1",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/torch_cuda.dll",
+      "size": 1311574528,
+      "sha256": "AD098B2B439331EC4AA170ED895BEE0BF2280B84C5BF8E3563B535850DB922AE",
+      "cuda_related": true
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/torch_global_deps.dll",
+      "size": 9728,
+      "sha256": "B42D9D21976C3E2F2644471E9FDF901C73F028CC3DCAB8B3411863C63719AEBC",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/torch_python.dll",
+      "size": 17246720,
+      "sha256": "B7E5DECA194ACF3A359450CA62C6820CDFC46BF8FC031C494119F94E2DF3396B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/uv.dll",
+      "size": 195072,
+      "sha256": "D6E517084425092066D4B26678320EB60EDF2C79ADE855BD67B829113F999DA6",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torch/lib/zlibwapi.dll",
+      "size": 89088,
+      "sha256": "1F047FAEC08D9A35C304FB4A7CF13853589359A8F7CBFDD48C5D5807712DCF05",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torchaudio/lib/_torchaudio.pyd",
+      "size": 754176,
+      "sha256": "5E67A5DD7475AB10E2CC05A84E8A7B7A4EEDF8BD427C8B37BE2F450BA9128D5B",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torchaudio/lib/libctc_prefix_decoder.pyd",
+      "size": 7079424,
+      "sha256": "66981BFAA4B2E75A37566E0E15EDC9A5FA8DB25A21DFA0A26E732013C5E5C8A5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torchaudio/lib/libtorchaudio.pyd",
+      "size": 4201472,
+      "sha256": "D0E7D4B32E3B6C7197B431137E69ADFE4FCCEBAD52858C21A2873807DC386CD5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torchaudio/lib/pybind11_prefixctc.pyd",
+      "size": 646144,
+      "sha256": "B1577BC2CC19B3C886D8A1DEA4ED63A3DCEC31302E5C3C26F5891D7CD408DD7A",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torio/lib/_torio_ffmpeg4.pyd",
+      "size": 1765888,
+      "sha256": "C67F5292422161A428A432C21EC9625B38D8D60EE1C4B3CAAAB8C64E2C34E29F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torio/lib/_torio_ffmpeg5.pyd",
+      "size": 1765888,
+      "sha256": "7697A2A88ECF3488D2983B65E42E5BA00AB3B88F1A3BECB568541D197FAF4710",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torio/lib/_torio_ffmpeg6.pyd",
+      "size": 1765888,
+      "sha256": "56EC2C881497B74081FEC56EC7211674E6D67347858A42671B4DDF86D8EF8115",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torio/lib/libtorio_ffmpeg4.pyd",
+      "size": 1087488,
+      "sha256": "C6E59036A45F42DFA654ED1182D5D9001D7CCCB54CC33E3FC9434891BAECA2F5",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torio/lib/libtorio_ffmpeg5.pyd",
+      "size": 1087488,
+      "sha256": "DEFDB53E819B5506860F9AB908F5959D0C3DF4615B644DF473084B05B713F776",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/torio/lib/libtorio_ffmpeg6.pyd",
+      "size": 1087488,
+      "sha256": "76772DB4C73581C680C01D4312517084DCA83C1D9E77229350D524291C0A3659",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/yaml/_yaml.cp312-win_amd64.pyd",
+      "size": 253952,
+      "sha256": "4FD0E84F50261ED0886CFFCDD8008B055AF3352546E649C3D741B50EAE1F9B5F",
+      "cuda_related": false
+    },
+    {
+      "scope": "venv",
+      "relative_path": "Lib/site-packages/yarl/_quoting_c.cp312-win_amd64.pyd",
+      "size": 82944,
+      "sha256": "729D917642F071DE55EC31924DF4D180D26FAFA34561B73F035A5FE1BD8EB0C9",
+      "cuda_related": false
+    },
+    {
+      "scope": "tools",
+      "relative_path": "ffmpeg.exe",
+      "size": 52925440,
+      "sha256": "B6A4D917A444790F4C06ADA640C1C0C95AECDE2F8953ED8D0DFB19352500BFCD",
+      "cuda_related": false
+    },
+    {
+      "scope": "tools",
+      "relative_path": "ffprobe.exe",
+      "size": 122135040,
+      "sha256": "2DA5B980A9A14A808F423D181C4ED51C2B8AF11B1366699F3F7EAB0609926F8F",
+      "cuda_related": false
+    },
+    {
+      "scope": "base_python",
+      "relative_path": "python.exe",
+      "size": 104952,
+      "sha256": "4D6F5F81A4BCA11191C4C7C6B43632694D0A4CE74E068619D8FDC161D469859A",
+      "cuda_related": false
+    },
+    {
+      "scope": "base_python",
+      "relative_path": "python312.dll",
+      "size": 6945272,
+      "sha256": "9A0E3435AAA680D868150F87AB3E388AD2EEBC22F87E036155C7B4EDA8CD2120",
+      "cuda_related": false
+    },
+    {
+      "scope": "base_python",
+      "relative_path": "vcruntime140.dll",
+      "size": 120400,
+      "sha256": "052AD6A20D375957E82AA6A3C441EA548D89BE0981516CA7EB306E063D5027F4",
+      "cuda_related": false
+    },
+    {
+      "scope": "base_python",
+      "relative_path": "vcruntime140_1.dll",
+      "size": 49776,
+      "sha256": "6A99BC0128E0C7D6CBBF615FCC26909565E17D4CA3451B97F8987F9C6ACBC6C8",
+      "cuda_related": false
+    }
+  ]
+}

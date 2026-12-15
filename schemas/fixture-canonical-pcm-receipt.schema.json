@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/fixture-canonical-pcm-receipt.schema.json",
+  "title": "Redacted canonical PCM identity for one private fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "fixture_id", "fixture_receipt_sha256", "audio", "identity_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.fixture-canonical-pcm-receipt/1.0"},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "fixture_receipt_sha256": {"$ref": "#/$defs/sha256"},
+    "audio": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/audioReceipt"},
+      "allOf": [
+        {"contains": {"properties": {"role": {"const": "original_vocal"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "current_cover"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "corrected_guide"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "identity_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "audioReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role", "wav_sha256", "source_sha256", "canonical_pcm_sha256",
+        "byte_size", "sample_rate", "channels", "frame_count"
+      ],
+      "properties": {
+        "role": {"enum": ["original_vocal", "current_cover", "corrected_guide"]},
+        "wav_sha256": {"$ref": "#/$defs/sha256"},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "canonical_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "byte_size": {"type": "integer", "minimum": 1},
+        "sample_rate": {"enum": [44100, 48000]},
+        "channels": {"enum": [1, 2]},
+        "frame_count": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

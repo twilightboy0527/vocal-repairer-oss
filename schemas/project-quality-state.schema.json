@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/project-quality-state.schema.json",
+  "title": "Append-only Phase 2-C quality state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "evaluations", "rankings", "human_reviews", "decisions",
+    "benchmark_runs"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.project-quality/1.0"},
+    "evaluations": {"type": "array", "items": {"$ref": "#/$defs/evaluationRecord"}},
+    "rankings": {"type": "array", "items": {"$ref": "#/$defs/rankingRecord"}},
+    "human_reviews": {"type": "array", "items": {"$ref": "#/$defs/reviewRecord"}},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decisionRecord"}},
+    "benchmark_runs": {"type": "array", "items": {"$ref": "#/$defs/benchmarkRecord"}}
+  },
+  "$defs": {
+    "recordId": {"type": "string", "pattern": "^[a-z]+_[0-9a-f]{32}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "baseRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id", "record_type", "payload", "record_sha256", "created_at", "finalized"
+      ],
+      "properties": {
+        "record_id": {"$ref": "#/$defs/recordId"},
+        "record_type": {
+          "enum": ["EVALUATION", "RANKING", "HUMAN_REVIEW", "DECISION", "BENCHMARK_RUN"]
+        },
+        "payload": {"type": "object"},
+        "record_sha256": {"$ref": "#/$defs/sha256"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "finalized": {"const": true}
+      }
+    },
+    "evaluationRecord": {
+      "allOf": [
+        {"$ref": "#/$defs/baseRecord"},
+        {"properties": {"record_type": {"const": "EVALUATION"}}}
+      ]
+    },
+    "rankingRecord": {
+      "allOf": [
+        {"$ref": "#/$defs/baseRecord"},
+        {"properties": {"record_type": {"const": "RANKING"}}}
+      ]
+    },
+    "reviewRecord": {
+      "allOf": [
+        {"$ref": "#/$defs/baseRecord"},
+        {"properties": {"record_type": {"const": "HUMAN_REVIEW"}}}
+      ]
+    },
+    "decisionRecord": {
+      "allOf": [
+        {"$ref": "#/$defs/baseRecord"},
+        {"properties": {"record_type": {"const": "DECISION"}}}
+      ]
+    },
+    "benchmarkRecord": {
+      "allOf": [
+        {"$ref": "#/$defs/baseRecord"},
+        {"properties": {"record_type": {"const": "BENCHMARK_RUN"}}}
+      ]
+    }
+  }
+}

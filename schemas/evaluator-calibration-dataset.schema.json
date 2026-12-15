@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/evaluator-calibration-dataset.schema.json",
+  "title": "Evaluator calibration dataset preparation manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "dataset_id", "status", "fixture_ids", "evaluator_ids",
+    "records", "threshold_policy", "statistical_claim", "blockers"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.evaluator-calibration-dataset/1.0"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["EMPTY", "PREPARED", "CALIBRATED", "BLOCKED_MISSING_REAL_FIXTURE"]},
+    "fixture_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "evaluator_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "records": {"type": "array", "items": {"type": "object"}},
+    "threshold_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["threshold_source", "calibration_status", "numeric_thresholds_defined"],
+      "properties": {
+        "threshold_source": {"const": "UNKNOWN"},
+        "calibration_status": {"const": "UNCALIBRATED"},
+        "numeric_thresholds_defined": {"const": false}
+      }
+    },
+    "statistical_claim": {"const": "NONE_NO_REAL_OBSERVATIONS"},
+    "blockers": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "BLOCKED_MISSING_REAL_FIXTURE"}}},
+      "then": {
+        "properties": {
+          "fixture_ids": {"type": "array", "maxItems": 0},
+          "records": {"type": "array", "maxItems": 0}
+        }
+      }
+    }
+  ]
+}

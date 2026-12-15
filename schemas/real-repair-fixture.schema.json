@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/real-repair-fixture.schema.json",
+  "title": "Vocal Repairer private real-audio fixture qualification manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "fixture_id", "display_name", "semantic_case", "fixture_status", "audio_present",
+    "repository_storage_permitted", "redistribution_permitted", "rights_status",
+    "original_vocal", "current_cover", "corrected_guide", "target_span",
+    "singer", "lyrics", "phone_sequence", "semantic_span", "coarse_phone_span",
+    "acoustic_contamination_span", "anchors", "blend_span", "donor_metadata",
+    "recording_condition", "acceptance_dimensions", "execution_status"
+  ],
+  "properties": {
+    "schema_version": {"enum": ["vocal-repairer.real-repair-fixture/1.1", "vocal-repairer.real-repair-fixture/1.2"]},
+    "fixture_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "display_name": {"type": "string", "minLength": 1},
+    "semantic_case": {"type": "string", "minLength": 1},
+    "fixture_status": {"enum": ["MISSING_AUDIO", "READY_PRIVATE"]},
+    "audio_present": {"type": "boolean"},
+    "repository_storage_permitted": {"const": false},
+    "redistribution_permitted": {"const": false},
+    "rights_status": {"enum": ["confirmed_private_test", "unknown"]},
+    "source_identity": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/sourceIdentity"}
+      ]
+    },
+    "rights_evidence": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/rightsEvidence"}
+      ]
+    },
+    "provenance": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/provenance"}
+      ]
+    },
+    "original_vocal": {"$ref": "#/$defs/audio"},
+    "current_cover": {"$ref": "#/$defs/audio"},
+    "corrected_guide": {"$ref": "#/$defs/audio"},
+    "target_span": {"$ref": "#/$defs/nullableSpan"},
+    "singer": {"type": ["string", "null"]},
+    "lyrics": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["source_text", "target_text", "language"],
+          "properties": {
+            "source_text": {"type": "string", "minLength": 1},
+            "target_text": {"type": "string", "minLength": 1},
+            "language": {"const": "ja"}
+          }
+        }
+      ]
+    },
+    "phone_sequence": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["phone_set", "source", "target"],
+          "properties": {
+            "phone_set": {"type": "string", "minLength": 1},
+            "source": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "target": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+          }
+        }
+      ]
+    },
+    "semantic_span": {"$ref": "#/$defs/nullableSpan"},
+    "coarse_phone_span": {"$ref": "#/$defs/nullableSpan"},
+    "acoustic_contamination_span": {"$ref": "#/$defs/nullableSpan"},
+    "blend_span": {"$ref": "#/$defs/nullableSpan"},
+    "anchors": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["left", "right"],
+          "properties": {
+            "left": {"$ref": "#/$defs/nullableSpan"},
+            "right": {"$ref": "#/$defs/nullableSpan"}
+          }
+        }
+      ]
+    },
+    "donor_metadata": {"type": ["object", "null"]},
+    "recording_condition": {"type": ["object", "null"]},
+    "acceptance_dimensions": {
+      "type": "array", "minItems": 3, "uniqueItems": true,
+      "items": {"enum": ["pronunciation", "pitch", "timing", "identity", "boundary_naturalness"]}
+    },
+    "execution_status": {"enum": ["open_missing_audio", "ready_private"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"fixture_status": {"const": "MISSING_AUDIO"}}},
+      "then": {
+        "properties": {
+          "audio_present": {"const": false},
+          "execution_status": {"const": "open_missing_audio"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"fixture_status": {"const": "READY_PRIVATE"}}},
+      "then": {
+        "allOf": [
+          {"$ref": "#/$defs/readyFixture"},
+          {"properties": {"execution_status": {"const": "ready_private"}}}
+        ]
+      }
+    },
+    {
+      "if": {"properties": {"schema_version": {"const": "vocal-repairer.real-repair-fixture/1.2"}}},
+      "then": {
+        "required": ["source_identity", "rights_evidence", "provenance"],
+        "allOf": [
+          {
+            "if": {"properties": {"fixture_status": {"const": "MISSING_AUDIO"}}},
+            "then": {
+              "properties": {
+                "source_identity": {"type": "null"},
+                "rights_evidence": {"type": "null"},
+                "provenance": {"type": "null"},
+                "original_vocal": {"$ref": "#/$defs/missingAudioV12"},
+                "current_cover": {"$ref": "#/$defs/missingAudioV12"},
+                "corrected_guide": {"$ref": "#/$defs/missingAudioV12"}
+              }
+            },
+            "else": {"$ref": "#/$defs/readyFixtureV12"}
+          }
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "nullableSpan": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["start_sample", "end_sample", "sample_rate"],
+          "properties": {
+            "start_sample": {"type": "integer", "minimum": 0},
+            "end_sample": {"type": "integer", "minimum": 1},
+            "sample_rate": {"enum": [44100, 48000]}
+          }
+        }
+      ]
+    },
+    "audio": {
+      "type": "object", "additionalProperties": false,
+      "required": ["filename", "private_path", "rights_owner", "source", "sha256", "byte_size", "sample_rate", "channels", "internal_testing_permitted", "public_distribution_permitted"],
+      "properties": {
+        "filename": {"type": ["string", "null"]},
+        "private_path": {"type": ["string", "null"]},
+        "rights_owner": {"type": ["string", "null"]},
+        "source": {"type": ["string", "null"]},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9A-F]{64}$"},
+        "source_sha256": {"type": ["string", "null"], "pattern": "^[0-9A-F]{64}$"},
+        "byte_size": {"type": ["integer", "null"], "minimum": 1},
+        "frame_count": {"type": ["integer", "null"], "minimum": 1},
+        "sample_rate": {"type": ["integer", "null"], "enum": [44100, 48000, null]},
+        "channels": {"type": ["integer", "null"], "enum": [1, 2, null]},
+        "internal_testing_permitted": {"type": "boolean"},
+        "public_distribution_permitted": {"const": false}
+      }
+    },
+    "missingAudioV12": {
+      "allOf": [
+        {"$ref": "#/$defs/audio"},
+        {
+          "required": ["source_sha256", "frame_count"],
+          "properties": {
+            "source_sha256": {"type": "null"},
+            "frame_count": {"type": "null"}
+          }
+        }
+      ]
+    },
+    "readyAudio": {
+      "allOf": [
+        {"$ref": "#/$defs/audio"},
+        {
+          "properties": {
+            "filename": {"type": "string", "minLength": 1},
+            "private_path": {"type": "string", "minLength": 1},
+            "rights_owner": {"type": "string", "minLength": 1},
+            "source": {"type": "string", "minLength": 1},
+            "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+            "byte_size": {"type": "integer", "minimum": 1},
+            "sample_rate": {"enum": [44100, 48000]},
+            "channels": {"enum": [1, 2]},
+            "internal_testing_permitted": {"const": true}
+          }
+        }
+      ]
+    },
+    "readyFixture": {
+      "properties": {
+        "audio_present": {"const": true},
+        "rights_status": {"const": "confirmed_private_test"},
+        "execution_status": {"enum": ["ready_private", "executed"]},
+        "original_vocal": {"$ref": "#/$defs/readyAudio"},
+        "current_cover": {"$ref": "#/$defs/readyAudio"},
+        "corrected_guide": {"$ref": "#/$defs/readyAudio"},
+        "target_span": {"$ref": "#/$defs/span"},
+        "singer": {"type": "string", "minLength": 1},
+        "lyrics": {"type": "object"},
+        "phone_sequence": {"type": "object"},
+        "semantic_span": {"$ref": "#/$defs/span"},
+        "coarse_phone_span": {"$ref": "#/$defs/span"},
+        "acoustic_contamination_span": {"$ref": "#/$defs/span"},
+        "anchors": {"$ref": "#/$defs/readyAnchors"},
+        "blend_span": {"$ref": "#/$defs/span"},
+        "donor_metadata": {"type": "object", "minProperties": 1},
+        "recording_condition": {"type": "object", "minProperties": 1}
+      }
+    },
+    "readyAudioV12": {
+      "allOf": [
+        {"$ref": "#/$defs/readyAudio"},
+        {
+          "required": ["source_sha256", "frame_count"],
+          "properties": {
+            "source_sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+            "frame_count": {"type": "integer", "minimum": 1}
+          }
+        }
+      ]
+    },
+    "readyFixtureV12": {
+      "allOf": [
+        {"$ref": "#/$defs/readyFixture"},
+        {
+          "properties": {
+            "source_identity": {"$ref": "#/$defs/sourceIdentity"},
+            "rights_evidence": {"$ref": "#/$defs/rightsEvidence"},
+            "provenance": {"$ref": "#/$defs/provenance"},
+            "original_vocal": {"$ref": "#/$defs/readyAudioV12"},
+            "current_cover": {"$ref": "#/$defs/readyAudioV12"},
+            "corrected_guide": {"$ref": "#/$defs/readyAudioV12"}
+          }
+        }
+      ]
+    },
+    "sourceIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "source_kind", "singer_id", "song_id", "recording_id", "source_record_sha256"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "source_kind": {"enum": ["USER_RECORDING", "AUTHORIZED_DERIVATIVE"]},
+        "singer_id": {"type": "string", "minLength": 1},
+        "song_id": {"type": "string", "minLength": 1},
+        "recording_id": {"type": "string", "minLength": 1},
+        "source_record_sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+      }
+    },
+    "readyAnchors": {
+      "type": "object", "additionalProperties": false,
+      "required": ["left", "right"],
+      "properties": {
+        "left": {"$ref": "#/$defs/span"},
+        "right": {"$ref": "#/$defs/span"}
+      }
+    },
+    "rightsEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "reference", "document_sha256", "scope", "approved_by", "approved_at", "approval_status"],
+      "properties": {
+        "evidence_id": {"type": "string", "minLength": 1},
+        "reference": {"type": "string", "minLength": 1},
+        "document_sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+        "scope": {"const": "PRIVATE_TEST_AND_CALIBRATION"},
+        "approved_by": {"type": "string", "minLength": 1},
+        "approved_at": {"type": "string", "format": "date-time"},
+        "approval_status": {"const": "APPROVED"}
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["record_id", "record_version", "record_sha256", "created_by", "created_at"],
+      "properties": {
+        "record_id": {"type": "string", "minLength": 1},
+        "record_version": {"type": "string", "minLength": 1},
+        "record_sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+        "created_by": {"type": "string", "minLength": 1},
+        "created_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_sample", "end_sample", "sample_rate"],
+      "properties": {
+        "start_sample": {"type": "integer", "minimum": 0},
+        "end_sample": {"type": "integer", "minimum": 1},
+        "sample_rate": {"enum": [44100, 48000]}
+      }
+    }
+  }
+}

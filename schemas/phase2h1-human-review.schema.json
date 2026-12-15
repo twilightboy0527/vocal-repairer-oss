@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2h1-human-review.schema.json",
+  "title": "Immutable non-adopting Phase 2-H.1 preliminary HumanReview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "review_id", "fixture_id", "comparison_mode",
+    "reported_label_space", "blind_binding_status",
+    "question_version", "question", "reviewer_pseudonym", "reviewer_scope",
+    "candidate_ids", "randomized_order", "blind_labels", "chosen_candidate",
+    "candidate_judgments", "pairwise_preferences", "input_asset_hashes",
+    "candidate_hashes", "phase2h_run_record_sha256", "review_version",
+    "review_status", "finalized", "automatic_adoption_permitted",
+    "adoption_authority", "append_protocol", "supersedes_review_id",
+    "created_at", "notes", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.phase2h1-human-review/1.0"},
+    "review_id": {"$ref": "#/$defs/id"},
+    "fixture_id": {"$ref": "#/$defs/id"},
+    "comparison_mode": {"const": "USER_REPORTED_LOGICAL_CANDIDATE_ASSESSMENT"},
+    "reported_label_space": {"const": "LOGICAL_CANDIDATE_ROLE"},
+    "blind_binding_status": {"const": "UNCONFIRMED_NOT_A_VERIFIED_BLIND_COMPLETION"},
+    "question_version": {"const": "vocal-repairer.phase2h1-human-review-question/1.0"},
+    "question": {"const": "どちらが元の歌唱を保ったまま、発音を正しく修正できていますか？"},
+    "reviewer_pseudonym": {"$ref": "#/$defs/id"},
+    "reviewer_scope": {"const": "SINGLE_REVIEWER"},
+    "candidate_ids": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/candidateId"}
+    },
+    "randomized_order": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/candidateId"}
+    },
+    "blind_labels": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/blindLabel"}
+    },
+    "chosen_candidate": {"$ref": "#/$defs/chosenCandidate"},
+    "candidate_judgments": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/candidateJudgment"}
+    },
+    "pairwise_preferences": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/pairwisePreference"}
+    },
+    "input_asset_hashes": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/inputHash"},
+      "allOf": [
+        {"contains": {"properties": {"role": {"const": "ORIGINAL_SOURCE_FILE"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "CURRENT_CORRUPTED_FILE"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"role": {"const": "CURRENT_CORRUPTED_CANONICAL_PCM_WAV"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1}
+      ]
+    },
+    "candidate_hashes": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/candidateHash"},
+      "contains": {"properties": {"candidate_type": {"const": "NO_OP"}}, "required": ["candidate_type"]},
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "phase2h_run_record_sha256": {"$ref": "#/$defs/sha256"},
+    "review_version": {"type": "integer", "minimum": 1},
+    "review_status": {"const": "PRELIMINARY"},
+    "finalized": {"const": true},
+    "automatic_adoption_permitted": {"const": false},
+    "adoption_authority": {"const": "NONE"},
+    "append_protocol": {"const": "NEW_REVIEW_ID_APPEND_ONLY_NEVER_OVERWRITE"},
+    "supersedes_review_id": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "notes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "candidateId": {"type": "string", "pattern": "^candidate_[0-9a-f]{32}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "axis": {"enum": ["POSITIVE", "NEGATIVE_NO_CLEAR_IMPROVEMENT", "NOT_EVALUATED"]},
+    "blindLabel": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "display_label"],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "display_label": {"type": "string", "minLength": 1}
+      }
+    },
+    "chosenCandidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "criterion", "semantics", "lifecycle_selection", "adoption_authority"],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "criterion": {"const": "SMOOTHNESS"},
+        "semantics": {"const": "PRELIMINARY_CRITERION_PREFERENCE_NOT_LIFECYCLE_SELECTION"},
+        "lifecycle_selection": {"const": false},
+        "adoption_authority": {"const": "NONE"}
+      }
+    },
+    "candidateJudgment": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "candidate_id", "overall", "pronunciation", "smoothness",
+        "original_performance_preservation", "preserved_existing_output",
+        "phoneme_correction_claim", "notes"
+      ],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "overall": {"enum": ["POSITIVE", "NEGATIVE_NO_CLEAR_IMPROVEMENT"]},
+        "pronunciation": {"$ref": "#/$defs/axis"},
+        "smoothness": {"$ref": "#/$defs/axis"},
+        "original_performance_preservation": {"$ref": "#/$defs/axis"},
+        "preserved_existing_output": {"type": "boolean"},
+        "phoneme_correction_claim": {"enum": ["NONE", "HUMAN_LISTENING_ONLY_NOT_OBJECTIVE"]},
+        "notes": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "pairwisePreference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["preferred_candidate_id", "other_candidate_id", "criterion", "status"],
+      "properties": {
+        "preferred_candidate_id": {"$ref": "#/$defs/candidateId"},
+        "other_candidate_id": {"$ref": "#/$defs/candidateId"},
+        "criterion": {"enum": ["PRONUNCIATION", "SMOOTHNESS", "ORIGINAL_PERFORMANCE_PRESERVATION"]},
+        "status": {"const": "PRELIMINARY"}
+      }
+    },
+    "inputHash": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "sha256"],
+      "properties": {
+        "role": {"enum": ["ORIGINAL_SOURCE_FILE", "CURRENT_CORRUPTED_FILE", "CURRENT_CORRUPTED_CANONICAL_PCM_WAV"]},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "candidateHash": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "candidate_type", "full_preview_pcm_sha256", "hash_semantics"],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "candidate_type": {"enum": ["GENERATED", "NO_OP"]},
+        "full_preview_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "hash_semantics": {"const": "CANONICAL_PCM16_WAV_SHA256"}
+      }
+    }
+  }
+}

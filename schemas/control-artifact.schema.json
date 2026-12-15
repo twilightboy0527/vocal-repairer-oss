@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/control-artifact.schema.json",
+  "title": "F0/VUV/RMS control artifact envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "reference", "project_sample_rate", "start_sample", "end_sample",
+    "missing_frame_policy", "maximum_interpolation_gap_frames", "source_artifact_id", "extraction_runtime"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.control-artifact/1.0" },
+    "reference": { "$ref": "#/$defs/reference" },
+    "project_sample_rate": { "enum": [44100, 48000] },
+    "start_sample": { "type": "integer", "minimum": 0 },
+    "end_sample": { "type": "integer", "minimum": 1 },
+    "missing_frame_policy": { "enum": ["fail", "explicit_unvoiced", "linear_interpolate_bounded"] },
+    "maximum_interpolation_gap_frames": { "type": "integer", "minimum": 0 },
+    "source_artifact_id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$" },
+    "extraction_runtime": { "$ref": "#/$defs/runtime" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "type": "integer", "minimum": 0 },
+        "end_sample": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "reference": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "artifact_id", "sha256_digest", "source_audio_sha256", "role", "data_format", "interpolation",
+        "covered_span", "frame_origin_sample", "frame_count", "hop_length_samples", "window_length_samples", "byte_size"
+      ],
+      "properties": {
+        "artifact_id": { "type": "string" },
+        "sha256_digest": { "$ref": "#/$defs/sha256" },
+        "source_audio_sha256": { "$ref": "#/$defs/sha256" },
+        "role": { "enum": ["original_f0", "original_vuv", "original_rms_envelope"] },
+        "data_format": { "enum": ["f32_le_hz_zero_unvoiced", "u8_binary_zero_unvoiced", "f32_le_linear_rms"] },
+        "interpolation": { "enum": ["linear", "step"] },
+        "covered_span": { "$ref": "#/$defs/span" },
+        "frame_origin_sample": { "type": "integer", "minimum": 0 },
+        "frame_count": { "type": "integer", "minimum": 1 },
+        "hop_length_samples": { "type": "integer", "minimum": 1 },
+        "window_length_samples": { "type": "integer", "minimum": 1 },
+        "byte_size": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runtime_id", "runtime_sha256", "extractor_id", "extractor_version", "parameters_sha256"],
+      "properties": {
+        "runtime_id": { "type": "string" },
+        "runtime_sha256": { "$ref": "#/$defs/sha256" },
+        "extractor_id": { "type": "string" },
+        "extractor_version": { "type": "string" },
+        "parameters_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

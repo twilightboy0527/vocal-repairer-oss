@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/runtime-smoke-evidence.schema.json",
+  "title": "Vocal Repairer Runtime Smoke Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "runtime_profile_id",
+    "observed_at_utc",
+    "installation",
+    "source",
+    "python",
+    "dependencies",
+    "torch",
+    "gpu",
+    "media_tools",
+    "smoke",
+    "host",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.runtime-smoke-evidence/1.0"},
+    "runtime_profile_id": {"const": "rvc_upstream_81eed5e_win_py312_cu128"},
+    "observed_at_utc": {"type": "string", "format": "date-time"},
+    "installation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["installed", "repository_local_binaries", "existing_applio_modified", "system_python_modified", "base_python_reused", "isolation", "installer_maintenance_incident"],
+      "properties": {
+        "installed": {"const": true},
+        "repository_local_binaries": {"const": false},
+        "existing_applio_modified": {"const": false},
+        "system_python_modified": {"const": false},
+        "base_python_reused": {"const": true},
+        "isolation": {"const": "venv_outside_repository"},
+        "installer_maintenance_incident": {"const": true}
+      }
+    },
+    "source": {"$ref": "#/$defs/freeObject"},
+    "python": {"$ref": "#/$defs/freeObject"},
+    "dependencies": {"$ref": "#/$defs/freeObject"},
+    "torch": {"$ref": "#/$defs/freeObject"},
+    "gpu": {"$ref": "#/$defs/freeObject"},
+    "media_tools": {"$ref": "#/$defs/freeObject"},
+    "smoke": {"$ref": "#/$defs/freeObject"},
+    "host": {"$ref": "#/$defs/freeObject"},
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkpoint_present_in_runtime", "checkpoint_loaded", "checkpoint_deserialized", "inference", "cuda_model_initialization", "checkpoint_loading_permitted", "production_approved", "load_authority"],
+      "properties": {
+        "checkpoint_present_in_runtime": {"const": false},
+        "checkpoint_loaded": {"const": false},
+        "checkpoint_deserialized": {"const": false},
+        "inference": {"const": false},
+        "cuda_model_initialization": {"const": false},
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"}
+      }
+    }
+  },
+  "$defs": {
+    "freeObject": {
+      "type": "object"
+    }
+  }
+}

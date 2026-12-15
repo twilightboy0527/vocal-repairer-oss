@@ -1,0 +1,117 @@
+{
+  "schema_version": "vocal-repairer.evaluator-capability-matrix/1.0",
+  "matrix_id": "phase2d-safe-evaluators/1",
+  "evaluators": [
+    {
+      "descriptor": {
+        "kind": "PHONEME",
+        "evaluator_id": "vocal-repairer.evaluator.phoneme.ja-singing-boundary",
+        "evaluator_version": "unimplemented/1",
+        "status": "UNAVAILABLE",
+        "cost_tier": "EXPENSIVE",
+        "unavailable_reason": "no qualified Japanese singing phoneme evaluator is configured",
+        "capability": "PHONEME_CORRECTION_EVIDENCE",
+        "input_requirements": ["candidate_pcm16", "target_phoneme", "expected_phone_sequence", "phone_set", "qualified_provider_provenance"],
+        "output_schema": "vocal-repairer.evaluator.phoneme-evidence/1.0",
+        "provenance": ["src/vocal_repairer/evaluators.py", "INTERFACE_ONLY"],
+        "model_required": true,
+        "model_status": "NO_QUALIFIED_MODEL_OR_RUNTIME",
+        "execution_mode": "ISOLATED_RUNTIME_INTERFACE_ONLY",
+        "calibration_status": "UNCALIBRATED",
+        "required_gate_id": "phoneme_correction"
+      },
+      "production_ready": false,
+      "production_blockers": ["NO_QUALIFIED_JAPANESE_SINGING_PHONEME_MODEL", "NO_CALIBRATION_DATASET"]
+    },
+    {
+      "descriptor": {
+        "kind": "F0",
+        "evaluator_id": "vocal-repairer.evaluator.f0.zero-crossing-qualification",
+        "evaluator_version": "1.0.0",
+        "status": "EXPERIMENTAL",
+        "cost_tier": "MID",
+        "unavailable_reason": null,
+        "capability": "F0_CONTOUR_COMPARISON",
+        "input_requirements": ["target_pcm16", "candidate_pcm16", "render_span", "canonical_sample_rate"],
+        "output_schema": "vocal-repairer.evaluator.f0-comparison/1.0",
+        "provenance": ["src/vocal_repairer/guide_pipeline/control_runtime.py", "vocal_repairer.synthetic_pcm_controls/1.0.0"],
+        "model_required": false,
+        "model_status": "NOT_REQUIRED",
+        "execution_mode": "IN_PROCESS_MODEL_FREE_QUALIFICATION",
+        "calibration_status": "UNCALIBRATED",
+        "required_gate_id": null
+      },
+      "production_ready": false,
+      "production_blockers": ["QUALIFICATION_ONLY_ZERO_CROSSING_EXTRACTOR", "NO_CALIBRATED_THRESHOLD", "NO_REAL_FIXTURE"]
+    },
+    {
+      "descriptor": {
+        "kind": "SINGER_SIMILARITY",
+        "evaluator_id": "vocal-repairer.evaluator.singer-similarity.boundary",
+        "evaluator_version": "unimplemented/1",
+        "status": "BLOCKED",
+        "cost_tier": "EXPENSIVE",
+        "unavailable_reason": "speech embeddings are not accepted as singing-identity proof and no qualified singer runtime is approved",
+        "capability": "SINGING_IDENTITY_SIMILARITY",
+        "input_requirements": ["target_singer_reference_pcm", "candidate_pcm16", "same_singer_singing_qualified_provider"],
+        "output_schema": "vocal-repairer.evaluator.singer-similarity-evidence/1.0",
+        "provenance": ["src/vocal_repairer/evaluators.py", "INTERFACE_ONLY"],
+        "model_required": true,
+        "model_status": "BLOCKED_NO_SINGING_QUALIFICATION",
+        "execution_mode": "ISOLATED_RUNTIME_INTERFACE_ONLY",
+        "calibration_status": "UNCALIBRATED",
+        "required_gate_id": null
+      },
+      "production_ready": false,
+      "production_blockers": ["NO_SAME_SINGER_SINGING_QUALIFICATION", "MODEL_LOADING_DENIED"]
+    },
+    {
+      "descriptor": {
+        "kind": "BACKING_PRESERVATION",
+        "evaluator_id": "vocal-repairer.evaluator.backing-preservation.boundary",
+        "evaluator_version": "unimplemented/1",
+        "status": "UNAVAILABLE",
+        "cost_tier": "EXPENSIVE",
+        "unavailable_reason": "Phase 1 dry-vocal projects contain no qualified backing reference or reinsertion evidence",
+        "capability": "BACKING_DAMAGE_MEASUREMENT",
+        "input_requirements": ["original_backing_evidence", "candidate_reinsertion_pcm", "alignment_provenance"],
+        "output_schema": "vocal-repairer.evaluator.backing-preservation-evidence/1.0",
+        "provenance": ["src/vocal_repairer/evaluators.py", "INTERFACE_ONLY"],
+        "model_required": false,
+        "model_status": "NOT_REQUIRED",
+        "execution_mode": "INTERFACE_ONLY_MISSING_BACKING_INPUT",
+        "calibration_status": "UNCALIBRATED",
+        "required_gate_id": "severe_backing_destruction"
+      },
+      "production_ready": false,
+      "production_blockers": ["NO_BACKING_REFERENCE_IN_DRY_VOCAL_MVP", "NO_CALIBRATED_DAMAGE_THRESHOLD"]
+    },
+    {
+      "descriptor": {
+        "kind": "BOUNDARY",
+        "evaluator_id": "vocal-repairer.evaluator.boundary.pcm-transition",
+        "evaluator_version": "1.0.0",
+        "status": "EXPERIMENTAL",
+        "cost_tier": "MID",
+        "unavailable_reason": null,
+        "capability": "ACOUSTIC_BOUNDARY_MEASUREMENT",
+        "input_requirements": ["source_pcm16", "candidate_pcm16", "repair_spans", "optional_stable_anchors"],
+        "output_schema": "vocal-repairer.evaluator.boundary-measurement/1.0",
+        "provenance": ["src/vocal_repairer/evaluators.py", "DIRECT_PCM_TRANSITION_V1"],
+        "model_required": false,
+        "model_status": "NOT_REQUIRED",
+        "execution_mode": "IN_PROCESS_MODEL_FREE",
+        "calibration_status": "UNCALIBRATED",
+        "required_gate_id": "boundary_integrity"
+      },
+      "production_ready": false,
+      "production_blockers": ["MEASUREMENT_ONLY", "NO_CALIBRATED_THRESHOLD", "NO_REAL_FIXTURE"]
+    }
+  ],
+  "production_gate": {
+    "checkpoint_loading_permitted": false,
+    "production_approved": false,
+    "load_authority": "DENIED",
+    "network_isolation": "PARTIAL_BLOCKED"
+  }
+}

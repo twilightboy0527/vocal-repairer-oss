@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/evaluator-evidence.schema.json",
+  "title": "Immutable evaluator evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evaluator_id", "evaluator_version", "status", "candidate_id", "execution_id",
+    "input_hash", "output_hash", "evidence_hash", "metric_version", "threshold_version",
+    "calibration_status", "created_at", "observations", "annotations", "unavailable_reason"
+  ],
+  "properties": {
+    "evaluator_id": {"type": "string", "minLength": 1},
+    "evaluator_version": {"type": "string", "minLength": 1},
+    "status": {"enum": ["MEASURED", "NOT_EVALUATED"]},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "execution_id": {"type": "string", "minLength": 1},
+    "input_hash": {"$ref": "#/$defs/sha256"},
+    "output_hash": {"$ref": "#/$defs/sha256"},
+    "evidence_hash": {"$ref": "#/$defs/sha256"},
+    "metric_version": {"type": "string", "minLength": 1},
+    "threshold_version": {"type": ["string", "null"]},
+    "calibration_status": {"enum": ["CALIBRATED", "UNCALIBRATED"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "observations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/observation"}
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "unavailable_reason": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "MEASURED"}}},
+      "then": {
+        "properties": {
+          "observations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/observation"}},
+          "unavailable_reason": {"type": "null"}
+        }
+      },
+      "else": {
+        "properties": {
+          "observations": {"type": "array", "maxItems": 0},
+          "unavailable_reason": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "unit", "values"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "unit": {"type": "string", "minLength": 1},
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": ["number", "integer", "boolean", "null"]}
+        }
+      }
+    }
+  }
+}

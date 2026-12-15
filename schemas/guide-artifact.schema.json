@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/guide-artifact.schema.json",
+  "title": "Guide Artifact sink record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "guide_artifact_id", "audio", "origin", "content_role",
+    "source_artifact_id", "source_artifact_sha256", "source_span", "target_span",
+    "alignment_sha256", "f0_provenance_sha256", "rms_provenance_sha256",
+    "creation_method", "creation_runtime_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.guide-artifact/1.0" },
+    "guide_artifact_id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$" },
+    "audio": { "$ref": "#/$defs/audio" },
+    "origin": { "enum": ["original_vocal", "manual_donor", "user_supplied", "synthetic", "extracted_lead"] },
+    "content_role": { "enum": ["corrected_guide", "derived_lead"] },
+    "source_artifact_id": { "type": "string" },
+    "source_artifact_sha256": { "$ref": "#/$defs/sha256" },
+    "source_span": { "$ref": "#/$defs/span" },
+    "target_span": { "$ref": "#/$defs/span" },
+    "alignment_sha256": { "$ref": "#/$defs/sha256" },
+    "f0_provenance_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+    "rms_provenance_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+    "creation_method": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,127}$" },
+    "creation_runtime_sha256": { "$ref": "#/$defs/sha256" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "type": "integer", "minimum": 0 },
+        "end_sample": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "audio": {
+      "type": "object", "additionalProperties": false,
+      "required": ["artifact_id", "sha256_digest", "role", "sample_rate", "channels", "sample_count", "byte_size"],
+      "properties": {
+        "artifact_id": { "type": "string" },
+        "sha256_digest": { "$ref": "#/$defs/sha256" },
+        "role": { "type": "string" },
+        "sample_rate": { "enum": [44100, 48000] },
+        "channels": { "enum": [1, 2] },
+        "sample_count": { "type": "integer", "minimum": 1 },
+        "byte_size": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

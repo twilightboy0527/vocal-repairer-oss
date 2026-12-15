@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/annotation-agreement.schema.json",
+  "title": "Descriptive inter-annotator boundary spread",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "agreement_id", "fixture_id", "fixture_identity_sha256",
+    "annotation_finalization_hashes", "annotator_count", "sample_rate", "status",
+    "disagreement_samples", "created_at", "calibration_status", "statistical_claim",
+    "agreement_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.annotation-agreement/1.0"},
+    "agreement_id": {"type": "string", "minLength": 1},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "fixture_identity_sha256": {"$ref": "#/$defs/sha256"},
+    "annotation_finalization_hashes": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/sha256"}
+    },
+    "annotator_count": {"type": "integer", "minimum": 1},
+    "sample_rate": {"enum": [44100, 48000]},
+    "status": {"enum": ["INSUFFICIENT_SAMPLE", "MEASURED_UNCALIBRATED"]},
+    "disagreement_samples": {"$ref": "#/$defs/disagreement"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "statistical_claim": {
+      "enum": ["NONE_INSUFFICIENT_SAMPLE", "NONE_DESCRIPTIVE_SPREAD_ONLY"]
+    },
+    "agreement_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "INSUFFICIENT_SAMPLE"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "annotator_count": {"const": 1},
+          "annotation_finalization_hashes": {"minItems": 1, "maxItems": 1},
+          "disagreement_samples": {"$ref": "#/$defs/nullDisagreement"},
+          "statistical_claim": {"const": "NONE_INSUFFICIENT_SAMPLE"}
+        }
+      },
+      "else": {
+        "properties": {
+          "annotator_count": {"type": "integer", "minimum": 2},
+          "annotation_finalization_hashes": {"minItems": 2},
+          "disagreement_samples": {"$ref": "#/$defs/measuredDisagreement"},
+          "statistical_claim": {"const": "NONE_DESCRIPTIVE_SPREAD_ONLY"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "disagreement": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "contamination_start", "contamination_end", "left_anchor_edge",
+        "right_anchor_edge", "blend_start", "blend_end"
+      ],
+      "properties": {
+        "contamination_start": {"type": ["integer", "null"], "minimum": 0},
+        "contamination_end": {"type": ["integer", "null"], "minimum": 0},
+        "left_anchor_edge": {"type": ["integer", "null"], "minimum": 0},
+        "right_anchor_edge": {"type": ["integer", "null"], "minimum": 0},
+        "blend_start": {"type": ["integer", "null"], "minimum": 0},
+        "blend_end": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "nullDisagreement": {
+      "allOf": [
+        {"$ref": "#/$defs/disagreement"},
+        {"properties": {
+          "contamination_start": {"type": "null"}, "contamination_end": {"type": "null"},
+          "left_anchor_edge": {"type": "null"}, "right_anchor_edge": {"type": "null"},
+          "blend_start": {"type": "null"}, "blend_end": {"type": "null"}
+        }}
+      ]
+    },
+    "measuredDisagreement": {
+      "allOf": [
+        {"$ref": "#/$defs/disagreement"},
+        {"properties": {
+          "contamination_start": {"type": "integer"}, "contamination_end": {"type": "integer"},
+          "left_anchor_edge": {"type": "integer"}, "right_anchor_edge": {"type": "integer"},
+          "blend_start": {"type": "integer"}, "blend_end": {"type": "integer"}
+        }}
+      ]
+    }
+  }
+}

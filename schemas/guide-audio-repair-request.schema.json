@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/guide-audio-repair-request.schema.json",
+  "title": "GuideAudioRepairRequest 1.0",
+  "$comment": "Structural interchange schema. Cross-field span, checksum-closure, frame-grid, and negative-control identity invariants are enforced by the Python contract.",
+  "type": "object",
+  "required": [
+    "schema_version", "job_id", "project_id", "repair_region_id", "control_pair_id",
+    "canonical_sample_rate", "spans", "candidate_base_audio", "original_audio",
+    "original_audio_span", "guide_audio", "guide_audio_span", "corrupted_source_audio",
+    "corrupted_source_audio_span",
+    "original_f0", "original_vuv", "original_rms", "target_singer_reference",
+    "target_singer_model", "backend", "seed", "generation_config", "provenance", "checksums"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.guide-audio-repair-request/1.0" },
+    "job_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "repair_region_id": { "$ref": "#/$defs/id" },
+    "control_pair_id": { "$ref": "#/$defs/id" },
+    "canonical_sample_rate": { "$ref": "#/$defs/sampleRate" },
+    "spans": { "$ref": "#/$defs/repairSpans" },
+    "candidate_base_audio": {
+      "allOf": [
+        { "$ref": "#/$defs/audioArtifact" },
+        { "properties": { "role": { "const": "candidate_base_current_cover" }, "channels": { "const": 1 } } }
+      ]
+    },
+    "original_audio": {
+      "allOf": [
+        { "$ref": "#/$defs/audioArtifact" },
+        { "properties": { "role": { "const": "original_performance" }, "channels": { "const": 1 } } }
+      ]
+    },
+    "original_audio_span": { "$ref": "#/$defs/span" },
+    "guide_audio": {
+      "allOf": [
+        { "$ref": "#/$defs/audioArtifact" },
+        { "properties": { "role": { "const": "corrected_guide_content" }, "channels": { "const": 1 } } }
+      ]
+    },
+    "guide_audio_span": { "$ref": "#/$defs/span" },
+    "corrupted_source_audio": {
+      "allOf": [
+        { "$ref": "#/$defs/audioArtifact" },
+        { "properties": { "role": { "const": "corrupted_source_content" }, "channels": { "const": 1 } } }
+      ]
+    },
+    "corrupted_source_audio_span": { "$ref": "#/$defs/span" },
+    "original_f0": {
+      "allOf": [
+        { "$ref": "#/$defs/controlArtifact" },
+        {
+          "properties": {
+            "role": { "const": "original_f0" },
+            "data_format": { "const": "f32_le_hz_zero_unvoiced" },
+            "interpolation": { "const": "linear" }
+          }
+        }
+      ]
+    },
+    "original_vuv": {
+      "allOf": [
+        { "$ref": "#/$defs/controlArtifact" },
+        {
+          "properties": {
+            "role": { "const": "original_vuv" },
+            "data_format": { "const": "u8_binary_zero_unvoiced" },
+            "interpolation": { "const": "step" }
+          }
+        }
+      ]
+    },
+    "original_rms": {
+      "allOf": [
+        { "$ref": "#/$defs/controlArtifact" },
+        {
+          "properties": {
+            "role": { "const": "original_rms_envelope" },
+            "data_format": { "const": "f32_le_linear_rms" },
+            "interpolation": { "const": "linear" }
+          }
+        }
+      ]
+    },
+    "target_singer_reference": {
+      "anyOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/audioArtifact" },
+            { "properties": { "role": { "const": "target_timbre_reference" }, "channels": { "const": 1 } } }
+          ]
+        },
+        { "type": "null" }
+      ]
+    },
+    "target_singer_model": { "anyOf": [{ "$ref": "#/$defs/singerModel" }, { "type": "null" }] },
+    "backend": { "$ref": "#/$defs/id" },
+    "seed": { "type": ["integer", "null"], "minimum": -9223372036854775808, "maximum": 9223372036854775807 },
+    "generation_config": { "type": "object" },
+    "provenance": { "type": "object" },
+    "checksums": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/checksumBinding" }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "target_singer_reference": { "$ref": "#/$defs/audioArtifact" },
+        "target_singer_model": { "type": "null" }
+      }
+    },
+    {
+      "properties": {
+        "target_singer_reference": { "type": "null" },
+        "target_singer_model": { "$ref": "#/$defs/singerModel" }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9A-F]{64}$" },
+    "sampleRate": { "enum": [44100, 48000] },
+    "span": {
+      "type": "object",
+      "required": ["start_sample", "end_sample"],
+      "properties": {
+        "start_sample": { "type": "integer", "minimum": 0 },
+        "end_sample": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "repairSpans": {
+      "type": "object",
+      "required": ["semantic_span", "render_span", "blend_span"],
+      "properties": {
+        "semantic_span": { "$ref": "#/$defs/span" },
+        "render_span": { "$ref": "#/$defs/span" },
+        "blend_span": { "$ref": "#/$defs/span" }
+      },
+      "additionalProperties": false
+    },
+    "audioArtifact": {
+      "type": "object",
+      "required": ["artifact_id", "sha256_digest", "role", "sample_rate", "channels", "sample_count", "byte_size"],
+      "properties": {
+        "artifact_id": { "$ref": "#/$defs/id" },
+        "sha256_digest": { "$ref": "#/$defs/sha256" },
+        "role": {
+          "enum": [
+            "original_performance", "candidate_base_current_cover", "corrected_guide_content",
+            "corrupted_source_content", "target_timbre_reference", "separation_input"
+          ]
+        },
+        "sample_rate": { "$ref": "#/$defs/sampleRate" },
+        "channels": { "enum": [1, 2] },
+        "sample_count": { "type": "integer", "minimum": 1 },
+        "byte_size": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "controlArtifact": {
+      "type": "object",
+      "required": [
+        "artifact_id", "sha256_digest", "source_audio_sha256", "role", "data_format",
+        "interpolation", "covered_span", "frame_origin_sample", "frame_count",
+        "hop_length_samples", "window_length_samples", "byte_size"
+      ],
+      "properties": {
+        "artifact_id": { "$ref": "#/$defs/id" },
+        "sha256_digest": { "$ref": "#/$defs/sha256" },
+        "source_audio_sha256": { "$ref": "#/$defs/sha256" },
+        "role": { "enum": ["original_f0", "original_vuv", "original_rms_envelope"] },
+        "data_format": {
+          "enum": ["f32_le_hz_zero_unvoiced", "u8_binary_zero_unvoiced", "f32_le_linear_rms"]
+        },
+        "interpolation": { "enum": ["linear", "step"] },
+        "covered_span": { "$ref": "#/$defs/span" },
+        "frame_origin_sample": { "type": "integer", "minimum": 0 },
+        "frame_count": { "type": "integer", "minimum": 1 },
+        "hop_length_samples": { "type": "integer", "minimum": 1 },
+        "window_length_samples": { "type": "integer", "minimum": 1 },
+        "byte_size": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "singerModel": {
+      "type": "object",
+      "required": ["model_id", "bundle_id", "bundle_descriptor_sha256", "checkpoint_sha256"],
+      "properties": {
+        "model_id": { "$ref": "#/$defs/id" },
+        "bundle_id": { "$ref": "#/$defs/id" },
+        "bundle_descriptor_sha256": { "$ref": "#/$defs/sha256" },
+        "checkpoint_sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    },
+    "checksumBinding": {
+      "type": "object",
+      "required": ["logical_name", "sha256_digest"],
+      "properties": {
+        "logical_name": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+        "sha256_digest": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

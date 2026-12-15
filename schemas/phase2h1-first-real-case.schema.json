@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/phase2h1-first-real-case.schema.json",
+  "title": "Hash-bound fail-closed Phase 2-H.1 first real case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "case_id", "fixture_id", "recording_id",
+    "source_file_sha256", "corrupted_file_sha256", "candidate_outcomes",
+    "experimental_ranking", "evidence_references", "success_status",
+    "calibration_status", "clean_target_audio", "threshold_fitting", "multi_review",
+    "security", "created_at", "record_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.phase2h1-first-real-case/1.0"},
+    "case_id": {"$ref": "#/$defs/id"},
+    "fixture_id": {"$ref": "#/$defs/id"},
+    "recording_id": {"$ref": "#/$defs/id"},
+    "source_file_sha256": {"$ref": "#/$defs/sha256"},
+    "corrupted_file_sha256": {"$ref": "#/$defs/sha256"},
+    "candidate_outcomes": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/candidateOutcome"},
+      "contains": {"properties": {"candidate_type": {"const": "NO_OP"}}, "required": ["candidate_type"]},
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "experimental_ranking": {"$ref": "#/$defs/experimentalRanking"},
+    "evidence_references": {"$ref": "#/$defs/evidenceReferences"},
+    "success_status": {"$ref": "#/$defs/successStatus"},
+    "calibration_status": {"const": "UNCALIBRATED"},
+    "clean_target_audio": {"const": "NOT_PROVIDED"},
+    "threshold_fitting": {"const": "NOT_EXECUTED"},
+    "multi_review": {"$ref": "#/$defs/multiReview"},
+    "security": {"$ref": "#/$defs/security"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "record_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,127}$"},
+    "candidateId": {"type": "string", "pattern": "^candidate_[0-9a-f]{32}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"},
+    "candidateOutcome": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "candidate_type", "full_preview_pcm_sha256", "outcome_states"],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "candidate_type": {"enum": ["GENERATED", "NO_OP"]},
+        "full_preview_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "outcome_states": {
+          "type": "array", "minItems": 4, "uniqueItems": true,
+          "items": {"enum": [
+            "TECHNICALLY_VALID", "HUMAN_POSITIVE", "HUMAN_NEGATIVE",
+            "OBJECTIVELY_UNCALIBRATED", "NOT_EVALUATED", "NOT_ADOPTED", "NO_OP"
+          ]},
+          "allOf": [
+            {"contains": {"const": "TECHNICALLY_VALID"}},
+            {"contains": {"const": "OBJECTIVELY_UNCALIBRATED"}},
+            {"contains": {"const": "NOT_ADOPTED"}}
+          ]
+        }
+      }
+    },
+    "rankingCandidate": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "candidate_id", "candidate_type", "full_preview_pcm_sha256", "score",
+        "score_status", "hard_gate_eligible", "ranking_eligible",
+        "evidence_completeness", "human_review_affects_score"
+      ],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/candidateId"},
+        "candidate_type": {"enum": ["GENERATED", "NO_OP"]},
+        "full_preview_pcm_sha256": {"$ref": "#/$defs/sha256"},
+        "score": {"type": "null"},
+        "score_status": {"const": "NOT_EVALUATED_UNCALIBRATED"},
+        "hard_gate_eligible": {"type": "boolean"},
+        "ranking_eligible": {"type": "boolean"},
+        "evidence_completeness": {"enum": ["EVIDENCE_INCOMPLETE", "NO_OP_BASELINE_COMPLETE"]},
+        "human_review_affects_score": {"const": false}
+      }
+    },
+    "experimentalRanking": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "status", "weight_profile_status", "calibration_status",
+        "selected_candidate_id", "human_review_affects_score",
+        "automatic_adoption_permitted", "candidates"
+      ],
+      "properties": {
+        "status": {"const": "UNCALIBRATED_EXPERIMENTAL"},
+        "weight_profile_status": {"const": "EXPERIMENTAL"},
+        "calibration_status": {"const": "UNCALIBRATED"},
+        "selected_candidate_id": {"type": "null"},
+        "human_review_affects_score": {"const": false},
+        "automatic_adoption_permitted": {"const": false},
+        "candidates": {
+          "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/rankingCandidate"},
+          "contains": {
+            "properties": {
+              "candidate_type": {"const": "NO_OP"},
+              "ranking_eligible": {"const": true},
+              "evidence_completeness": {"const": "NO_OP_BASELINE_COMPLETE"}
+            },
+            "required": ["candidate_type", "ranking_eligible", "evidence_completeness"]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      }
+    },
+    "evidenceReference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reference_id", "record_sha256", "digest_field"],
+      "properties": {
+        "reference_id": {"$ref": "#/$defs/id"},
+        "record_sha256": {"$ref": "#/$defs/sha256"},
+        "digest_field": {"enum": ["record_sha256", "evidence_sha256"]}
+      }
+    },
+    "evidenceReferences": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "source_receipt", "phase2h_run", "human_review",
+        "forensics_report", "ranking_result", "span_evidence"
+      ],
+      "properties": {
+        "source_receipt": {"$ref": "#/$defs/evidenceReference"},
+        "phase2h_run": {"$ref": "#/$defs/evidenceReference"},
+        "human_review": {"$ref": "#/$defs/evidenceReference"},
+        "forensics_report": {"$ref": "#/$defs/evidenceReference"},
+        "ranking_result": {"$ref": "#/$defs/evidenceReference"},
+        "span_evidence": {"$ref": "#/$defs/evidenceReference"}
+      }
+    },
+    "successStatus": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "technical_success", "acoustic_success", "human_success",
+        "human_success_scope", "repair_success"
+      ],
+      "properties": {
+        "technical_success": {"const": "CONFIRMED"},
+        "acoustic_success": {"const": "UNCONFIRMED"},
+        "human_success": {"const": "CONFIRMED"},
+        "human_success_scope": {"const": "SINGLE_REVIEWER_PRELIMINARY_SMOOTHNESS_PREFERENCE"},
+        "repair_success": {"const": "UNCONFIRMED"}
+      }
+    },
+    "multiReview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "observation_count", "aggregation_policy_status", "future_review_policy"],
+      "properties": {
+        "status": {"const": "PREPARED_NOT_AGGREGATED"},
+        "observation_count": {"const": 1},
+        "aggregation_policy_status": {"const": "UNDEFINED_PENDING"},
+        "future_review_policy": {"const": "APPEND_NEW_IMMUTABLE_REVIEW_AND_SUPERSEDING_CASE_RECORD"}
+      }
+    },
+    "security": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "checkpoint_load", "deserialize", "rvc_inference", "seed_vc_inference",
+        "singer_inference", "cuda_model_init", "model_download", "dependency_install",
+        "applio_modified", "firewall_modified", "appcontainer_modified", "private_audio_committed",
+        "checkpoint_loading_permitted", "production_approved", "load_authority",
+        "network_isolation", "phase_2a10_blocker"
+      ],
+      "properties": {
+        "checkpoint_load": {"const": false},
+        "deserialize": {"const": false},
+        "rvc_inference": {"const": false},
+        "seed_vc_inference": {"const": false},
+        "singer_inference": {"const": false},
+        "cuda_model_init": {"const": false},
+        "model_download": {"const": false},
+        "dependency_install": {"const": false},
+        "applio_modified": {"const": false},
+        "firewall_modified": {"const": false},
+        "appcontainer_modified": {"const": false},
+        "private_audio_committed": {"const": false},
+        "checkpoint_loading_permitted": {"const": false},
+        "production_approved": {"const": false},
+        "load_authority": {"const": "DENIED"},
+        "network_isolation": {"const": "PARTIAL_BLOCKED"},
+        "phase_2a10_blocker": {"const": "PHASE_2A10_BLOCKER_NETWORK_ISOLATION"}
+      }
+    }
+  }
+}

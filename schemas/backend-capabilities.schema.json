@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/backend-capabilities.schema.json",
+  "title": "BackendCapabilities 1.0",
+  "type": "object",
+  "required": [
+    "schema_version", "backend_id", "profile_version", "supports_source_audio",
+    "supports_guide_audio", "supports_target_text", "supports_target_phonemes",
+    "supports_external_f0", "supports_fixed_duration", "supports_edit_mask",
+    "supports_timbre_reference", "supports_singer_checkpoint", "supported_languages",
+    "output_duration_behavior", "supports_context", "supports_stereo", "supports_offline",
+    "supports_source_f0_extraction", "supports_f0_conditioned_generation",
+    "runtime_requirements", "evidence"
+  ],
+  "properties": {
+    "schema_version": { "const": "vocal-repairer.backend-capabilities/1.0" },
+    "backend_id": { "$ref": "#/$defs/id" },
+    "profile_version": { "$ref": "#/$defs/id" },
+    "supports_source_audio": { "$ref": "#/$defs/support" },
+    "supports_guide_audio": { "$ref": "#/$defs/support" },
+    "supports_target_text": { "$ref": "#/$defs/support" },
+    "supports_target_phonemes": { "$ref": "#/$defs/support" },
+    "supports_external_f0": { "$ref": "#/$defs/support" },
+    "supports_fixed_duration": { "$ref": "#/$defs/support" },
+    "supports_edit_mask": { "$ref": "#/$defs/support" },
+    "supports_timbre_reference": { "$ref": "#/$defs/support" },
+    "supports_singer_checkpoint": { "$ref": "#/$defs/support" },
+    "supported_languages": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+      ]
+    },
+    "output_duration_behavior": { "enum": ["exact_requested", "source_aligned", "variable", "unknown"] },
+    "supports_context": { "$ref": "#/$defs/support" },
+    "supports_stereo": { "$ref": "#/$defs/support" },
+    "supports_offline": { "$ref": "#/$defs/support" },
+    "supports_source_f0_extraction": { "$ref": "#/$defs/support" },
+    "supports_f0_conditioned_generation": { "$ref": "#/$defs/support" },
+    "runtime_requirements": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" } }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{0,63}$" },
+          { "type": "string", "minLength": 1 }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$" },
+    "support": { "enum": ["supported", "conditional", "unsupported", "unknown"] }
+  }
+}

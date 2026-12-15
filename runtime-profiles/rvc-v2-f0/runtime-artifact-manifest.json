@@ -1,0 +1,87 @@
+{
+  "checkpoint_loading_permitted": false,
+  "closure_status": "open",
+  "dependency_lock": {
+    "closure_status": "open",
+    "native_dll_inventory_complete": false,
+    "strategy": "uv_hash_pinned_wheel_lock",
+    "transitive_resolution_complete": false
+  },
+  "device_policy": {
+    "fallback": "forbidden",
+    "hardware_probe": "nvidia-smi",
+    "requested_device": "cuda:0",
+    "runtime_probe_required": true
+  },
+  "entrypoint": {
+    "path": "infer/cli.py",
+    "sha256": "8E321CD606BFA1F4756685DB897E90DF2278E77D3E58869BC83D4735FF7B7387",
+    "size": 10734
+  },
+  "ffmpeg": {
+    "filename": "ffmpeg.exe",
+    "local_present": false,
+    "sha256": "B6A4D917A444790F4C06ADA640C1C0C95AECDE2F8953ED8D0DFB19352500BFCD",
+    "size": 52925440,
+    "source_url": "https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/e6d0c1a17da07c33557852f9dfa2bd44cc75737d/ffmpeg.exe",
+    "version": null
+  },
+  "ffprobe": {
+    "filename": "ffprobe.exe",
+    "local_present": false,
+    "sha256": "2DA5B980A9A14A808F423D181C4ED51C2B8AF11B1366699F3F7EAB0609926F8F",
+    "size": 122135040,
+    "source_url": "https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/e6d0c1a17da07c33557852f9dfa2bd44cc75737d/ffprobe.exe",
+    "version": null
+  },
+  "load_authority": "denied",
+  "production_approved": false,
+  "python": {
+    "filename": "python-3.12.10-amd64.exe",
+    "local_present": true,
+    "sha256": "67B5635E80EA51072B87941312D00EC8927C4DB9BA18938F7AD2D27B328B95FB",
+    "size": 26964224,
+    "source_url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe",
+    "version": "3.12.10"
+  },
+  "requirements": {
+    "path": "requirments_cu128_py312.txt",
+    "sha256": "A91B0DF33BAEB49566446A15C745D8708916962C8E1FB2B9FDEBA163DF1D2494",
+    "size": 2325
+  },
+  "runtime_profile_id": "rvc_upstream_81eed5e_win_py312_cu128",
+  "schema_version": "vocal-repairer.runtime-artifact-manifest/1.0",
+  "source": {
+    "archive_sha256": "C0427564FBEB584D1A4805A5E71B5897132A41B9029A0FA9F417497A6DF13E43",
+    "archive_size": 821646,
+    "archive_url": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/archive/81eed5e8f68b6bed1789f682fe78cdd324495afc.zip",
+    "commit": "81eed5e8f68b6bed1789f682fe78cdd324495afc",
+    "release_tag": null,
+    "repository_url": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+    "tree_sha1": "5b92bba40b9f1ece6c5565d3de61e59a00797129"
+  },
+  "target": {
+    "architecture": "x86_64",
+    "cuda_userspace": "12.8",
+    "os": "windows",
+    "python_version": "3.12.10"
+  },
+  "torch": {
+    "filename": "torch-2.7.1+cu128-cp312-cp312-win_amd64.whl",
+    "local_present": false,
+    "package": "torch",
+    "sha256": "2BB8C05D48BA815B316879A18195D53A6472A03E297D971E916753F8E1053D30",
+    "size": 3273024349,
+    "source_url": "https://download-r2.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp312-cp312-win_amd64.whl",
+    "version": "2.7.1+cu128"
+  },
+  "torchaudio": {
+    "filename": "torchaudio-2.7.1+cu128-cp312-cp312-win_amd64.whl",
+    "local_present": false,
+    "package": "torchaudio",
+    "sha256": "4586E3106701B06A4F9377F5C1DA9E1D8555E16BD58FD7D810AA3F6CF50BD713",
+    "size": 4655660,
+    "source_url": "https://download-r2.pytorch.org/whl/cu128/torchaudio-2.7.1%2Bcu128-cp312-cp312-win_amd64.whl",
+    "version": "2.7.1+cu128"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocal-repairer.local/schemas/finalized-fixture-annotation.schema.json",
+  "title": "Finalization envelope for one immutable fixture annotation revision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "annotation", "source_hash", "created_at", "notes",
+    "finalized", "finalized_by", "finalization_protocol_id",
+    "finalization_protocol_version", "finalized_at", "timeline_role",
+    "finalization_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "vocal-repairer.finalized-fixture-annotation/1.0"},
+    "annotation": {"$ref": "fixture-annotation.schema.json"},
+    "source_hash": {"$ref": "#/$defs/sha256"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "notes": {"type": "string"},
+    "finalized": {"const": true},
+    "finalized_by": {"type": "string", "minLength": 1},
+    "finalization_protocol_id": {"type": "string", "minLength": 1},
+    "finalization_protocol_version": {"type": "string", "minLength": 1},
+    "finalized_at": {"type": "string", "format": "date-time"},
+    "timeline_role": {"const": "current_cover"},
+    "finalization_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9A-F]{64}$"}
+  }
+}
