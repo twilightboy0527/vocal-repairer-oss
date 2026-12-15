@@ -512,8 +512,10 @@ fitTimeline();
 assert.equal(elements.timelineScroll.disabled,true);
 assert.deepEqual([state.view.startSample,state.view.endSample],[0,10000]);
 '''
-        result = subprocess.run([shutil.which("node"), "-e", "const t = text => text;\n" + view + binding + selection + numeric + overlays + geometry + harness],
-                                capture_output=True, text=True, timeout=10)
+        # Keep the JavaScript out of the Windows command-line length limit.
+        script = "const t = text => text;\n" + view + binding + selection + numeric + overlays + geometry + harness
+        result = subprocess.run([shutil.which("node"), "-"], input=script,
+                                capture_output=True, encoding="utf-8", timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
 
     @unittest.skipUnless(shutil.which("node"), "Node required for timeline tests")

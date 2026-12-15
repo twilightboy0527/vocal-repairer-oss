@@ -38,7 +38,8 @@ class Vevo2FMOnlyTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        # Match the adapter’s canonical path even when Windows TEMP uses an 8.3 alias.
+        self.root = Path(self.temporary.name).resolve(strict=True)
         self.enterContext(patch.dict("os.environ", LOCALAPPDATA=str(self.root / "local-app-data")))
         self.runtime = self.root / "isolated-vevo2"
         for name in _ASSETS:
@@ -276,14 +277,14 @@ class Vevo2FMOnlyTests(unittest.TestCase):
                 "vocal_repairer.adapters.vevo2_fm.ManagedSubprocessController.run", side_effect=self.fake_process,
             ):
                 result = adapter.execute(request)
-            audio = decode_pcm16_wav(adapter.output_path(request.request_id).read_bytes())
-            expected = decode_pcm16_wav(self.target)
-            natural = decode_pcm16_wav(self.generated)
-            a, b = max(0, offset), min(3840, offset + 3840)
-            expected.samples[a:b] = natural.samples[a-offset:b-offset]
-            self.assertEqual(audio.samples, expected.samples)
-            self.assertEqual(json.loads(result.effective_parameters_json)["alignment_offset_samples"], offset)
-            self.assertEqual(adapter.output_path(request.request_id).with_name("natural-output.wav").read_bytes(), self.generated)
+                audio = decode_pcm16_wav(adapter.output_path(request.request_id).read_bytes())
+                expected = decode_pcm16_wav(self.target)
+                natural = decode_pcm16_wav(self.generated)
+                a, b = max(0, offset), min(3840, offset + 3840)
+                expected.samples[a:b] = natural.samples[a-offset:b-offset]
+                self.assertEqual(audio.samples, expected.samples)
+                self.assertEqual(json.loads(result.effective_parameters_json)["alignment_offset_samples"], offset)
+                self.assertEqual(adapter.output_path(request.request_id).with_name("natural-output.wav").read_bytes(), self.generated)
 
     def test_unconfirmed_nonzero_gap_blocks_publication_but_retains_natural(self):
         before = deepcopy(self.store.get_project(self.project_id))
