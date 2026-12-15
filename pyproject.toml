@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Offline-first, non-destructive vocal repair editor foundation"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Proprietary - license not yet selected" }
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 authors = [{ name = "Vocal Repairer contributors" }]
 dependencies = []
 

@@ -128,4 +128,6 @@ node --check src/vocal_repairer/static/app.js
 
 ## ライセンス
 
-非公開のリリース候補で、オープンソースライセンスによる利用許諾はまだありません。MIT ライセンス案は権利者の承認待ちです。外部ソフトウェアとモデルについては[第三者の権利に関する注意事項](THIRD_PARTY_NOTICES.md)を参照してください。
+権利者が配布を承認したオリジナルのコードと文書には [MIT License](LICENSE) が適用されます。Copyright (c) 2026 twilightboy0527。対象外のものは[第三者の権利に関する注意事項](THIRD_PARTY_NOTICES.md)をご確認ください。
+
+[v0.1.0 の検証内容](RELEASE.md)に記載したモデル不要のCIは Windows Server 2025 と Ubuntu 24.04 で合格しました。macOS、実歌唱の聴感品質、外部モデルの動作は未検証です。

@@ -128,4 +128,6 @@ node --check src/vocal_repairer/static/app.js
 
 ## License
 
-This private release candidate has no open-source license yet. The proposed MIT license awaits owner approval. See [third-party notices](THIRD_PARTY_NOTICES.md) for external software and model terms.
+The original code and documentation that the copyright holder has authorized for distribution are licensed under the [MIT License](LICENSE). Copyright (c) 2026 twilightboy0527. See [third-party notices](THIRD_PARTY_NOTICES.md) for exclusions.
+
+[Version 0.1.0](RELEASE.md) passed model-free CI on Windows Server 2025 and Ubuntu 24.04. macOS, real singing quality and external model execution remain unverified.

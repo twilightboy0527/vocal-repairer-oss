@@ -23,4 +23,6 @@ The [CI workflow](.github/workflows/model-free.yml) uses [actions/checkout](http
 
 Use recordings and voice references only with the necessary rights and consent. Check the relevant terms before publishing audio or redistributing any external component. A distribution that adds a runtime, weights, binaries, fonts or recordings needs its own review and any required license texts and notices.
 
-The owner has not approved a license for Vocal Repairer itself. These notices do not grant a license to the project or to third-party assets.
+The [MIT License](LICENSE) applies only to authorized original contributions. Copyright (c) 2026 twilightboy0527. Third-party works and material of uncertain provenance are outside this grant and are not authorized for redistribution under it. The license does not cover external models, weights, recordings, datasets, voice rights, trademarks or separately installed tools.
+
+A reference to Vevo2 or its integration does not grant rights to redistribute Amphion, Vevo2 checkpoints, Whisper weights or related assets. Check the terms of each specific version and obtain any necessary permission independently. Runtime manifests and test identifiers are not licenses. Audio created or imported by users is not licensed by this project.
